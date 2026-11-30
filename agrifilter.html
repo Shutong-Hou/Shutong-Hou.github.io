@@ -79,6 +79,9 @@
   .stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,46px);line-height:1.05;letter-spacing:-.02em}
   .stats b span{font-family:var(--mono);font-size:.36em;letter-spacing:0;color:var(--sage);margin-left:3px;vertical-align:.14em}
   .stats small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,31,25,.6)}
+  .stats-note{font-family:var(--body);font-style:italic;font-size:14.5px;line-height:1.62;color:rgba(20,31,25,.68);margin:18px 0 0;max-width:62ch}
+  .stats-note a{color:var(--rust);border-bottom:1px solid rgba(157,74,38,.4);font-style:normal}
+  .stats-note a:hover{border-color:var(--rust)}
   @media(max-width:700px){
     .stats{grid-template-columns:1fr}
     .stats div{padding:18px 0 0}
@@ -261,6 +264,7 @@
         <div><b>2.6<span>KB</span></b><small>Sent per diseased leaf</small></div>
         <div><b>5.8<span>×</span></b><small>Less data than a photo</small></div>
       </div>
+      <p class="stats-note">93.0% is end-to-end on a 2.6&nbsp;KB upload; it sits 5.8 points below a no-language-model control (98.8%) on the same evidence, so the cloud stage buys a usable record, not extra accuracy — <a href="#results">the full table is in §3</a>.</p>
     </div>
   </div>
 
@@ -526,8 +530,15 @@ confidence  0.74</div></div>
           fixed, checkable format.
         </p>
         <p>
-          On PlantDoc, a field dataset from other crops and cameras, the same pipeline reaches
-          26.9%. The paper reports that boundary rather than smoothing it over.
+          On PlantDoc—a field dataset of other crops and cameras, under natural light and
+          occlusion—the same pipeline reaches 26.9%. The cause is domain shift, not architecture:
+          the image models were trained solely on PlantVillage, single detached leaves on uniform
+          laboratory backgrounds over a closed 38-class vocabulary, while PlantDoc imagery sits
+          outside that distribution and only partly overlaps it. The number therefore marks the
+          architecture's validated envelope—near-field, single-leaf imagery that matches the
+          training data; field use on unseen crops or cluttered scenes would need in-domain
+          fine-tuning or an explicit rejection gate, both of which the paper reports as open. The
+          boundary is reported rather than smoothed over.
         </p>
       </div>
     </div>
