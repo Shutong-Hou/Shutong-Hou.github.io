@@ -1270,13 +1270,11 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
     lx = e.clientX; ly = e.clientY;
     place();
   });
-  // 3) Leave hit element → hide IMMEDIATELY (no delays, no timers)
-  document.addEventListener('mouseout', function(e){
-    if(!cur) return;
-    var to = e.relatedTarget;
-    if(to && cur.parentElement && cur.parentElement.contains(to)) return; // sibling hit in same SVG → keep
-    hide();
-  });
+  // 3) Mouse leaves ANY element → hide unconditionally.
+  //    If the cursor moves straight onto another hit element, the very
+  //    next mouseover re-shows the bubble in the same frame (no flicker),
+  //    so keeping it alive here only causes the "ghost bubble" bug.
+  document.addEventListener('mouseout', function(){ if(cur) hide(); });
   // 4) Exit page entirely → hide
   window.addEventListener('mouseleave', hide);
   // 5) Any scroll/resize/escape → hide
