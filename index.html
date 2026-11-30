@@ -205,6 +205,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .entry .authors{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin-top:7px}
 .entry .authors strong{font-weight:600;color:var(--ink)}
 .entry .authors sup{font-size:.72em;color:var(--accent);margin-left:1px}
+.legend{font-size:12px;color:var(--ink-3);letter-spacing:.01em;margin:-4px 0 16px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{
   font-size:12px;line-height:1;border:1px solid var(--line-strong);border-radius:5px;
@@ -342,13 +343,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </article>
 
         <p class="sub-head" data-i18n="papers_group">📄 Papers</p>
+        <p class="legend" data-i18n="paper_legend">† Co-first author · * Corresponding author</p>
         <article class="entry">
           <div class="tags">
             <span class="tag accent" data-i18n="badge_revision">In Minor Revision</span>
           </div>
           <h3><a href="agrifilter.html">Low-Bandwidth and Efficient Plant Disease Diagnosis Based on Perceptual Evidence</a></h3>
           <p class="authors">Xiongwei He<sup>†,*</sup>, <strong>Shutong Hou</strong><sup>†</sup>, Xin He, Jiani Zhang, Jingpeng Chai, Yuxiu Han, Xiaoying Zhang<sup>*</sup></p>
-          <p class="meta"><span data-i18n="role_cofirst_note">† Co-first author · * Corresponding author</span></p>
           <p class="meta"><span data-i18n="venue_fps">Frontiers in Plant Science · JCR Q1 · IF 5.9</span></p>
           <p class="links">
             <a class="chip" href="agrifilter.html" data-i18n="link_demo">Demo</a>
@@ -363,7 +364,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           </div>
           <h3><a class="ext" href="https://doi.org/10.1109/CAIBDA70336.2026.11621665" target="_blank" rel="noopener noreferrer">Hybrid Feature-Aligned Knowledge Distillation for Lightweight Image Classification</a></h3>
           <p class="authors"><strong>Shutong Hou</strong><sup>*</sup></p>
-          <p class="meta"><span data-i18n="role_sole">Sole author · Corresponding author</span></p>
           <p class="meta">
             <span data-i18n="venue_1">2026 6th International Conference on Artificial Intelligence, Big Data and Algorithms (CAIBDA), Tianjin, China</span>
             <span class="sep">·</span>
@@ -458,8 +458,7 @@ var I18N = {
     badge_oral: "Oral",
     badge_revision: "In Minor Revision",
     venue_fps: "Frontiers in Plant Science · JCR Q1 · IF 5.9",
-    role_cofirst_note: "† Co-first author · * Corresponding author",
-    role_sole: "Sole author · Corresponding author",
+    paper_legend: "† Co-first author · * Corresponding author",
     link_demo: "Demo", link_code: "Code",
     venue_1: "2026 6th International Conference on Artificial Intelligence, Big Data and Algorithms (CAIBDA), Tianjin, China",
     year_1: "2026",
@@ -513,8 +512,7 @@ var I18N = {
     badge_oral: "Oral 报告",
     badge_revision: "小修中",
     venue_fps: "Frontiers in Plant Science（中科院 2 区 Top，IF 5.9）",
-    role_cofirst_note: "† 共同第一作者 · * 通讯作者",
-    role_sole: "独作 · 通讯作者",
+    paper_legend: "† 共同第一作者 · * 通讯作者",
     link_demo: "讲解页", link_code: "代码",
     venue_1: "2026 第六届人工智能、大数据与算法国际会议（CAIBDA）· 天津",
     year_1: "2026 年",
