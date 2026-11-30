@@ -63,6 +63,9 @@
   .affil{font-size:14px;line-height:1.6;color:rgba(20,31,25,.72);margin:0}
   .credit{font-size:13px;line-height:1.65;color:rgba(20,31,25,.72);margin:10px 0 0;max-width:72ch}
   .credit span{color:var(--rust)}
+  .corr{font-family:var(--mono);font-size:11px;letter-spacing:.04em;line-height:1.7;color:rgba(20,31,25,.62);margin:8px 0 0;max-width:72ch}
+  .corr a{color:var(--rust);border-bottom:1px solid rgba(157,74,38,.35)}
+  .corr a:hover{border-color:var(--rust)}
   .abstract{max-width:70ch;margin-top:clamp(34px,4.2vw,48px);border-top:1px solid var(--hair-2);padding-top:18px}
   .abs-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);margin:0 0 10px}
   .abs-text{font-size:17px;line-height:1.72;color:rgba(20,31,25,.84);margin:0}
@@ -144,7 +147,7 @@
   /* contributions */
   .contribs{list-style:none;margin:clamp(36px,4.5vw,52px) 0 0;padding:0;border-top:1px solid var(--hair-2)}
   .contribs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;padding:24px 0;border-bottom:1px solid var(--hair)}
-  .contribs .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--rust);padding-top:6px}
+  .contribs .num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--rust);padding-top:6px}
   .contribs h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.28;letter-spacing:-.006em;margin:0 0 7px}
   .contribs p{margin:0;font-size:16.5px;line-height:1.66;color:rgba(20,31,25,.84);max-width:66ch}
   .contribs .ref{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,31,25,.45);margin-top:9px}
@@ -232,6 +235,7 @@
       <p class="authors">Xiongwei He<sup>†,*</sup>, <strong>Shutong Hou</strong><sup>†</sup>, Xin He, Jiani Zhang, Jingpeng Chai, Yuxiu Han and Xiaoying Zhang<sup>*</sup></p>
       <p class="affil">Faculty of Software Technologies, Shanxi Agricultural University, Jinzhong 030801, China</p>
       <p class="credit"><span>†</span> Xiongwei He and Shutong Hou conceived the study and share first authorship. Shutong Hou led its design and implementation; Xiongwei He verified the results. Both wrote the first draft.<br/><span>*</span> Corresponding authors: Xiongwei He and Xiaoying Zhang.</p>
+      <p class="corr">Contact&nbsp;&nbsp;<a href="mailto:pinfanxiaohe@sxau.edu.cn">pinfanxiaohe@sxau.edu.cn</a> (Xiongwei He) &nbsp;·&nbsp; <a href="mailto:praxel.cn@gmail.com">praxel.cn@gmail.com</a> (Shutong Hou)</p>
 
       <div class="abstract">
         <p class="abs-label">Abstract</p>
@@ -264,7 +268,7 @@
         <div><b>2.6<span>KB</span></b><small>Sent per diseased leaf</small></div>
         <div><b>5.8<span>×</span></b><small>Less data than a photo</small></div>
       </div>
-      <p class="stats-note">93.0% is end-to-end on a 2.6&nbsp;KB upload; it sits 5.8 points below a no-language-model control (98.8%) on the same evidence, so the cloud stage buys a usable record, not extra accuracy — <a href="#results">the full table is in §3</a>.</p>
+      <p class="stats-note">93.0% is end-to-end on a 2.6&nbsp;KB upload; a no-language-model control on the same evidence reaches 98.8%, so the cloud stage buys a usable record, not extra accuracy — <a href="#results">see Results</a>.</p>
     </div>
   </div>
 
@@ -440,7 +444,7 @@ confidence  0.74</div></div>
 
       <ol class="contribs">
         <li>
-          <div class="num">01</div>
+          <div class="num">i</div>
           <div>
             <h3>Send evidence, not pixels.</h3>
             <p>Two MobileNetV3-Small models run on the phone. The filter removes healthy leaves
@@ -451,7 +455,7 @@ confidence  0.74</div></div>
           </div>
         </li>
         <li>
-          <div class="num">02</div>
+          <div class="num">ii</div>
           <div>
             <h3>Make the output valid by construction.</h3>
             <p>A 7B text-only model reads that record and writes diagnosis, action, reasoning and
@@ -462,7 +466,7 @@ confidence  0.74</div></div>
           </div>
         </li>
         <li>
-          <div class="num">03</div>
+          <div class="num">iii</div>
           <div>
             <h3>Measure what the cloud adds.</h3>
             <p>The text route is compared with a whole-image vision model and with a
@@ -515,7 +519,9 @@ confidence  0.74</div></div>
         PlantVillage test split: 10,779 images, 38 classes. Accuracy is measured on 3,000 diseased
         leaves (1,000 per seed, three seeds). The 93.0% system counts diseased leaves withheld by
         the phone filter as errors; the 98.8% control reads the classifier's top-1 directly and is
-        an upper bound, not an alternative system.
+        an upper bound, not an alternative system. These rows compare delivery routes, not model
+        capability—the 7.4% row is a zero-shot cloud vision model, not a classifier trained on
+        these 38 classes.
       </p>
 
       <div class="prose resprose">
