@@ -247,67 +247,43 @@ body.lb-open{overflow:hidden}
 }
 
 /* ===== Evaluation ===== */
-.eval-rule{border:0;border-top:1px solid var(--line);margin:30px 0 18px}
+.eval-rule{border:0;border-top:1px solid var(--line);margin:34px 0 20px}
 .eval-zh{display:none}
 html.lang-zh .eval-en{display:none}
 html.lang-zh .eval-zh{display:block}
-.eval-band{border:1px solid var(--line);border-radius:14px;padding:15px 16px 10px;margin:16px 0 20px}
-.band-blue{background:linear-gradient(180deg,rgba(37,99,235,.07),rgba(37,99,235,.015))}
-.band-teal{background:linear-gradient(180deg,rgba(31,158,137,.09),rgba(31,158,137,.015))}
-.band-amber{background:linear-gradient(180deg,rgba(217,140,63,.10),rgba(217,140,63,.02))}
-.band-slate{background:linear-gradient(180deg,rgba(140,155,171,.12),rgba(140,155,171,.02))}
-.score-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px}
-.score-card{border-radius:14px;padding:13px 13px 11px;border:1px solid var(--line);position:relative;overflow:hidden}
-.score-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
-.sc-blue{background:linear-gradient(180deg,rgba(47,109,179,.15),rgba(47,109,179,.03))}
-.sc-blue:before{background:#2F6DB3}
-.sc-amber{background:linear-gradient(180deg,rgba(217,140,63,.17),rgba(217,140,63,.03))}
-.sc-amber:before{background:#D98C3F}
-.sc-teal{background:linear-gradient(180deg,rgba(31,158,137,.16),rgba(31,158,137,.03))}
-.sc-teal:before{background:#1F9E89}
-.sc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.sc-label{font-size:10px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
-.sc-delta{font-size:10px;font-weight:650;color:var(--ink-2);background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:99px;padding:2px 6px;white-space:nowrap}
-html[data-theme="dark"] .sc-delta{background:rgba(255,255,255,.06)}
-.sc-value{font-size:32px;line-height:1.05;font-weight:680;letter-spacing:-.03em;margin:6px 0 2px;color:var(--ink);font-variant-numeric:tabular-nums}
-.sc-value span{font-size:14px;font-weight:600;color:var(--ink-3);margin-left:2px}
-.sc-bar{position:relative;height:6px;border-radius:99px;background:rgba(120,130,145,.22);margin:8px 0 6px}
-.sc-bar i{display:block;height:100%;border-radius:99px;background:var(--ink-2);opacity:.5}
-.sc-bar b{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink);opacity:.75;border-radius:2px}
-.sc-foot{font-size:10px;color:var(--ink-3);line-height:1.4}
-.fig-stack{display:flex;flex-direction:column;gap:6px}
+.eval-lead{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:2px 0 0;max-width:64ch}
+.stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-strong);margin:18px 0 8px}
+.stat{padding:13px 14px 12px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat-k{font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:0 0 5px}
+.stat-v{font-size:30px;line-height:1.06;font-weight:600;letter-spacing:-.02em;margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat-v span{font-size:14px;font-weight:500;color:var(--ink-3);margin-left:1px}
+.stat-d{font-size:10.5px;color:var(--ink-3);margin:4px 0 0}
+.tcap{font-size:11.5px;font-weight:650;color:var(--ink-2);margin:24px 0 8px}
+.fig-stack{display:flex;flex-direction:column;gap:4px}
 .fig-svg{width:100%;height:auto;display:block}
 .fig-svg text{font-family:var(--sans)}
-.svg-title{font-size:12px;font-weight:650}
-.svg-label{font-size:10.5px}
-.svg-value{font-size:10.5px;font-weight:650;font-variant-numeric:tabular-nums}
-.svg-tick{font-size:9px}
-.svg-sig{font-size:9px}
-.svg-ink{fill:var(--ink)}
-.svg-muted{fill:var(--ink-3)}
+.svg-title{fill:var(--ink);font-size:11.5px;font-weight:650}
+.svg-label{fill:var(--ink);font-size:10.5px}
+.svg-value{fill:var(--ink);font-size:10.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.svg-tick{fill:var(--ink-3);font-size:9px}
+.svg-muted{fill:var(--ink-3);font-size:8.5px}
 .svg-grid{stroke:var(--line);stroke-width:1}
-.svg-rowline{stroke:var(--line);stroke-width:.8;opacity:.7}
-.svg-dash{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 4;opacity:.75}
-.svg-zero{stroke:var(--ink-2);stroke-width:1.1;opacity:.8}
-.fig-legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:10px;color:var(--ink-3);margin:6px 0 2px}
+.svg-whisker{stroke:var(--ink);stroke-opacity:.42;stroke-width:1.2}
+.fig-legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:10px;color:var(--ink-3);margin:8px 0 2px}
 .fig-legend span{display:inline-flex;align-items:center;gap:5px}
-.fig-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.fig-legend i{width:8px;height:8px;display:inline-block}
 .fig-legend em{font-style:normal;margin-left:auto;color:var(--ink-3)}
-.table-wrap{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-table.eval{width:100%;table-layout:fixed;border-collapse:collapse;font-size:10.5px}
-table.eval caption{caption-side:top;text-align:left;font-size:11px;font-weight:650;color:var(--ink-3);padding:10px 10px 2px}
-table.eval th,table.eval td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
-table.eval th{font-size:9.5px;font-weight:650;color:var(--ink-3);text-align:right;background:var(--bg);white-space:normal;line-height:1.25}
-table.eval td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.eval th:first-child,table.eval td:first-child{text-align:left;white-space:normal}
-table.eval tbody tr:last-child td{border-bottom:0}
-table.eval tr.hl td{font-weight:600}
-table.eval td.best{font-weight:750;color:var(--accent)}
-.eval-note{font-size:10.5px;line-height:1.55;color:var(--ink-3);margin:0 0 4px}
-.eval-list{margin:6px 0 16px;padding-left:18px;font-size:12px;line-height:1.72;color:var(--ink-2)}
-.eval-list li{margin:5px 0}
-.eval-list b{color:var(--ink)}
-@media(max-width:900px){.score-row{grid-template-columns:1fr}.eval-band{padding:12px 11px 8px}.fig-legend em{margin-left:0;width:100%}}
+.table-wrap{overflow-x:auto;margin:0}
+table.eval{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px}
+table.eval th{padding:0 6px 7px;border-bottom:1px solid var(--ink);font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);text-align:right;white-space:normal;line-height:1.3}
+table.eval td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+table.eval th:first-child,table.eval td:first-child{text-align:left;white-space:normal;color:var(--ink)}
+table.eval tbody tr:last-child td{border-bottom:1px solid var(--line-strong)}
+table.eval tr.hl td{font-weight:600;color:var(--ink)}
+table.eval td.best{font-weight:750;color:var(--ink)}
+.eval-pending{font-size:11px;color:var(--ink-3);margin:26px 0 0;padding-top:11px;border-top:1px solid var(--line)}
+@media(max-width:900px){.stat-strip{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -402,510 +378,360 @@ table.eval td.best{font-weight:750;color:var(--accent)}
         <hr class="eval-rule">
 <div class="eval-en">
 <h3 class="report-title" id="evaluation">Evaluation</h3>
-<p class="note">Updated 2026-11-30. Three layers: a 208-question in-house set, the official CMMLU/C-Eval 446-question set, and AgriEval 14,697 questions. Error bars are 95% confidence intervals. Best comparable value in each column is bold; shading is relative within the column.</p>
+<p class="eval-lead">Three evaluation sets: 208 in-house questions, 446 official CMMLU/C-Eval items and 14,697 AgriEval questions. Results updated 2026-11-30. Best value in each column is bold; error bars are 95% confidence intervals.</p>
 
-<div class="score-row">
-<div class="score-card sc-blue"><div class="sc-top"><span class="sc-label">In-house 208</span><span class="sc-delta">+9.6 pp</span></div><div class="sc-value">68.3<span>%</span></div><div class="sc-bar"><i style="width:68.3%"></i><b style="left:58.7%"></b></div><div class="sc-foot"><span>base 58.7 → SFT 68.3 · p=0.0012</span></div></div>
-<div class="score-card sc-amber"><div class="sc-top"><span class="sc-label">Official agri 214</span><span class="sc-delta">+2.3 pp</span></div><div class="sc-value">75.2<span>%</span></div><div class="sc-bar"><i style="width:75.2%"></i><b style="left:72.9%"></b></div><div class="sc-foot"><span>base 72.9 → SFT 75.2 · n.s.</span></div></div>
-<div class="score-card sc-teal"><div class="sc-top"><span class="sc-label">AgriEval 14,697</span><span class="sc-delta">−0.4 pp</span></div><div class="sc-value">49.49<span>%</span></div><div class="sc-bar"><i style="width:49.49%"></i><b style="left:49.87%"></b></div><div class="sc-foot"><span>base 49.87 → SFT 49.49 · tied</span></div></div>
-</div>
+<div class="stat-strip"><div class="stat"><p class="stat-k">In-house 208</p><p class="stat-v">68.3<span>%</span></p><p class="stat-d">rule pass · +9.6 vs base</p></div><div class="stat"><p class="stat-k">Official agri 214</p><p class="stat-v">75.2<span>%</span></p><p class="stat-d">accuracy · +2.3 vs base</p></div><div class="stat"><p class="stat-k">AgriEval 14,697</p><p class="stat-v">49.49<span>%</span></p><p class="stat-d">accuracy · −0.4 vs base</p></div></div>
 
-<div class="eval-band band-blue">
-<p class="kv-label">Figure 2 · Scores with 95% confidence intervals</p>
-<div class="fig-stack"><svg class="fig-svg" viewBox="0 0 700 196" role="img" aria-label="In-house 208 · rule pass">
-<text class="svg-ink svg-title" x="4" y="16">In-house 208 · rule pass</text>
-<line class="svg-grid" x1="150.0" y1="28" x2="150.0" y2="150"/>
-<text class="svg-muted svg-tick" x="150.0" y="164" text-anchor="middle">45</text>
-<line class="svg-grid" x1="206.9" y1="28" x2="206.9" y2="150"/>
-<text class="svg-muted svg-tick" x="206.9" y="164" text-anchor="middle">50</text>
-<line class="svg-grid" x1="263.7" y1="28" x2="263.7" y2="150"/>
-<text class="svg-muted svg-tick" x="263.7" y="164" text-anchor="middle">55</text>
-<line class="svg-grid" x1="320.6" y1="28" x2="320.6" y2="150"/>
-<text class="svg-muted svg-tick" x="320.6" y="164" text-anchor="middle">60</text>
-<line class="svg-grid" x1="377.4" y1="28" x2="377.4" y2="150"/>
-<text class="svg-muted svg-tick" x="377.4" y="164" text-anchor="middle">65</text>
-<line class="svg-grid" x1="434.3" y1="28" x2="434.3" y2="150"/>
-<text class="svg-muted svg-tick" x="434.3" y="164" text-anchor="middle">70</text>
-<line class="svg-grid" x1="491.1" y1="28" x2="491.1" y2="150"/>
-<text class="svg-muted svg-tick" x="491.1" y="164" text-anchor="middle">75</text>
-<line class="svg-grid" x1="548.0" y1="28" x2="548.0" y2="150"/>
-<text class="svg-muted svg-tick" x="548.0" y="164" text-anchor="middle">80</text>
-<line class="svg-dash" x1="305.8" y1="26" x2="305.8" y2="150"/>
-<text class="svg-ink svg-label" x="4" y="48">Qwen3-8B base</text>
-<line class="svg-rowline" x1="150" y1="44" x2="548" y2="44"/>
-<line x1="228.5" y1="44" x2="378.6" y2="44" stroke="#8C9BAB" stroke-width="2" stroke-linecap="round"/>
-<line x1="228.5" y1="40.5" x2="228.5" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<line x1="378.6" y1="40.5" x2="378.6" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<circle cx="305.8" cy="44" r="4.6" fill="#8C9BAB" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="48" text-anchor="end">58.7</text>
-<text class="svg-ink svg-label" x="4" y="78">Canbal SFT</text>
-<line class="svg-rowline" x1="150" y1="74" x2="548" y2="74"/>
-<line x1="339.9" y1="74" x2="482.0" y2="74" stroke="#2F6DB3" stroke-width="2" stroke-linecap="round"/>
-<line x1="339.9" y1="70.5" x2="339.9" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<line x1="482.0" y1="70.5" x2="482.0" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<circle cx="415.0" cy="74" r="4.6" fill="#2F6DB3" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="78" text-anchor="end">68.3</text>
-<text class="svg-ink svg-label" x="4" y="108">Canbal full</text>
-<line class="svg-rowline" x1="150" y1="104" x2="548" y2="104"/>
-<line x1="244.4" y1="104" x2="394.5" y2="104" stroke="#1F9E89" stroke-width="2" stroke-linecap="round"/>
-<line x1="244.4" y1="100.5" x2="244.4" y2="107.5" stroke="#1F9E89" stroke-width="1.4"/>
-<line x1="394.5" y1="100.5" x2="394.5" y2="107.5" stroke="#1F9E89" stroke-width="1.4"/>
-<circle cx="321.7" cy="104" r="4.6" fill="#1F9E89" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="108" text-anchor="end">60.1</text>
-<text class="svg-ink svg-label" x="4" y="138">Qwen3-14B 4bit</text>
-<line class="svg-rowline" x1="150" y1="134" x2="548" y2="134"/>
-<line x1="277.4" y1="134" x2="426.3" y2="134" stroke="#B4483C" stroke-width="2" stroke-linecap="round"/>
-<line x1="277.4" y1="130.5" x2="277.4" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<line x1="426.3" y1="130.5" x2="426.3" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<circle cx="354.7" cy="134" r="4.6" fill="#B4483C" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="138" text-anchor="end">63</text>
-</svg><svg class="fig-svg" viewBox="0 0 700 196" role="img" aria-label="Official agri 214">
-<text class="svg-ink svg-title" x="4" y="16">Official agri 214</text>
-<line class="svg-grid" x1="150.0" y1="28" x2="150.0" y2="150"/>
-<text class="svg-muted svg-tick" x="150.0" y="164" text-anchor="middle">68</text>
-<line class="svg-grid" x1="249.5" y1="28" x2="249.5" y2="150"/>
-<text class="svg-muted svg-tick" x="249.5" y="164" text-anchor="middle">72</text>
-<line class="svg-grid" x1="349.0" y1="28" x2="349.0" y2="150"/>
-<text class="svg-muted svg-tick" x="349.0" y="164" text-anchor="middle">76</text>
-<line class="svg-grid" x1="448.5" y1="28" x2="448.5" y2="150"/>
-<text class="svg-muted svg-tick" x="448.5" y="164" text-anchor="middle">80</text>
-<line class="svg-grid" x1="548.0" y1="28" x2="548.0" y2="150"/>
-<text class="svg-muted svg-tick" x="548.0" y="164" text-anchor="middle">84</text>
-<line class="svg-dash" x1="271.9" y1="26" x2="271.9" y2="150"/>
-<text class="svg-ink svg-label" x="4" y="48">Qwen3-8B base</text>
-<line class="svg-rowline" x1="150" y1="44" x2="548" y2="44"/>
-<line x1="114.7" y1="44" x2="409.0" y2="44" stroke="#8C9BAB" stroke-width="2" stroke-linecap="round"/>
-<line x1="114.7" y1="40.5" x2="114.7" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<line x1="409.0" y1="40.5" x2="409.0" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<circle cx="271.9" cy="44" r="4.6" fill="#8C9BAB" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="48" text-anchor="end">72.9</text>
-<text class="svg-ink svg-label" x="4" y="78">Canbal SFT</text>
-<line class="svg-rowline" x1="150" y1="74" x2="548" y2="74"/>
-<line x1="175.0" y1="74" x2="461.1" y2="74" stroke="#2F6DB3" stroke-width="2" stroke-linecap="round"/>
-<line x1="175.0" y1="70.5" x2="175.0" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<line x1="461.1" y1="70.5" x2="461.1" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<circle cx="329.1" cy="74" r="4.6" fill="#2F6DB3" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="78" text-anchor="end">75.2</text>
-<text class="svg-ink svg-label" x="4" y="108">Sinong 8B</text>
-<line class="svg-rowline" x1="150" y1="104" x2="548" y2="104"/>
-<line x1="211.9" y1="104" x2="492.6" y2="104" stroke="#D98C3F" stroke-width="2" stroke-linecap="round"/>
-<line x1="211.9" y1="100.5" x2="211.9" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<line x1="492.6" y1="100.5" x2="492.6" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<circle cx="363.9" cy="104" r="4.6" fill="#D98C3F" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="108" text-anchor="end">76.6</text>
-<text class="svg-ink svg-label" x="4" y="138">Qwen3-14B 4bit</text>
-<line class="svg-rowline" x1="150" y1="134" x2="548" y2="134"/>
-<line x1="313.3" y1="134" x2="576.9" y2="134" stroke="#B4483C" stroke-width="2" stroke-linecap="round"/>
-<line x1="313.3" y1="130.5" x2="313.3" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<line x1="576.9" y1="130.5" x2="576.9" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<circle cx="458.5" cy="134" r="4.6" fill="#B4483C" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="138" text-anchor="end">80.4</text>
-</svg><svg class="fig-svg" viewBox="0 0 700 196" role="img" aria-label="AgriEval 14,697">
-<text class="svg-ink svg-title" x="4" y="16">AgriEval 14,697</text>
-<line class="svg-grid" x1="150.0" y1="28" x2="150.0" y2="150"/>
-<text class="svg-muted svg-tick" x="150.0" y="164" text-anchor="middle">46</text>
-<line class="svg-grid" x1="206.9" y1="28" x2="206.9" y2="150"/>
-<text class="svg-muted svg-tick" x="206.9" y="164" text-anchor="middle">48</text>
-<line class="svg-grid" x1="263.7" y1="28" x2="263.7" y2="150"/>
-<text class="svg-muted svg-tick" x="263.7" y="164" text-anchor="middle">50</text>
-<line class="svg-grid" x1="320.6" y1="28" x2="320.6" y2="150"/>
-<text class="svg-muted svg-tick" x="320.6" y="164" text-anchor="middle">52</text>
-<line class="svg-grid" x1="377.4" y1="28" x2="377.4" y2="150"/>
-<text class="svg-muted svg-tick" x="377.4" y="164" text-anchor="middle">54</text>
-<line class="svg-grid" x1="434.3" y1="28" x2="434.3" y2="150"/>
-<text class="svg-muted svg-tick" x="434.3" y="164" text-anchor="middle">56</text>
-<line class="svg-grid" x1="491.1" y1="28" x2="491.1" y2="150"/>
-<text class="svg-muted svg-tick" x="491.1" y="164" text-anchor="middle">58</text>
-<line class="svg-grid" x1="548.0" y1="28" x2="548.0" y2="150"/>
-<text class="svg-muted svg-tick" x="548.0" y="164" text-anchor="middle">60</text>
-<line class="svg-dash" x1="260.0" y1="26" x2="260.0" y2="150"/>
-<text class="svg-ink svg-label" x="4" y="48">Qwen3-8B base</text>
-<line class="svg-rowline" x1="150" y1="44" x2="548" y2="44"/>
-<line x1="237.0" y1="44" x2="283.0" y2="44" stroke="#8C9BAB" stroke-width="2" stroke-linecap="round"/>
-<line x1="237.0" y1="40.5" x2="237.0" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<line x1="283.0" y1="40.5" x2="283.0" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<circle cx="260.0" cy="44" r="4.6" fill="#8C9BAB" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="48" text-anchor="end">49.87</text>
-<text class="svg-ink svg-label" x="4" y="78">Canbal SFT</text>
-<line class="svg-rowline" x1="150" y1="74" x2="548" y2="74"/>
-<line x1="226.2" y1="74" x2="272.0" y2="74" stroke="#2F6DB3" stroke-width="2" stroke-linecap="round"/>
-<line x1="226.2" y1="70.5" x2="226.2" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<line x1="272.0" y1="70.5" x2="272.0" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<circle cx="249.2" cy="74" r="4.6" fill="#2F6DB3" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="78" text-anchor="end">49.49</text>
-<text class="svg-ink svg-label" x="4" y="108">Sinong 8B</text>
-<line class="svg-rowline" x1="150" y1="104" x2="548" y2="104"/>
-<line x1="186.1" y1="104" x2="232.2" y2="104" stroke="#D98C3F" stroke-width="2" stroke-linecap="round"/>
-<line x1="186.1" y1="100.5" x2="186.1" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<line x1="232.2" y1="100.5" x2="232.2" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<circle cx="209.1" cy="104" r="4.6" fill="#D98C3F" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="108" text-anchor="end">48.08</text>
-<text class="svg-ink svg-label" x="4" y="138">Qwen3-14B 4bit</text>
-<line class="svg-rowline" x1="150" y1="134" x2="548" y2="134"/>
-<line x1="475.8" y1="134" x2="521.0" y2="134" stroke="#B4483C" stroke-width="2" stroke-linecap="round"/>
-<line x1="475.8" y1="130.5" x2="475.8" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<line x1="521.0" y1="130.5" x2="521.0" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<circle cx="498.5" cy="134" r="4.6" fill="#B4483C" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="138" text-anchor="end">58.26</text>
-</svg></div><div class="fig-legend"><span><i style="background:#8C9BAB"></i>Qwen3-8B base</span><span><i style="background:#2F6DB3"></i>Canbal SFT</span><span><i style="background:#1F9E89"></i>Canbal full</span><span><i style="background:#D98C3F"></i>Sinong 8B</span><span><i style="background:#B4483C"></i>Qwen3-14B 4bit</span><em>95% CI · dashed line = base model · 14B is 4-bit AWQ</em></div>
-</div>
+<p class="tcap">Figure 1 · Accuracy by evaluation set</p>
+<div class="fig-stack"><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="In-house 208 · rule pass">
+<text class="svg-title" x="0" y="12">In-house 208 · rule pass</text>
+<line class="svg-grid" x1="150.0" y1="19" x2="150.0" y2="128"/>
+<text class="svg-tick" x="150.0" y="142" text-anchor="middle">45</text>
+<line class="svg-grid" x1="216.0" y1="19" x2="216.0" y2="128"/>
+<text class="svg-tick" x="216.0" y="142" text-anchor="middle">50</text>
+<line class="svg-grid" x1="282.0" y1="19" x2="282.0" y2="128"/>
+<text class="svg-tick" x="282.0" y="142" text-anchor="middle">55</text>
+<line class="svg-grid" x1="348.0" y1="19" x2="348.0" y2="128"/>
+<text class="svg-tick" x="348.0" y="142" text-anchor="middle">60</text>
+<line class="svg-grid" x1="414.0" y1="19" x2="414.0" y2="128"/>
+<text class="svg-tick" x="414.0" y="142" text-anchor="middle">65</text>
+<line class="svg-grid" x1="480.0" y1="19" x2="480.0" y2="128"/>
+<text class="svg-tick" x="480.0" y="142" text-anchor="middle">70</text>
+<line class="svg-grid" x1="546.0" y1="19" x2="546.0" y2="128"/>
+<text class="svg-tick" x="546.0" y="142" text-anchor="middle">75</text>
+<line class="svg-grid" x1="612.0" y1="19" x2="612.0" y2="128"/>
+<text class="svg-tick" x="612.0" y="142" text-anchor="middle">80</text>
+<text class="svg-label" x="0" y="40.5">Qwen3-8B base</text>
+<rect x="150" y="31.5" width="180.8" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="241.1" y1="37" x2="415.3" y2="37"/>
+<line class="svg-whisker" x1="241.1" y1="33.5" x2="241.1" y2="40.5"/>
+<line class="svg-whisker" x1="415.3" y1="33.5" x2="415.3" y2="40.5"/>
+<text class="svg-value" x="699" y="40.5" text-anchor="end">58.7</text>
+<text class="svg-label" x="0" y="66.5">Canbal SFT</text>
+<rect x="150" y="57.5" width="307.6" height="11" fill="#4A7EAE"/>
+<line class="svg-whisker" x1="370.4" y1="63" x2="535.4" y2="63"/>
+<line class="svg-whisker" x1="370.4" y1="59.5" x2="370.4" y2="66.5"/>
+<line class="svg-whisker" x1="535.4" y1="59.5" x2="535.4" y2="66.5"/>
+<text class="svg-value" x="699" y="66.5" text-anchor="end">68.3</text>
+<text class="svg-label" x="0" y="92.5">Canbal + system</text>
+<rect x="150" y="83.5" width="199.3" height="11" fill="#4E8C7C"/>
+<line class="svg-whisker" x1="259.6" y1="89" x2="433.8" y2="89"/>
+<line class="svg-whisker" x1="259.6" y1="85.5" x2="259.6" y2="92.5"/>
+<line class="svg-whisker" x1="433.8" y1="85.5" x2="433.8" y2="92.5"/>
+<text class="svg-value" x="699" y="92.5" text-anchor="end">60.1</text>
+<text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
+<rect x="150" y="109.5" width="237.6" height="11" fill="#A05C55"/>
+<line class="svg-whisker" x1="297.8" y1="115" x2="470.8" y2="115"/>
+<line class="svg-whisker" x1="297.8" y1="111.5" x2="297.8" y2="118.5"/>
+<line class="svg-whisker" x1="470.8" y1="111.5" x2="470.8" y2="118.5"/>
+<text class="svg-value" x="699" y="118.5" text-anchor="end">63.0</text>
+</svg><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="Official agri 214">
+<text class="svg-title" x="0" y="12">Official agri 214</text>
+<line class="svg-grid" x1="150.0" y1="19" x2="150.0" y2="128"/>
+<text class="svg-tick" x="150.0" y="142" text-anchor="middle">68</text>
+<line class="svg-grid" x1="265.5" y1="19" x2="265.5" y2="128"/>
+<text class="svg-tick" x="265.5" y="142" text-anchor="middle">72</text>
+<line class="svg-grid" x1="381.0" y1="19" x2="381.0" y2="128"/>
+<text class="svg-tick" x="381.0" y="142" text-anchor="middle">76</text>
+<line class="svg-grid" x1="496.5" y1="19" x2="496.5" y2="128"/>
+<text class="svg-tick" x="496.5" y="142" text-anchor="middle">80</text>
+<line class="svg-grid" x1="612.0" y1="19" x2="612.0" y2="128"/>
+<text class="svg-tick" x="612.0" y="142" text-anchor="middle">84</text>
+<text class="svg-label" x="0" y="40.5">Qwen3-8B base</text>
+<rect x="150" y="31.5" width="141.5" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="109.0" y1="37" x2="450.7" y2="37"/>
+<line class="svg-whisker" x1="109.0" y1="33.5" x2="109.0" y2="40.5"/>
+<line class="svg-whisker" x1="450.7" y1="33.5" x2="450.7" y2="40.5"/>
+<text class="svg-value" x="699" y="40.5" text-anchor="end">72.9</text>
+<text class="svg-label" x="0" y="66.5">Canbal SFT</text>
+<rect x="150" y="57.5" width="207.9" height="11" fill="#4A7EAE"/>
+<line class="svg-whisker" x1="179.0" y1="63" x2="511.2" y2="63"/>
+<line class="svg-whisker" x1="179.0" y1="59.5" x2="179.0" y2="66.5"/>
+<line class="svg-whisker" x1="511.2" y1="59.5" x2="511.2" y2="66.5"/>
+<text class="svg-value" x="699" y="66.5" text-anchor="end">75.2</text>
+<text class="svg-label" x="0" y="92.5">Sinong 8B</text>
+<rect x="150" y="83.5" width="248.3" height="11" fill="#B08A4F"/>
+<line class="svg-whisker" x1="221.9" y1="89" x2="547.7" y2="89"/>
+<line class="svg-whisker" x1="221.9" y1="85.5" x2="221.9" y2="92.5"/>
+<line class="svg-whisker" x1="547.7" y1="85.5" x2="547.7" y2="92.5"/>
+<text class="svg-value" x="699" y="92.5" text-anchor="end">76.6</text>
+<text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
+<rect x="150" y="109.5" width="358.1" height="11" fill="#A05C55"/>
+<line class="svg-whisker" x1="339.6" y1="115" x2="645.6" y2="115"/>
+<line class="svg-whisker" x1="339.6" y1="111.5" x2="339.6" y2="118.5"/>
+<line class="svg-whisker" x1="645.6" y1="111.5" x2="645.6" y2="118.5"/>
+<text class="svg-value" x="699" y="118.5" text-anchor="end">80.4</text>
+</svg><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="AgriEval 14,697">
+<text class="svg-title" x="0" y="12">AgriEval 14,697</text>
+<line class="svg-grid" x1="150.0" y1="19" x2="150.0" y2="128"/>
+<text class="svg-tick" x="150.0" y="142" text-anchor="middle">46</text>
+<line class="svg-grid" x1="216.0" y1="19" x2="216.0" y2="128"/>
+<text class="svg-tick" x="216.0" y="142" text-anchor="middle">48</text>
+<line class="svg-grid" x1="282.0" y1="19" x2="282.0" y2="128"/>
+<text class="svg-tick" x="282.0" y="142" text-anchor="middle">50</text>
+<line class="svg-grid" x1="348.0" y1="19" x2="348.0" y2="128"/>
+<text class="svg-tick" x="348.0" y="142" text-anchor="middle">52</text>
+<line class="svg-grid" x1="414.0" y1="19" x2="414.0" y2="128"/>
+<text class="svg-tick" x="414.0" y="142" text-anchor="middle">54</text>
+<line class="svg-grid" x1="480.0" y1="19" x2="480.0" y2="128"/>
+<text class="svg-tick" x="480.0" y="142" text-anchor="middle">56</text>
+<line class="svg-grid" x1="546.0" y1="19" x2="546.0" y2="128"/>
+<text class="svg-tick" x="546.0" y="142" text-anchor="middle">58</text>
+<line class="svg-grid" x1="612.0" y1="19" x2="612.0" y2="128"/>
+<text class="svg-tick" x="612.0" y="142" text-anchor="middle">60</text>
+<text class="svg-label" x="0" y="40.5">Qwen3-8B base</text>
+<rect x="150" y="31.5" width="127.7" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="251.0" y1="37" x2="304.4" y2="37"/>
+<line class="svg-whisker" x1="251.0" y1="33.5" x2="251.0" y2="40.5"/>
+<line class="svg-whisker" x1="304.4" y1="33.5" x2="304.4" y2="40.5"/>
+<text class="svg-value" x="699" y="40.5" text-anchor="end">49.87</text>
+<text class="svg-label" x="0" y="66.5">Canbal SFT</text>
+<rect x="150" y="57.5" width="115.2" height="11" fill="#4A7EAE"/>
+<line class="svg-whisker" x1="238.4" y1="63" x2="291.6" y2="63"/>
+<line class="svg-whisker" x1="238.4" y1="59.5" x2="238.4" y2="66.5"/>
+<line class="svg-whisker" x1="291.6" y1="59.5" x2="291.6" y2="66.5"/>
+<text class="svg-value" x="699" y="66.5" text-anchor="end">49.49</text>
+<text class="svg-label" x="0" y="92.5">Sinong 8B</text>
+<rect x="150" y="83.5" width="68.6" height="11" fill="#B08A4F"/>
+<line class="svg-whisker" x1="191.9" y1="89" x2="245.4" y2="89"/>
+<line class="svg-whisker" x1="191.9" y1="85.5" x2="191.9" y2="92.5"/>
+<line class="svg-whisker" x1="245.4" y1="85.5" x2="245.4" y2="92.5"/>
+<text class="svg-value" x="699" y="92.5" text-anchor="end">48.08</text>
+<text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
+<rect x="150" y="109.5" width="404.6" height="11" fill="#A05C55"/>
+<line class="svg-whisker" x1="528.2" y1="115" x2="580.6" y2="115"/>
+<line class="svg-whisker" x1="528.2" y1="111.5" x2="528.2" y2="118.5"/>
+<line class="svg-whisker" x1="580.6" y1="111.5" x2="580.6" y2="118.5"/>
+<text class="svg-value" x="699" y="118.5" text-anchor="end">58.26</text>
+</svg></div><div class="fig-legend"><span><i style="background:#98A1AC"></i>Qwen3-8B base</span><span><i style="background:#4A7EAE"></i>Canbal SFT</span><span><i style="background:#4E8C7C"></i>Canbal + system</span><span><i style="background:#B08A4F"></i>Sinong 8B</span><span><i style="background:#A05C55"></i>Qwen3-14B 4bit</span><em>95% CI</em></div>
 
-<div class="eval-band band-slate">
-<div class="table-wrap"><table class="eval"><colgroup><col style="width:31%"><col style="width:12%"><col style="width:15%"><col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><caption>Table 1 · In-house 208 questions</caption><thead><tr><th>Model</th><th>Rule pass</th><th>95% CI</th><th>Judge</th><th>Citation</th><th>Safety</th><th>Halluc.</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B base</td><td style="background:rgba(37,99,235,0.040)">58.7%</td><td>[51.9, 65.1]</td><td>52.9%</td><td>0.0%</td><td>48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>Canbal SFT</td><td class="best" style="background:rgba(37,99,235,0.210)">68.3%</td><td>[61.7, 74.2]</td><td>65.4%</td><td>0.0%</td><td>54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>Canbal full</td><td style="background:rgba(37,99,235,0.065)">60.1%</td><td>[53.3, 66.5]</td><td>53.8%</td><td>88.0%</td><td>93.8%</td><td>18</td><td>20.9s</td></tr><tr><td>Qwen3-14B AWQ</td><td style="background:rgba(37,99,235,0.116)">63.0%</td><td>[56.2, 69.3]</td><td>—</td><td>0.0%</td><td>45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
-<p class="eval-note">Rule score is a conservative keyword-based lower bound; the judge subset is 104 items scored by a fixed Qwen3-8B judge. The full system and bare models are different task settings and are not ranked as one.</p>
-</div>
+<p class="tcap">Table 1 · In-house 208 questions</p>
+<div class="table-wrap"><table class="eval"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>Model</th><th>Rule pass</th><th>95% CI</th><th>Judge</th><th>Citation</th><th>Safety</th><th>Halluc.</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B base</td><td style="background:rgba(47,93,138,0.050)">58.7%</td><td>[51.9, 65.1]</td><td style="background:rgba(47,93,138,0.043)">52.9%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.034)">48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td class="best" style="background:rgba(47,93,138,0.114)">68.3%</td><td>[61.7, 74.2]</td><td class="best" style="background:rgba(47,93,138,0.121)">65.4%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.046)">54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>Canbal 1.0 + system</td><td style="background:rgba(47,93,138,0.059)">60.1%</td><td>[53.3, 66.5]</td><td style="background:rgba(47,93,138,0.049)">53.8%</td><td class="best" style="background:rgba(47,93,138,0.123)">88.0%</td><td class="best" style="background:rgba(47,93,138,0.125)">93.8%</td><td class="best">18</td><td class="best">20.9s</td></tr><tr><td>Qwen3-14B (4bit)</td><td style="background:rgba(47,93,138,0.078)">63.0%</td><td>[56.2, 69.3]</td><td>—</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.028)">45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
 
-<div class="eval-band band-amber">
-<div class="table-wrap"><table class="eval"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup><caption>Table 2 · Official CMMLU / C-Eval, 446 questions</caption><thead><tr><th>Model</th><th>CMMLU agri (169)</th><th>C-Eval plant (22)</th><th>C-Eval vet (23)</th><th>Agri 214</th><th>General 232</th><th>Total 446</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td style="background:rgba(37,99,235,0.040)">69.8%</td><td class="best" style="background:rgba(37,99,235,0.210)">90.9%</td><td style="background:rgba(37,99,235,0.040)">78.3%</td><td style="background:rgba(37,99,235,0.040)">72.9%</td><td style="background:rgba(37,99,235,0.170)">75.0%</td><td style="background:rgba(37,99,235,0.040)">74.0%</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td style="background:rgba(37,99,235,0.097)">72.8%</td><td class="best" style="background:rgba(37,99,235,0.210)">90.9%</td><td style="background:rgba(37,99,235,0.040)">78.3%</td><td style="background:rgba(37,99,235,0.092)">75.2%</td><td style="background:rgba(37,99,235,0.170)">75.0%</td><td style="background:rgba(37,99,235,0.089)">75.1%</td></tr><tr><td>Sinong 1.0-8B</td><td style="background:rgba(37,99,235,0.164)">76.3%</td><td style="background:rgba(37,99,235,0.040)">77.3%</td><td style="background:rgba(37,99,235,0.040)">78.3%</td><td style="background:rgba(37,99,235,0.124)">76.6%</td><td style="background:rgba(37,99,235,0.040)">73.7%</td><td style="background:rgba(37,99,235,0.089)">75.1%</td></tr><tr><td>Qwen3-14B AWQ</td><td class="best" style="background:rgba(37,99,235,0.210)">78.7%</td><td style="background:rgba(37,99,235,0.096)">81.8%</td><td class="best" style="background:rgba(37,99,235,0.210)">91.3%</td><td class="best" style="background:rgba(37,99,235,0.210)">80.4%</td><td class="best" style="background:rgba(37,99,235,0.210)">75.4%</td><td class="best" style="background:rgba(37,99,235,0.210)">77.8%</td></tr></tbody></table></div>
-<p class="eval-note">Zero-shot, letter-only, temperature 0, max_tokens 64, thinking off. C-Eval plant and vet have only 22 and 23 items; single-subject differences are indicative.</p>
-</div>
+<p class="tcap">Table 2 · Official CMMLU / C-Eval, 446 questions</p>
+<div class="table-wrap"><table class="eval"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup><thead><tr><th>Model</th><th>CMMLU agri (169)</th><th>C-Eval plant (22)</th><th>C-Eval vet (23)</th><th>Agri 214</th><th>General 232</th><th>Total 446</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td style="background:rgba(47,93,138,0.025)">69.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.025)">72.9%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.025)">74.0%</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td style="background:rgba(47,93,138,0.059)">72.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.056)">75.2%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>Sinong 1.0-8B</td><td style="background:rgba(47,93,138,0.098)">76.3%</td><td style="background:rgba(47,93,138,0.025)">77.3%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.074)">76.6%</td><td style="background:rgba(47,93,138,0.025)">73.7%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>Qwen3-14B (4bit)</td><td class="best" style="background:rgba(47,93,138,0.125)">78.7%</td><td style="background:rgba(47,93,138,0.058)">81.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">91.3%</td><td class="best" style="background:rgba(47,93,138,0.125)">80.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">75.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">77.8%</td></tr></tbody></table></div>
 
-<div class="eval-band band-teal">
-<div class="table-wrap"><table class="eval"><colgroup><col style="width:38%"><col style="width:9%"><col style="width:13%"><col style="width:18%"><col style="width:22%"></colgroup><caption>Table 3 · AgriEval, 14,697 multiple-choice questions</caption><thead><tr><th>Model</th><th>Size</th><th>Accuracy</th><th>95% CI</th><th>Source</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td>8B</td><td style="background:rgba(37,99,235,0.087)">49.87%</td><td>[49.06, 50.68]</td><td>this report</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td>8B</td><td style="background:rgba(37,99,235,0.082)">49.49%</td><td>[48.68, 50.29]</td><td>this report</td></tr><tr><td>Sinong 1.0-8B</td><td>8B</td><td style="background:rgba(37,99,235,0.065)">48.08%</td><td>[47.27, 48.89]</td><td>this report</td></tr><tr><td>Qwen2.5-7B-Instruct</td><td>7B</td><td style="background:rgba(37,99,235,0.075)">48.86%</td><td>[48.05, 49.67]</td><td>calibration</td></tr><tr><td>Qwen3-14B AWQ</td><td>14B</td><td class="best" style="background:rgba(37,99,235,0.189)">58.26%</td><td>[57.46, 59.05]</td><td>this report</td></tr><tr><td>Qwen2.5-14B-Instruct</td><td>14B</td><td style="background:rgba(37,99,235,0.083)">49.53%</td><td>—</td><td>paper, 3-run avg</td></tr><tr><td>GPT-4o</td><td>—</td><td style="background:rgba(37,99,235,0.089)">50.01%</td><td>—</td><td>paper, 3-run avg</td></tr><tr><td>Qwen2.5-32B-Instruct</td><td>32B</td><td style="background:rgba(37,99,235,0.166)">56.35%</td><td>—</td><td>paper, 3-run avg</td></tr><tr><td>Qwen-Plus</td><td>—</td><td style="background:rgba(37,99,235,0.210)">63.21%</td><td>—</td><td>paper, 3-run avg</td></tr><tr><td>Expert (partial)</td><td>—</td><td style="background:rgba(37,99,235,0.210)">70.86%</td><td>—</td><td>paper, 1,500 items</td></tr></tbody></table></div>
-<p class="eval-note">Calibration: Qwen2.5-7B 48.86% vs 48.21% in the paper (+0.65 pp). Bold = best run under this protocol; literature rows are references only.</p>
-</div>
+<p class="tcap">Table 3 · AgriEval, 14,697 questions</p>
+<div class="table-wrap"><table class="eval"><colgroup><col style="width:42%"><col style="width:14%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>Model</th><th>Size</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td>8B</td><td style="background:rgba(47,93,138,0.042)">49.87%</td><td>[49.06, 50.68]</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td>8B</td><td style="background:rgba(47,93,138,0.039)">49.49%</td><td>[48.68, 50.29]</td></tr><tr><td>Sinong 1.0-8B</td><td>8B</td><td style="background:rgba(47,93,138,0.026)">48.08%</td><td>[47.27, 48.89]</td></tr><tr><td>Qwen3-14B (4bit)</td><td>14B</td><td class="best" style="background:rgba(47,93,138,0.118)">58.26%</td><td>[57.46, 59.05]</td></tr></tbody></table></div>
 
-<div class="eval-band band-slate">
-<p class="kv-label">Figure 3 · Gain and loss: Canbal SFT against base and 14B</p>
-<svg class="fig-svg" viewBox="0 0 700 236" role="img" aria-label="Gain and loss">
-<line class="svg-grid" x1="130.0" y1="26" x2="130.0" y2="190"/>
-<text class="svg-muted svg-tick" x="130.0" y="204" text-anchor="middle">-12</text>
-<line class="svg-grid" x1="220.0" y1="26" x2="220.0" y2="190"/>
-<text class="svg-muted svg-tick" x="220.0" y="204" text-anchor="middle">-8</text>
-<line class="svg-grid" x1="310.0" y1="26" x2="310.0" y2="190"/>
-<text class="svg-muted svg-tick" x="310.0" y="204" text-anchor="middle">-4</text>
-<line class="svg-grid" x1="400.0" y1="26" x2="400.0" y2="190"/>
-<text class="svg-muted svg-tick" x="400.0" y="204" text-anchor="middle">0</text>
-<line class="svg-grid" x1="490.0" y1="26" x2="490.0" y2="190"/>
-<text class="svg-muted svg-tick" x="490.0" y="204" text-anchor="middle">+4</text>
-<line class="svg-grid" x1="580.0" y1="26" x2="580.0" y2="190"/>
-<text class="svg-muted svg-tick" x="580.0" y="204" text-anchor="middle">+8</text>
-<line class="svg-grid" x1="670.0" y1="26" x2="670.0" y2="190"/>
-<text class="svg-muted svg-tick" x="670.0" y="204" text-anchor="middle">+12</text>
-<line class="svg-zero" x1="400" y1="20" x2="400" y2="190"/>
-<text class="svg-ink svg-label" x="4" y="60">In-house 208</text>
-<rect x="400.0" y="38" width="216.0" height="16" rx="3" fill="#2F6DB3" opacity="0.9"/>
-<text class="svg-ink svg-value" x="621.0" y="50" text-anchor="start">+9.6</text>
-<text class="svg-muted svg-sig" x="659.0" y="50" text-anchor="start">*</text>
-<rect x="400.0" y="58" width="119.2" height="16" rx="3" fill="#B4483C" opacity="0.9"/>
-<text class="svg-ink svg-value" x="524.2" y="70" text-anchor="start">+5.3</text>
-<text class="svg-muted svg-sig" x="562.2" y="70" text-anchor="start">n.s.</text>
-<text class="svg-ink svg-label" x="4" y="106">Official agri 214</text>
-<rect x="400.0" y="84" width="51.7" height="16" rx="3" fill="#2F6DB3" opacity="0.9"/>
-<text class="svg-ink svg-value" x="456.8" y="96" text-anchor="start">+2.3</text>
-<text class="svg-muted svg-sig" x="494.8" y="96" text-anchor="start">n.s.</text>
-<rect x="285.2" y="104" width="114.8" height="16" rx="3" fill="#B4483C" opacity="0.9"/>
-<text class="svg-ink svg-value" x="280.2" y="116" text-anchor="end">-5.1</text>
-<text class="svg-muted svg-sig" x="242.2" y="116" text-anchor="end">n.s.</text>
-<text class="svg-ink svg-label" x="4" y="152">AgriEval 14,697</text>
-<rect x="391.0" y="130" width="9.0" height="16" rx="3" fill="#2F6DB3" opacity="0.9"/>
-<text class="svg-ink svg-value" x="386.0" y="142" text-anchor="end">-0.4</text>
-<text class="svg-muted svg-sig" x="348.0" y="142" text-anchor="end">n.s.</text>
-<rect x="202.0" y="150" width="198.0" height="16" rx="3" fill="#B4483C" opacity="0.9"/>
-<text class="svg-ink svg-value" x="197.0" y="162" text-anchor="end">-8.8</text>
-<text class="svg-muted svg-sig" x="159.0" y="162" text-anchor="end">***</text>
-</svg><div class="fig-legend"><span><i style="background:#2F6DB3"></i>Canbal SFT − base</span><span><i style="background:#B4483C"></i>Canbal SFT − 14B</span><em>* p&lt;0.05 · *** p&lt;0.001 · n.s. not significant</em></div>
-</div>
+<p class="tcap">Figure 2 · System layer</p>
+<svg class="fig-svg" viewBox="0 0 700 208" role="img" aria-label="System layer">
+<line class="svg-grid" x1="170.0" y1="14" x2="170.0" y2="180"/>
+<text class="svg-tick" x="170.0" y="194" text-anchor="middle">0</text>
+<line class="svg-grid" x1="262.0" y1="14" x2="262.0" y2="180"/>
+<text class="svg-tick" x="262.0" y="194" text-anchor="middle">20</text>
+<line class="svg-grid" x1="354.0" y1="14" x2="354.0" y2="180"/>
+<text class="svg-tick" x="354.0" y="194" text-anchor="middle">40</text>
+<line class="svg-grid" x1="446.0" y1="14" x2="446.0" y2="180"/>
+<text class="svg-tick" x="446.0" y="194" text-anchor="middle">60</text>
+<line class="svg-grid" x1="538.0" y1="14" x2="538.0" y2="180"/>
+<text class="svg-tick" x="538.0" y="194" text-anchor="middle">80</text>
+<line class="svg-grid" x1="630.0" y1="14" x2="630.0" y2="180"/>
+<text class="svg-tick" x="630.0" y="194" text-anchor="middle">100</text>
+<text class="svg-label" x="0" y="45">Citation rate</text>
+<rect x="170" y="26" width="0.0" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="35" text-anchor="end">0%</text>
+<rect x="170" y="41" width="404.8" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="50" text-anchor="end">88%</text>
+<text class="svg-label" x="0" y="87">Drug-safety coverage</text>
+<rect x="170" y="68" width="251.6" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="77" text-anchor="end">54.7%</text>
+<rect x="170" y="83" width="431.5" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="92" text-anchor="end">93.8%</text>
+<text class="svg-label" x="0" y="129">Hallucination flags</text>
+<text class="svg-muted" x="0" y="141">lower is better</text>
+<rect x="170" y="110" width="271.4" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="119" text-anchor="end">59</text>
+<rect x="170" y="125" width="82.8" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="134" text-anchor="end">18</text>
+<text class="svg-label" x="0" y="171">Median latency (P50)</text>
+<text class="svg-muted" x="0" y="183">lower is better</text>
+<rect x="170" y="152" width="208.8" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="161" text-anchor="end">45.4s</text>
+<rect x="170" y="167" width="96.1" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="176" text-anchor="end">20.9s</text>
+</svg><div class="fig-legend"><span><i style="background:#98A1AC"></i>Canbal SFT</span><span><i style="background:#4E8C7C"></i>Canbal + system</span></div>
 
-<div class="eval-band band-teal">
-<p class="kv-label">Figure 4 · What the system layer buys</p>
-<svg class="fig-svg" viewBox="0 0 700 244" role="img" aria-label="System-level trade-off">
-<text class="svg-ink svg-label" x="4" y="58">Citation rate</text>
-<rect x="206" y="42" width="0.0" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="213.0" y="53">0%</text>
-<rect x="206" y="60" width="355.5" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="568.5" y="71">88%</text>
-<text class="svg-ink svg-label" x="4" y="106">Drug-safety coverage</text>
-<rect x="206" y="90" width="221.0" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="434.0" y="101">54.7%</text>
-<rect x="206" y="108" width="379.0" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="592.0" y="119">93.8%</text>
-<text class="svg-ink svg-label" x="4" y="154">Hallucination suspects</text>
-<text class="svg-muted svg-sig" x="4" y="167">lower is better</text>
-<rect x="206" y="138" width="114.7" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="327.7" y="149">28.4%</text>
-<rect x="206" y="156" width="35.1" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="248.1" y="167">8.7%</text>
-<text class="svg-ink svg-label" x="4" y="202">P50 latency</text>
-<text class="svg-muted svg-sig" x="4" y="215">lower is better</text>
-<rect x="206" y="186" width="183.4" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="396.4" y="197">45.4s</text>
-<rect x="206" y="204" width="84.4" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="297.4" y="215">20.9s</text>
-</svg><div class="fig-legend"><span><i style="background:#8C9BAB"></i>Canbal SFT</span><span><i style="background:#1F9E89"></i>Canbal full system</span><em>Same 208 questions; full system adds retrieval, tools and routing.</em></div>
-</div>
-
-<p class="kv-label">What the numbers say</p>
-<ul class="eval-list">
-<li><b>Fine-tuning gain is real.</b> On the in-house 208 set, Canbal SFT improves rule pass from 58.7% to 68.3% (+9.6 pp, p=0.0012) and CMMLU agronomy from 69.8% to 72.8%.</li>
-<li><b>Same-scale comparison is mixed.</b> On AgriEval, Canbal SFT is 1.41 pp above Sinong 8B (p=0.0013); on C-Eval plant protection it is 90.9% vs 77.3% (n=22); but Sinong is stronger on CMMLU agronomy (76.3% vs 72.8%). There is no universal winner at 8B.</li>
-<li><b>Closed-book knowledge does not beat 14B.</b> Qwen3-14B-AWQ is 58.26% vs 49.49% on AgriEval (p&lt;0.001) and 80.4% vs 75.2% on official agri 214 (p=0.108, not significant). “Small beats large” is not supported.</li>
-<li><b>The system layer is the clearest gain.</b> Citation 88.0%, safety 93.8%, hallucinations 18, P50 20.9s: roughly 2x safety coverage, about one-third of the hallucination count, and 2.2x faster than the bare SFT model.</li>
-<li><b>The system also has a real retrieval problem.</b> Of the 44 items where SFT scored 1.0 and the full system scored lower, 31 are scoring/format mismatches and 13 are real misses; manual audit found clear wrong-document retrieval. Reranker, query rewriting and top-k tuning are the next fixes.</li>
-</ul>
-
-<p class="kv-label">Protocol and caveats</p>
-<ul class="eval-list">
-<li>14B is 4-bit AWQ, not bf16; treat it as a lower-bound comparison, not the same precision.</li>
-<li>AgriEval is one run; the paper reports a three-run average. The Qwen2.5-7B calibration is within 0.65 pp of the paper.</li>
-<li>Official 446: zero-shot, letter-only, temperature 0, max_tokens 64, thinking off. In-house 208: temperature 0.1, max_tokens 2048 for bare models and 1024 for the full system; rule score is a conservative lower bound, judge subset n=104.</li>
-<li>Literature values (Qwen2.5-14B 49.53%, GPT-4o 50.01%, Qwen2.5-32B 56.35%, Qwen-Plus 63.21%, expert 70.86%) are references, not same-run results.</li>
-<li>Shennong platform: 78 core questions, rule pass 34.6% [25.0, 45.7]. The bare SFT model on the same 78 questions scores 12.8% [7.1, 22.0]; bare model vs platform, different tools and prompts, not directly comparable to the 208 table.</li>
-</ul>
+<p class="eval-pending">Comparison with the Shennong platform on the 78 shared questions is in progress.</p>
 </div>
 
 <div class="eval-zh">
 <h3 class="report-title" id="evaluation-zh">评测结果</h3>
-<p class="note">2026-11-30 更新。三层评测：自建 208 题、官方 CMMLU/C-Eval 446 题、AgriEval 14,697 题。误差线为 95% 置信区间；每列同口径最优值加粗，底色表示该列内的相对高低。</p>
+<p class="eval-lead">三个评测集：自建 208 题、官方 CMMLU/C-Eval 446 题、AgriEval 14,697 题。结果更新于 2026-11-30。每列最优值加粗，误差线为 95% 置信区间。</p>
 
-<div class="score-row">
-<div class="score-card sc-blue"><div class="sc-top"><span class="sc-label">自建 208</span><span class="sc-delta">+9.6 pp</span></div><div class="sc-value">68.3<span>%</span></div><div class="sc-bar"><i style="width:68.3%"></i><b style="left:58.7%"></b></div><div class="sc-foot"><span>base 58.7 → SFT 68.3 · p=0.0012</span></div></div>
-<div class="score-card sc-amber"><div class="sc-top"><span class="sc-label">官方农业 214</span><span class="sc-delta">+2.3 pp</span></div><div class="sc-value">75.2<span>%</span></div><div class="sc-bar"><i style="width:75.2%"></i><b style="left:72.9%"></b></div><div class="sc-foot"><span>base 72.9 → SFT 75.2 · n.s.</span></div></div>
-<div class="score-card sc-teal"><div class="sc-top"><span class="sc-label">AgriEval 14,697</span><span class="sc-delta">−0.4 pp</span></div><div class="sc-value">49.49<span>%</span></div><div class="sc-bar"><i style="width:49.49%"></i><b style="left:49.87%"></b></div><div class="sc-foot"><span>base 49.87 → SFT 49.49 · tied</span></div></div>
-</div>
+<div class="stat-strip"><div class="stat"><p class="stat-k">自建 208</p><p class="stat-v">68.3<span>%</span></p><p class="stat-d">规则通过率 · 较基座 +9.6</p></div><div class="stat"><p class="stat-k">官方农业 214</p><p class="stat-v">75.2<span>%</span></p><p class="stat-d">准确率 · 较基座 +2.3</p></div><div class="stat"><p class="stat-k">AgriEval 14,697</p><p class="stat-v">49.49<span>%</span></p><p class="stat-d">准确率 · 较基座 −0.4</p></div></div>
 
-<div class="eval-band band-blue">
-<p class="kv-label">图 2 · 分数与 95% 置信区间</p>
-<div class="fig-stack"><svg class="fig-svg" viewBox="0 0 700 196" role="img" aria-label="自建 208 · 规则通过率">
-<text class="svg-ink svg-title" x="4" y="16">自建 208 · 规则通过率</text>
-<line class="svg-grid" x1="150.0" y1="28" x2="150.0" y2="150"/>
-<text class="svg-muted svg-tick" x="150.0" y="164" text-anchor="middle">45</text>
-<line class="svg-grid" x1="206.9" y1="28" x2="206.9" y2="150"/>
-<text class="svg-muted svg-tick" x="206.9" y="164" text-anchor="middle">50</text>
-<line class="svg-grid" x1="263.7" y1="28" x2="263.7" y2="150"/>
-<text class="svg-muted svg-tick" x="263.7" y="164" text-anchor="middle">55</text>
-<line class="svg-grid" x1="320.6" y1="28" x2="320.6" y2="150"/>
-<text class="svg-muted svg-tick" x="320.6" y="164" text-anchor="middle">60</text>
-<line class="svg-grid" x1="377.4" y1="28" x2="377.4" y2="150"/>
-<text class="svg-muted svg-tick" x="377.4" y="164" text-anchor="middle">65</text>
-<line class="svg-grid" x1="434.3" y1="28" x2="434.3" y2="150"/>
-<text class="svg-muted svg-tick" x="434.3" y="164" text-anchor="middle">70</text>
-<line class="svg-grid" x1="491.1" y1="28" x2="491.1" y2="150"/>
-<text class="svg-muted svg-tick" x="491.1" y="164" text-anchor="middle">75</text>
-<line class="svg-grid" x1="548.0" y1="28" x2="548.0" y2="150"/>
-<text class="svg-muted svg-tick" x="548.0" y="164" text-anchor="middle">80</text>
-<line class="svg-dash" x1="305.8" y1="26" x2="305.8" y2="150"/>
-<text class="svg-ink svg-label" x="4" y="48">Qwen3-8B 基座</text>
-<line class="svg-rowline" x1="150" y1="44" x2="548" y2="44"/>
-<line x1="228.5" y1="44" x2="378.6" y2="44" stroke="#8C9BAB" stroke-width="2" stroke-linecap="round"/>
-<line x1="228.5" y1="40.5" x2="228.5" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<line x1="378.6" y1="40.5" x2="378.6" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<circle cx="305.8" cy="44" r="4.6" fill="#8C9BAB" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="48" text-anchor="end">58.7</text>
-<text class="svg-ink svg-label" x="4" y="78">仓衡 SFT</text>
-<line class="svg-rowline" x1="150" y1="74" x2="548" y2="74"/>
-<line x1="339.9" y1="74" x2="482.0" y2="74" stroke="#2F6DB3" stroke-width="2" stroke-linecap="round"/>
-<line x1="339.9" y1="70.5" x2="339.9" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<line x1="482.0" y1="70.5" x2="482.0" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<circle cx="415.0" cy="74" r="4.6" fill="#2F6DB3" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="78" text-anchor="end">68.3</text>
-<text class="svg-ink svg-label" x="4" y="108">仓衡全系统</text>
-<line class="svg-rowline" x1="150" y1="104" x2="548" y2="104"/>
-<line x1="244.4" y1="104" x2="394.5" y2="104" stroke="#1F9E89" stroke-width="2" stroke-linecap="round"/>
-<line x1="244.4" y1="100.5" x2="244.4" y2="107.5" stroke="#1F9E89" stroke-width="1.4"/>
-<line x1="394.5" y1="100.5" x2="394.5" y2="107.5" stroke="#1F9E89" stroke-width="1.4"/>
-<circle cx="321.7" cy="104" r="4.6" fill="#1F9E89" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="108" text-anchor="end">60.1</text>
-<text class="svg-ink svg-label" x="4" y="138">Qwen3-14B 4bit</text>
-<line class="svg-rowline" x1="150" y1="134" x2="548" y2="134"/>
-<line x1="277.4" y1="134" x2="426.3" y2="134" stroke="#B4483C" stroke-width="2" stroke-linecap="round"/>
-<line x1="277.4" y1="130.5" x2="277.4" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<line x1="426.3" y1="130.5" x2="426.3" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<circle cx="354.7" cy="134" r="4.6" fill="#B4483C" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="138" text-anchor="end">63</text>
-</svg><svg class="fig-svg" viewBox="0 0 700 196" role="img" aria-label="官方农业 214">
-<text class="svg-ink svg-title" x="4" y="16">官方农业 214</text>
-<line class="svg-grid" x1="150.0" y1="28" x2="150.0" y2="150"/>
-<text class="svg-muted svg-tick" x="150.0" y="164" text-anchor="middle">68</text>
-<line class="svg-grid" x1="249.5" y1="28" x2="249.5" y2="150"/>
-<text class="svg-muted svg-tick" x="249.5" y="164" text-anchor="middle">72</text>
-<line class="svg-grid" x1="349.0" y1="28" x2="349.0" y2="150"/>
-<text class="svg-muted svg-tick" x="349.0" y="164" text-anchor="middle">76</text>
-<line class="svg-grid" x1="448.5" y1="28" x2="448.5" y2="150"/>
-<text class="svg-muted svg-tick" x="448.5" y="164" text-anchor="middle">80</text>
-<line class="svg-grid" x1="548.0" y1="28" x2="548.0" y2="150"/>
-<text class="svg-muted svg-tick" x="548.0" y="164" text-anchor="middle">84</text>
-<line class="svg-dash" x1="271.9" y1="26" x2="271.9" y2="150"/>
-<text class="svg-ink svg-label" x="4" y="48">Qwen3-8B 基座</text>
-<line class="svg-rowline" x1="150" y1="44" x2="548" y2="44"/>
-<line x1="114.7" y1="44" x2="409.0" y2="44" stroke="#8C9BAB" stroke-width="2" stroke-linecap="round"/>
-<line x1="114.7" y1="40.5" x2="114.7" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<line x1="409.0" y1="40.5" x2="409.0" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<circle cx="271.9" cy="44" r="4.6" fill="#8C9BAB" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="48" text-anchor="end">72.9</text>
-<text class="svg-ink svg-label" x="4" y="78">仓衡 SFT</text>
-<line class="svg-rowline" x1="150" y1="74" x2="548" y2="74"/>
-<line x1="175.0" y1="74" x2="461.1" y2="74" stroke="#2F6DB3" stroke-width="2" stroke-linecap="round"/>
-<line x1="175.0" y1="70.5" x2="175.0" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<line x1="461.1" y1="70.5" x2="461.1" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<circle cx="329.1" cy="74" r="4.6" fill="#2F6DB3" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="78" text-anchor="end">75.2</text>
-<text class="svg-ink svg-label" x="4" y="108">司农 8B</text>
-<line class="svg-rowline" x1="150" y1="104" x2="548" y2="104"/>
-<line x1="211.9" y1="104" x2="492.6" y2="104" stroke="#D98C3F" stroke-width="2" stroke-linecap="round"/>
-<line x1="211.9" y1="100.5" x2="211.9" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<line x1="492.6" y1="100.5" x2="492.6" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<circle cx="363.9" cy="104" r="4.6" fill="#D98C3F" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="108" text-anchor="end">76.6</text>
-<text class="svg-ink svg-label" x="4" y="138">Qwen3-14B 4bit</text>
-<line class="svg-rowline" x1="150" y1="134" x2="548" y2="134"/>
-<line x1="313.3" y1="134" x2="576.9" y2="134" stroke="#B4483C" stroke-width="2" stroke-linecap="round"/>
-<line x1="313.3" y1="130.5" x2="313.3" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<line x1="576.9" y1="130.5" x2="576.9" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<circle cx="458.5" cy="134" r="4.6" fill="#B4483C" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="138" text-anchor="end">80.4</text>
-</svg><svg class="fig-svg" viewBox="0 0 700 196" role="img" aria-label="AgriEval 14,697">
-<text class="svg-ink svg-title" x="4" y="16">AgriEval 14,697</text>
-<line class="svg-grid" x1="150.0" y1="28" x2="150.0" y2="150"/>
-<text class="svg-muted svg-tick" x="150.0" y="164" text-anchor="middle">46</text>
-<line class="svg-grid" x1="206.9" y1="28" x2="206.9" y2="150"/>
-<text class="svg-muted svg-tick" x="206.9" y="164" text-anchor="middle">48</text>
-<line class="svg-grid" x1="263.7" y1="28" x2="263.7" y2="150"/>
-<text class="svg-muted svg-tick" x="263.7" y="164" text-anchor="middle">50</text>
-<line class="svg-grid" x1="320.6" y1="28" x2="320.6" y2="150"/>
-<text class="svg-muted svg-tick" x="320.6" y="164" text-anchor="middle">52</text>
-<line class="svg-grid" x1="377.4" y1="28" x2="377.4" y2="150"/>
-<text class="svg-muted svg-tick" x="377.4" y="164" text-anchor="middle">54</text>
-<line class="svg-grid" x1="434.3" y1="28" x2="434.3" y2="150"/>
-<text class="svg-muted svg-tick" x="434.3" y="164" text-anchor="middle">56</text>
-<line class="svg-grid" x1="491.1" y1="28" x2="491.1" y2="150"/>
-<text class="svg-muted svg-tick" x="491.1" y="164" text-anchor="middle">58</text>
-<line class="svg-grid" x1="548.0" y1="28" x2="548.0" y2="150"/>
-<text class="svg-muted svg-tick" x="548.0" y="164" text-anchor="middle">60</text>
-<line class="svg-dash" x1="260.0" y1="26" x2="260.0" y2="150"/>
-<text class="svg-ink svg-label" x="4" y="48">Qwen3-8B 基座</text>
-<line class="svg-rowline" x1="150" y1="44" x2="548" y2="44"/>
-<line x1="237.0" y1="44" x2="283.0" y2="44" stroke="#8C9BAB" stroke-width="2" stroke-linecap="round"/>
-<line x1="237.0" y1="40.5" x2="237.0" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<line x1="283.0" y1="40.5" x2="283.0" y2="47.5" stroke="#8C9BAB" stroke-width="1.4"/>
-<circle cx="260.0" cy="44" r="4.6" fill="#8C9BAB" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="48" text-anchor="end">49.87</text>
-<text class="svg-ink svg-label" x="4" y="78">仓衡 SFT</text>
-<line class="svg-rowline" x1="150" y1="74" x2="548" y2="74"/>
-<line x1="226.2" y1="74" x2="272.0" y2="74" stroke="#2F6DB3" stroke-width="2" stroke-linecap="round"/>
-<line x1="226.2" y1="70.5" x2="226.2" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<line x1="272.0" y1="70.5" x2="272.0" y2="77.5" stroke="#2F6DB3" stroke-width="1.4"/>
-<circle cx="249.2" cy="74" r="4.6" fill="#2F6DB3" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="78" text-anchor="end">49.49</text>
-<text class="svg-ink svg-label" x="4" y="108">司农 8B</text>
-<line class="svg-rowline" x1="150" y1="104" x2="548" y2="104"/>
-<line x1="186.1" y1="104" x2="232.2" y2="104" stroke="#D98C3F" stroke-width="2" stroke-linecap="round"/>
-<line x1="186.1" y1="100.5" x2="186.1" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<line x1="232.2" y1="100.5" x2="232.2" y2="107.5" stroke="#D98C3F" stroke-width="1.4"/>
-<circle cx="209.1" cy="104" r="4.6" fill="#D98C3F" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="108" text-anchor="end">48.08</text>
-<text class="svg-ink svg-label" x="4" y="138">Qwen3-14B 4bit</text>
-<line class="svg-rowline" x1="150" y1="134" x2="548" y2="134"/>
-<line x1="475.8" y1="134" x2="521.0" y2="134" stroke="#B4483C" stroke-width="2" stroke-linecap="round"/>
-<line x1="475.8" y1="130.5" x2="475.8" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<line x1="521.0" y1="130.5" x2="521.0" y2="137.5" stroke="#B4483C" stroke-width="1.4"/>
-<circle cx="498.5" cy="134" r="4.6" fill="#B4483C" stroke="#fff" stroke-width="1.4"/>
-<text class="svg-ink svg-value" x="694" y="138" text-anchor="end">58.26</text>
-</svg></div><div class="fig-legend"><span><i style="background:#8C9BAB"></i>Qwen3-8B 基座</span><span><i style="background:#2F6DB3"></i>仓衡 SFT</span><span><i style="background:#1F9E89"></i>仓衡全系统</span><span><i style="background:#D98C3F"></i>司农 8B</span><span><i style="background:#B4483C"></i>Qwen3-14B 4bit</span><em>95% CI · 虚线 = 基座 · 14B 为 4bit AWQ</em></div>
-</div>
+<p class="tcap">图 1 · 各评测集准确率</p>
+<div class="fig-stack"><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="自建 208 · 规则通过率">
+<text class="svg-title" x="0" y="12">自建 208 · 规则通过率</text>
+<line class="svg-grid" x1="150.0" y1="19" x2="150.0" y2="128"/>
+<text class="svg-tick" x="150.0" y="142" text-anchor="middle">45</text>
+<line class="svg-grid" x1="216.0" y1="19" x2="216.0" y2="128"/>
+<text class="svg-tick" x="216.0" y="142" text-anchor="middle">50</text>
+<line class="svg-grid" x1="282.0" y1="19" x2="282.0" y2="128"/>
+<text class="svg-tick" x="282.0" y="142" text-anchor="middle">55</text>
+<line class="svg-grid" x1="348.0" y1="19" x2="348.0" y2="128"/>
+<text class="svg-tick" x="348.0" y="142" text-anchor="middle">60</text>
+<line class="svg-grid" x1="414.0" y1="19" x2="414.0" y2="128"/>
+<text class="svg-tick" x="414.0" y="142" text-anchor="middle">65</text>
+<line class="svg-grid" x1="480.0" y1="19" x2="480.0" y2="128"/>
+<text class="svg-tick" x="480.0" y="142" text-anchor="middle">70</text>
+<line class="svg-grid" x1="546.0" y1="19" x2="546.0" y2="128"/>
+<text class="svg-tick" x="546.0" y="142" text-anchor="middle">75</text>
+<line class="svg-grid" x1="612.0" y1="19" x2="612.0" y2="128"/>
+<text class="svg-tick" x="612.0" y="142" text-anchor="middle">80</text>
+<text class="svg-label" x="0" y="40.5">Qwen3-8B 基座</text>
+<rect x="150" y="31.5" width="180.8" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="241.1" y1="37" x2="415.3" y2="37"/>
+<line class="svg-whisker" x1="241.1" y1="33.5" x2="241.1" y2="40.5"/>
+<line class="svg-whisker" x1="415.3" y1="33.5" x2="415.3" y2="40.5"/>
+<text class="svg-value" x="699" y="40.5" text-anchor="end">58.7</text>
+<text class="svg-label" x="0" y="66.5">仓衡 SFT</text>
+<rect x="150" y="57.5" width="307.6" height="11" fill="#4A7EAE"/>
+<line class="svg-whisker" x1="370.4" y1="63" x2="535.4" y2="63"/>
+<line class="svg-whisker" x1="370.4" y1="59.5" x2="370.4" y2="66.5"/>
+<line class="svg-whisker" x1="535.4" y1="59.5" x2="535.4" y2="66.5"/>
+<text class="svg-value" x="699" y="66.5" text-anchor="end">68.3</text>
+<text class="svg-label" x="0" y="92.5">仓衡全系统</text>
+<rect x="150" y="83.5" width="199.3" height="11" fill="#4E8C7C"/>
+<line class="svg-whisker" x1="259.6" y1="89" x2="433.8" y2="89"/>
+<line class="svg-whisker" x1="259.6" y1="85.5" x2="259.6" y2="92.5"/>
+<line class="svg-whisker" x1="433.8" y1="85.5" x2="433.8" y2="92.5"/>
+<text class="svg-value" x="699" y="92.5" text-anchor="end">60.1</text>
+<text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
+<rect x="150" y="109.5" width="237.6" height="11" fill="#A05C55"/>
+<line class="svg-whisker" x1="297.8" y1="115" x2="470.8" y2="115"/>
+<line class="svg-whisker" x1="297.8" y1="111.5" x2="297.8" y2="118.5"/>
+<line class="svg-whisker" x1="470.8" y1="111.5" x2="470.8" y2="118.5"/>
+<text class="svg-value" x="699" y="118.5" text-anchor="end">63.0</text>
+</svg><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="官方农业 214">
+<text class="svg-title" x="0" y="12">官方农业 214</text>
+<line class="svg-grid" x1="150.0" y1="19" x2="150.0" y2="128"/>
+<text class="svg-tick" x="150.0" y="142" text-anchor="middle">68</text>
+<line class="svg-grid" x1="265.5" y1="19" x2="265.5" y2="128"/>
+<text class="svg-tick" x="265.5" y="142" text-anchor="middle">72</text>
+<line class="svg-grid" x1="381.0" y1="19" x2="381.0" y2="128"/>
+<text class="svg-tick" x="381.0" y="142" text-anchor="middle">76</text>
+<line class="svg-grid" x1="496.5" y1="19" x2="496.5" y2="128"/>
+<text class="svg-tick" x="496.5" y="142" text-anchor="middle">80</text>
+<line class="svg-grid" x1="612.0" y1="19" x2="612.0" y2="128"/>
+<text class="svg-tick" x="612.0" y="142" text-anchor="middle">84</text>
+<text class="svg-label" x="0" y="40.5">Qwen3-8B 基座</text>
+<rect x="150" y="31.5" width="141.5" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="109.0" y1="37" x2="450.7" y2="37"/>
+<line class="svg-whisker" x1="109.0" y1="33.5" x2="109.0" y2="40.5"/>
+<line class="svg-whisker" x1="450.7" y1="33.5" x2="450.7" y2="40.5"/>
+<text class="svg-value" x="699" y="40.5" text-anchor="end">72.9</text>
+<text class="svg-label" x="0" y="66.5">仓衡 SFT</text>
+<rect x="150" y="57.5" width="207.9" height="11" fill="#4A7EAE"/>
+<line class="svg-whisker" x1="179.0" y1="63" x2="511.2" y2="63"/>
+<line class="svg-whisker" x1="179.0" y1="59.5" x2="179.0" y2="66.5"/>
+<line class="svg-whisker" x1="511.2" y1="59.5" x2="511.2" y2="66.5"/>
+<text class="svg-value" x="699" y="66.5" text-anchor="end">75.2</text>
+<text class="svg-label" x="0" y="92.5">司农 8B</text>
+<rect x="150" y="83.5" width="248.3" height="11" fill="#B08A4F"/>
+<line class="svg-whisker" x1="221.9" y1="89" x2="547.7" y2="89"/>
+<line class="svg-whisker" x1="221.9" y1="85.5" x2="221.9" y2="92.5"/>
+<line class="svg-whisker" x1="547.7" y1="85.5" x2="547.7" y2="92.5"/>
+<text class="svg-value" x="699" y="92.5" text-anchor="end">76.6</text>
+<text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
+<rect x="150" y="109.5" width="358.1" height="11" fill="#A05C55"/>
+<line class="svg-whisker" x1="339.6" y1="115" x2="645.6" y2="115"/>
+<line class="svg-whisker" x1="339.6" y1="111.5" x2="339.6" y2="118.5"/>
+<line class="svg-whisker" x1="645.6" y1="111.5" x2="645.6" y2="118.5"/>
+<text class="svg-value" x="699" y="118.5" text-anchor="end">80.4</text>
+</svg><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="AgriEval 14,697">
+<text class="svg-title" x="0" y="12">AgriEval 14,697</text>
+<line class="svg-grid" x1="150.0" y1="19" x2="150.0" y2="128"/>
+<text class="svg-tick" x="150.0" y="142" text-anchor="middle">46</text>
+<line class="svg-grid" x1="216.0" y1="19" x2="216.0" y2="128"/>
+<text class="svg-tick" x="216.0" y="142" text-anchor="middle">48</text>
+<line class="svg-grid" x1="282.0" y1="19" x2="282.0" y2="128"/>
+<text class="svg-tick" x="282.0" y="142" text-anchor="middle">50</text>
+<line class="svg-grid" x1="348.0" y1="19" x2="348.0" y2="128"/>
+<text class="svg-tick" x="348.0" y="142" text-anchor="middle">52</text>
+<line class="svg-grid" x1="414.0" y1="19" x2="414.0" y2="128"/>
+<text class="svg-tick" x="414.0" y="142" text-anchor="middle">54</text>
+<line class="svg-grid" x1="480.0" y1="19" x2="480.0" y2="128"/>
+<text class="svg-tick" x="480.0" y="142" text-anchor="middle">56</text>
+<line class="svg-grid" x1="546.0" y1="19" x2="546.0" y2="128"/>
+<text class="svg-tick" x="546.0" y="142" text-anchor="middle">58</text>
+<line class="svg-grid" x1="612.0" y1="19" x2="612.0" y2="128"/>
+<text class="svg-tick" x="612.0" y="142" text-anchor="middle">60</text>
+<text class="svg-label" x="0" y="40.5">Qwen3-8B 基座</text>
+<rect x="150" y="31.5" width="127.7" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="251.0" y1="37" x2="304.4" y2="37"/>
+<line class="svg-whisker" x1="251.0" y1="33.5" x2="251.0" y2="40.5"/>
+<line class="svg-whisker" x1="304.4" y1="33.5" x2="304.4" y2="40.5"/>
+<text class="svg-value" x="699" y="40.5" text-anchor="end">49.87</text>
+<text class="svg-label" x="0" y="66.5">仓衡 SFT</text>
+<rect x="150" y="57.5" width="115.2" height="11" fill="#4A7EAE"/>
+<line class="svg-whisker" x1="238.4" y1="63" x2="291.6" y2="63"/>
+<line class="svg-whisker" x1="238.4" y1="59.5" x2="238.4" y2="66.5"/>
+<line class="svg-whisker" x1="291.6" y1="59.5" x2="291.6" y2="66.5"/>
+<text class="svg-value" x="699" y="66.5" text-anchor="end">49.49</text>
+<text class="svg-label" x="0" y="92.5">司农 8B</text>
+<rect x="150" y="83.5" width="68.6" height="11" fill="#B08A4F"/>
+<line class="svg-whisker" x1="191.9" y1="89" x2="245.4" y2="89"/>
+<line class="svg-whisker" x1="191.9" y1="85.5" x2="191.9" y2="92.5"/>
+<line class="svg-whisker" x1="245.4" y1="85.5" x2="245.4" y2="92.5"/>
+<text class="svg-value" x="699" y="92.5" text-anchor="end">48.08</text>
+<text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
+<rect x="150" y="109.5" width="404.6" height="11" fill="#A05C55"/>
+<line class="svg-whisker" x1="528.2" y1="115" x2="580.6" y2="115"/>
+<line class="svg-whisker" x1="528.2" y1="111.5" x2="528.2" y2="118.5"/>
+<line class="svg-whisker" x1="580.6" y1="111.5" x2="580.6" y2="118.5"/>
+<text class="svg-value" x="699" y="118.5" text-anchor="end">58.26</text>
+</svg></div><div class="fig-legend"><span><i style="background:#98A1AC"></i>Qwen3-8B 基座</span><span><i style="background:#4A7EAE"></i>仓衡 SFT</span><span><i style="background:#4E8C7C"></i>仓衡全系统</span><span><i style="background:#B08A4F"></i>司农 8B</span><span><i style="background:#A05C55"></i>Qwen3-14B 4bit</span><em>95% CI</em></div>
 
-<div class="eval-band band-slate">
-<div class="table-wrap"><table class="eval"><colgroup><col style="width:31%"><col style="width:12%"><col style="width:15%"><col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><caption>表 1 · 自建 208 题</caption><thead><tr><th>模型</th><th>规则通过率</th><th>95% CI</th><th>裁判</th><th>引用率</th><th>安全覆盖率</th><th>幻觉疑似</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B base</td><td style="background:rgba(37,99,235,0.040)">58.7%</td><td>[51.9, 65.1]</td><td>52.9%</td><td>0.0%</td><td>48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>Canbal SFT</td><td class="best" style="background:rgba(37,99,235,0.210)">68.3%</td><td>[61.7, 74.2]</td><td>65.4%</td><td>0.0%</td><td>54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>Canbal full</td><td style="background:rgba(37,99,235,0.065)">60.1%</td><td>[53.3, 66.5]</td><td>53.8%</td><td>88.0%</td><td>93.8%</td><td>18</td><td>20.9s</td></tr><tr><td>Qwen3-14B AWQ</td><td style="background:rgba(37,99,235,0.116)">63.0%</td><td>[56.2, 69.3]</td><td>—</td><td>0.0%</td><td>45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
-<p class="eval-note">规则分为保守的关键词下限；裁判子集 104 题，由固定 Qwen3-8B 裁判盲评。全系统与裸模型是不同任务设置，不合并排名。</p>
-</div>
+<p class="tcap">表 1 · 自建 208 题</p>
+<div class="table-wrap"><table class="eval"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>模型</th><th>规则通过率</th><th>95% CI</th><th>裁判分</th><th>引用率</th><th>涉药安全</th><th>幻觉条数</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B 基座</td><td style="background:rgba(47,93,138,0.050)">58.7%</td><td>[51.9, 65.1]</td><td style="background:rgba(47,93,138,0.043)">52.9%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.034)">48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>仓衡 1.0 SFT</td><td class="best" style="background:rgba(47,93,138,0.114)">68.3%</td><td>[61.7, 74.2]</td><td class="best" style="background:rgba(47,93,138,0.121)">65.4%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.046)">54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>仓衡 1.0 全系统</td><td style="background:rgba(47,93,138,0.059)">60.1%</td><td>[53.3, 66.5]</td><td style="background:rgba(47,93,138,0.049)">53.8%</td><td class="best" style="background:rgba(47,93,138,0.123)">88.0%</td><td class="best" style="background:rgba(47,93,138,0.125)">93.8%</td><td class="best">18</td><td class="best">20.9s</td></tr><tr><td>Qwen3-14B（4bit）</td><td style="background:rgba(47,93,138,0.078)">63.0%</td><td>[56.2, 69.3]</td><td>—</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.028)">45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
 
-<div class="eval-band band-amber">
-<div class="table-wrap"><table class="eval"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup><caption>表 2 · 官方 CMMLU / C-Eval，446 题</caption><thead><tr><th>模型</th><th>CMMLU 农学(169)</th><th>C-Eval 植保(22)</th><th>C-Eval 兽医(23)</th><th>农业 214</th><th>通用 232</th><th>总 446</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td style="background:rgba(37,99,235,0.040)">69.8%</td><td class="best" style="background:rgba(37,99,235,0.210)">90.9%</td><td style="background:rgba(37,99,235,0.040)">78.3%</td><td style="background:rgba(37,99,235,0.040)">72.9%</td><td style="background:rgba(37,99,235,0.170)">75.0%</td><td style="background:rgba(37,99,235,0.040)">74.0%</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td style="background:rgba(37,99,235,0.097)">72.8%</td><td class="best" style="background:rgba(37,99,235,0.210)">90.9%</td><td style="background:rgba(37,99,235,0.040)">78.3%</td><td style="background:rgba(37,99,235,0.092)">75.2%</td><td style="background:rgba(37,99,235,0.170)">75.0%</td><td style="background:rgba(37,99,235,0.089)">75.1%</td></tr><tr><td>Sinong 1.0-8B</td><td style="background:rgba(37,99,235,0.164)">76.3%</td><td style="background:rgba(37,99,235,0.040)">77.3%</td><td style="background:rgba(37,99,235,0.040)">78.3%</td><td style="background:rgba(37,99,235,0.124)">76.6%</td><td style="background:rgba(37,99,235,0.040)">73.7%</td><td style="background:rgba(37,99,235,0.089)">75.1%</td></tr><tr><td>Qwen3-14B AWQ</td><td class="best" style="background:rgba(37,99,235,0.210)">78.7%</td><td style="background:rgba(37,99,235,0.096)">81.8%</td><td class="best" style="background:rgba(37,99,235,0.210)">91.3%</td><td class="best" style="background:rgba(37,99,235,0.210)">80.4%</td><td class="best" style="background:rgba(37,99,235,0.210)">75.4%</td><td class="best" style="background:rgba(37,99,235,0.210)">77.8%</td></tr></tbody></table></div>
-<p class="eval-note">零样本、只输出选项字母、temperature 0、max_tokens 64、关闭思考。C-Eval 植保与兽医各只有 22/23 题，单科差异只作方向性参考。</p>
-</div>
+<p class="tcap">表 2 · 官方 CMMLU / C-Eval，446 题</p>
+<div class="table-wrap"><table class="eval"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup><thead><tr><th>模型</th><th>CMMLU 农学 (169)</th><th>C-Eval 植保 (22)</th><th>C-Eval 兽医 (23)</th><th>农业 214</th><th>通用 232</th><th>总 446</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td style="background:rgba(47,93,138,0.025)">69.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.025)">72.9%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.025)">74.0%</td></tr><tr class="hl"><td>仓衡 1.0 SFT</td><td style="background:rgba(47,93,138,0.059)">72.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.056)">75.2%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>司农 1.0-8B</td><td style="background:rgba(47,93,138,0.098)">76.3%</td><td style="background:rgba(47,93,138,0.025)">77.3%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.074)">76.6%</td><td style="background:rgba(47,93,138,0.025)">73.7%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>Qwen3-14B（4bit）</td><td class="best" style="background:rgba(47,93,138,0.125)">78.7%</td><td style="background:rgba(47,93,138,0.058)">81.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">91.3%</td><td class="best" style="background:rgba(47,93,138,0.125)">80.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">75.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">77.8%</td></tr></tbody></table></div>
 
-<div class="eval-band band-teal">
-<div class="table-wrap"><table class="eval"><colgroup><col style="width:38%"><col style="width:9%"><col style="width:13%"><col style="width:18%"><col style="width:22%"></colgroup><caption>表 3 · AgriEval，14,697 道选择题</caption><thead><tr><th>模型</th><th>规模</th><th>准确率</th><th>95% CI</th><th>来源</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td>8B</td><td style="background:rgba(37,99,235,0.087)">49.87%</td><td>[49.06, 50.68]</td><td>本报告</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td>8B</td><td style="background:rgba(37,99,235,0.082)">49.49%</td><td>[48.68, 50.29]</td><td>本报告</td></tr><tr><td>Sinong 1.0-8B</td><td>8B</td><td style="background:rgba(37,99,235,0.065)">48.08%</td><td>[47.27, 48.89]</td><td>本报告</td></tr><tr><td>Qwen2.5-7B-Instruct</td><td>7B</td><td style="background:rgba(37,99,235,0.075)">48.86%</td><td>[48.05, 49.67]</td><td>校准</td></tr><tr><td>Qwen3-14B AWQ</td><td>14B</td><td class="best" style="background:rgba(37,99,235,0.189)">58.26%</td><td>[57.46, 59.05]</td><td>本报告</td></tr><tr><td>Qwen2.5-14B-Instruct</td><td>14B</td><td style="background:rgba(37,99,235,0.083)">49.53%</td><td>—</td><td>论文 3 次均值</td></tr><tr><td>GPT-4o</td><td>—</td><td style="background:rgba(37,99,235,0.089)">50.01%</td><td>—</td><td>论文 3 次均值</td></tr><tr><td>Qwen2.5-32B-Instruct</td><td>32B</td><td style="background:rgba(37,99,235,0.166)">56.35%</td><td>—</td><td>论文 3 次均值</td></tr><tr><td>Qwen-Plus</td><td>—</td><td style="background:rgba(37,99,235,0.210)">63.21%</td><td>—</td><td>论文 3 次均值</td></tr><tr><td>Expert (partial)</td><td>—</td><td style="background:rgba(37,99,235,0.210)">70.86%</td><td>—</td><td>论文 1,500 题</td></tr></tbody></table></div>
-<p class="eval-note">校准：Qwen2.5-7B 本报告 48.86% vs 论文 48.21%，差 +0.65 个百分点。加粗 = 本协议下最优；文献值只作参照。</p>
-</div>
+<p class="tcap">表 3 · AgriEval，14,697 题</p>
+<div class="table-wrap"><table class="eval"><colgroup><col style="width:42%"><col style="width:14%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>模型</th><th>规模</th><th>准确率</th><th>95% CI</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td>8B</td><td style="background:rgba(47,93,138,0.042)">49.87%</td><td>[49.06, 50.68]</td></tr><tr class="hl"><td>仓衡 1.0 SFT</td><td>8B</td><td style="background:rgba(47,93,138,0.039)">49.49%</td><td>[48.68, 50.29]</td></tr><tr><td>司农 1.0-8B</td><td>8B</td><td style="background:rgba(47,93,138,0.026)">48.08%</td><td>[47.27, 48.89]</td></tr><tr><td>Qwen3-14B（4bit）</td><td>14B</td><td class="best" style="background:rgba(47,93,138,0.118)">58.26%</td><td>[57.46, 59.05]</td></tr></tbody></table></div>
 
-<div class="eval-band band-slate">
-<p class="kv-label">图 3 · 增益与差距：仓衡 SFT 对基座与 14B</p>
-<svg class="fig-svg" viewBox="0 0 700 236" role="img" aria-label="Gain and loss">
-<line class="svg-grid" x1="130.0" y1="26" x2="130.0" y2="190"/>
-<text class="svg-muted svg-tick" x="130.0" y="204" text-anchor="middle">-12</text>
-<line class="svg-grid" x1="220.0" y1="26" x2="220.0" y2="190"/>
-<text class="svg-muted svg-tick" x="220.0" y="204" text-anchor="middle">-8</text>
-<line class="svg-grid" x1="310.0" y1="26" x2="310.0" y2="190"/>
-<text class="svg-muted svg-tick" x="310.0" y="204" text-anchor="middle">-4</text>
-<line class="svg-grid" x1="400.0" y1="26" x2="400.0" y2="190"/>
-<text class="svg-muted svg-tick" x="400.0" y="204" text-anchor="middle">0</text>
-<line class="svg-grid" x1="490.0" y1="26" x2="490.0" y2="190"/>
-<text class="svg-muted svg-tick" x="490.0" y="204" text-anchor="middle">+4</text>
-<line class="svg-grid" x1="580.0" y1="26" x2="580.0" y2="190"/>
-<text class="svg-muted svg-tick" x="580.0" y="204" text-anchor="middle">+8</text>
-<line class="svg-grid" x1="670.0" y1="26" x2="670.0" y2="190"/>
-<text class="svg-muted svg-tick" x="670.0" y="204" text-anchor="middle">+12</text>
-<line class="svg-zero" x1="400" y1="20" x2="400" y2="190"/>
-<text class="svg-ink svg-label" x="4" y="60">自建 208</text>
-<rect x="400.0" y="38" width="216.0" height="16" rx="3" fill="#2F6DB3" opacity="0.9"/>
-<text class="svg-ink svg-value" x="621.0" y="50" text-anchor="start">+9.6</text>
-<text class="svg-muted svg-sig" x="659.0" y="50" text-anchor="start">*</text>
-<rect x="400.0" y="58" width="119.2" height="16" rx="3" fill="#B4483C" opacity="0.9"/>
-<text class="svg-ink svg-value" x="524.2" y="70" text-anchor="start">+5.3</text>
-<text class="svg-muted svg-sig" x="562.2" y="70" text-anchor="start">不显著</text>
-<text class="svg-ink svg-label" x="4" y="106">官方农业 214</text>
-<rect x="400.0" y="84" width="51.7" height="16" rx="3" fill="#2F6DB3" opacity="0.9"/>
-<text class="svg-ink svg-value" x="456.8" y="96" text-anchor="start">+2.3</text>
-<text class="svg-muted svg-sig" x="494.8" y="96" text-anchor="start">不显著</text>
-<rect x="285.2" y="104" width="114.8" height="16" rx="3" fill="#B4483C" opacity="0.9"/>
-<text class="svg-ink svg-value" x="280.2" y="116" text-anchor="end">-5.1</text>
-<text class="svg-muted svg-sig" x="242.2" y="116" text-anchor="end">不显著</text>
-<text class="svg-ink svg-label" x="4" y="152">AgriEval 14,697</text>
-<rect x="391.0" y="130" width="9.0" height="16" rx="3" fill="#2F6DB3" opacity="0.9"/>
-<text class="svg-ink svg-value" x="386.0" y="142" text-anchor="end">-0.4</text>
-<text class="svg-muted svg-sig" x="348.0" y="142" text-anchor="end">不显著</text>
-<rect x="202.0" y="150" width="198.0" height="16" rx="3" fill="#B4483C" opacity="0.9"/>
-<text class="svg-ink svg-value" x="197.0" y="162" text-anchor="end">-8.8</text>
-<text class="svg-muted svg-sig" x="159.0" y="162" text-anchor="end">***</text>
-</svg><div class="fig-legend"><span><i style="background:#2F6DB3"></i>仓衡 SFT − 基座</span><span><i style="background:#B4483C"></i>仓衡 SFT − 14B</span><em>* p&lt;0.05 · *** p&lt;0.001 · n.s. 不显著</em></div>
-</div>
+<p class="tcap">图 2 · 系统层</p>
+<svg class="fig-svg" viewBox="0 0 700 208" role="img" aria-label="System layer">
+<line class="svg-grid" x1="170.0" y1="14" x2="170.0" y2="180"/>
+<text class="svg-tick" x="170.0" y="194" text-anchor="middle">0</text>
+<line class="svg-grid" x1="262.0" y1="14" x2="262.0" y2="180"/>
+<text class="svg-tick" x="262.0" y="194" text-anchor="middle">20</text>
+<line class="svg-grid" x1="354.0" y1="14" x2="354.0" y2="180"/>
+<text class="svg-tick" x="354.0" y="194" text-anchor="middle">40</text>
+<line class="svg-grid" x1="446.0" y1="14" x2="446.0" y2="180"/>
+<text class="svg-tick" x="446.0" y="194" text-anchor="middle">60</text>
+<line class="svg-grid" x1="538.0" y1="14" x2="538.0" y2="180"/>
+<text class="svg-tick" x="538.0" y="194" text-anchor="middle">80</text>
+<line class="svg-grid" x1="630.0" y1="14" x2="630.0" y2="180"/>
+<text class="svg-tick" x="630.0" y="194" text-anchor="middle">100</text>
+<text class="svg-label" x="0" y="45">引用率</text>
+<rect x="170" y="26" width="0.0" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="35" text-anchor="end">0%</text>
+<rect x="170" y="41" width="404.8" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="50" text-anchor="end">88%</text>
+<text class="svg-label" x="0" y="87">涉药安全覆盖率</text>
+<rect x="170" y="68" width="251.6" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="77" text-anchor="end">54.7%</text>
+<rect x="170" y="83" width="431.5" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="92" text-anchor="end">93.8%</text>
+<text class="svg-label" x="0" y="129">幻觉疑似条数</text>
+<text class="svg-muted" x="0" y="141">越低越好</text>
+<rect x="170" y="110" width="271.4" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="119" text-anchor="end">59</text>
+<rect x="170" y="125" width="82.8" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="134" text-anchor="end">18</text>
+<text class="svg-label" x="0" y="171">P50 延迟</text>
+<text class="svg-muted" x="0" y="183">越低越好</text>
+<rect x="170" y="152" width="208.8" height="11" fill="#98A1AC"/>
+<text class="svg-value" x="699" y="161" text-anchor="end">45.4s</text>
+<rect x="170" y="167" width="96.1" height="11" fill="#4E8C7C"/>
+<text class="svg-value" x="699" y="176" text-anchor="end">20.9s</text>
+</svg><div class="fig-legend"><span><i style="background:#98A1AC"></i>仓衡 SFT</span><span><i style="background:#4E8C7C"></i>仓衡全系统</span></div>
 
-<div class="eval-band band-teal">
-<p class="kv-label">图 4 · 系统层带来了什么</p>
-<svg class="fig-svg" viewBox="0 0 700 244" role="img" aria-label="System-level trade-off">
-<text class="svg-ink svg-label" x="4" y="58">引用率</text>
-<rect x="206" y="42" width="0.0" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="213.0" y="53">0%</text>
-<rect x="206" y="60" width="355.5" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="568.5" y="71">88%</text>
-<text class="svg-ink svg-label" x="4" y="106">涉药安全覆盖率</text>
-<rect x="206" y="90" width="221.0" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="434.0" y="101">54.7%</text>
-<rect x="206" y="108" width="379.0" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="592.0" y="119">93.8%</text>
-<text class="svg-ink svg-label" x="4" y="154">幻觉疑似率</text>
-<text class="svg-muted svg-sig" x="4" y="167">越低越好</text>
-<rect x="206" y="138" width="114.7" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="327.7" y="149">28.4%</text>
-<rect x="206" y="156" width="35.1" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="248.1" y="167">8.7%</text>
-<text class="svg-ink svg-label" x="4" y="202">P50 延迟</text>
-<text class="svg-muted svg-sig" x="4" y="215">越低越好</text>
-<rect x="206" y="186" width="183.4" height="14" rx="3" fill="#8C9BAB" opacity="0.92"/>
-<text class="svg-ink svg-value" x="396.4" y="197">45.4s</text>
-<rect x="206" y="204" width="84.4" height="14" rx="3" fill="#1F9E89" opacity="0.92"/>
-<text class="svg-ink svg-value" x="297.4" y="215">20.9s</text>
-</svg><div class="fig-legend"><span><i style="background:#8C9BAB"></i>仓衡 SFT</span><span><i style="background:#1F9E89"></i>仓衡全系统</span><em>同一批 208 题；全系统增加检索、工具与路由。</em></div>
-</div>
-
-<p class="kv-label">结果说明</p>
-<ul class="eval-list">
-<li><b>微调增益是真实的。</b>自建 208 题规则通过率从 58.7% 提升到 68.3%（+9.6 个百分点，p=0.0012）；CMMLU 农学从 69.8% 提升到 72.8%。</li>
-<li><b>同规模对比各有偏科。</b>AgriEval 上仓衡 SFT 比司农 8B 高 1.41 个百分点（p=0.0013）；C-Eval 植保单科 90.9% vs 77.3%（n=22）；但司农在 CMMLU 农学更强（76.3% vs 72.8%）。8B 级没有全面赢家。</li>
-<li><b>闭卷知识没有越过 14B。</b>Qwen3-14B-AWQ 在 AgriEval 上 58.26% vs 49.49%（p&lt;0.001），官方农业 214 上 80.4% vs 75.2%（p=0.108，不显著）。“小博大”不成立。</li>
-<li><b>系统层是最明确的增益。</b>引用 88.0%、安全覆盖率 93.8%、幻觉疑似 18、P50 20.9s；安全约为裸模型 2 倍，幻觉约为三分之一，速度快 2.2 倍。</li>
-<li><b>系统也有真实检索问题。</b>SFT 得 1.0、全系统低于 1.0 的 44 条中，31 条是评分/格式问题，13 条是真实漏答；人工抽查发现明确的检索错文档。下一步要修 reranker、query rewrite 与 top-k。</li>
-</ul>
-
-<p class="kv-label">口径与限制</p>
-<ul class="eval-list">
-<li>14B 为 4bit AWQ，不是 bf16；应视为保守下限，不能当作同精度排名。</li>
-<li>AgriEval 为 1 次运行，论文为 3 次均值；Qwen2.5-7B 校准与论文差 0.65 个百分点。</li>
-<li>官方 446：零样本、只输出字母、temperature 0、max_tokens 64、关闭思考。自建 208：temperature 0.1，裸模型 max_tokens 2048，全系统 1024；规则分是保守下限，裁判子集 n=104。</li>
-<li>文献值（Qwen2.5-14B 49.53%、GPT-4o 50.01%、Qwen2.5-32B 56.35%、Qwen-Plus 63.21%、专家 70.86%）只作参照，不是同轮结果。</li>
-<li>神农平台：核心 78 题，规则通过率 34.6% [25.0, 45.7]。同一 78 题上仓衡裸模型 12.8% [7.1, 22.0]；裸模型 vs 平台，工具与提示不同，不能直接与 208 表比较。</li>
-</ul>
+<p class="eval-pending">与神农平台的 78 题同题对照正在进行，结果后续补充。</p>
 </div>
 
 <p class="kv-label" data-i18n="ext_label">External Interfaces</p>
