@@ -252,14 +252,22 @@ body.lb-open{overflow:hidden}
 html.lang-zh .eval-en{display:none}
 html.lang-zh .eval-zh{display:block}
 .eval-lead{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:2px 0 0;max-width:64ch}
-.stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-strong);margin:18px 0 8px}
-.stat{padding:13px 14px 12px}
-.stat+.stat{border-left:1px solid var(--line)}
+.stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 16px}
+.stat{padding:12px 14px 11px;border-left:3px solid var(--line-strong);border-radius:2px}
+.st-blue{background:rgba(37,99,235,.07);border-left-color:#4A7EAE}
+.st-amber{background:rgba(176,123,44,.085);border-left-color:#B08A4F}
+.st-teal{background:rgba(31,138,122,.075);border-left-color:#4E8C7C}
 .stat-k{font-size:9.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:0 0 5px}
 .stat-v{font-size:30px;line-height:1.06;font-weight:600;letter-spacing:-.02em;margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
 .stat-v span{font-size:14px;font-weight:500;color:var(--ink-3);margin-left:1px}
 .stat-d{font-size:10.5px;color:var(--ink-3);margin:4px 0 0}
+.eval-block{padding:13px 15px 11px;margin:0 0 12px;border-left:3px solid var(--line-strong);border-radius:2px}
+.bl-slate{background:rgba(100,116,139,.07);border-left-color:#7C8798}
+.bl-blue{background:rgba(37,99,235,.06);border-left-color:#4A7EAE}
+.bl-amber{background:rgba(176,123,44,.075);border-left-color:#B08A4F}
+.bl-teal{background:rgba(31,138,122,.065);border-left-color:#4E8C7C}
 .tcap{font-size:11.5px;font-weight:650;color:var(--ink-2);margin:24px 0 8px}
+.eval-block .tcap{margin:0 0 8px}
 .fig-stack{display:flex;flex-direction:column;gap:4px}
 .fig-svg{width:100%;height:auto;display:block}
 .fig-svg text{font-family:var(--sans)}
@@ -281,9 +289,9 @@ table.eval td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:rig
 table.eval th:first-child,table.eval td:first-child{text-align:left;white-space:normal;color:var(--ink)}
 table.eval tbody tr:last-child td{border-bottom:1px solid var(--line-strong)}
 table.eval tr.hl td{font-weight:600;color:var(--ink)}
-table.eval td.best{font-weight:750;color:var(--ink)}
-.eval-pending{font-size:11px;color:var(--ink-3);margin:26px 0 0;padding-top:11px;border-top:1px solid var(--line)}
-@media(max-width:900px){.stat-strip{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}}
+table.eval td.best{font-weight:800;color:var(--ink)}
+.eval-pending{font-size:11px;color:var(--ink-3);margin:20px 0 0;padding-top:11px;border-top:1px solid var(--line)}
+@media(max-width:900px){.stat-strip{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -380,8 +388,9 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <h3 class="report-title" id="evaluation">Evaluation</h3>
 <p class="eval-lead">Three evaluation sets: 208 in-house questions, 446 official CMMLU/C-Eval items and 14,697 AgriEval questions. Results updated 2026-11-30. Best value in each column is bold; error bars are 95% confidence intervals.</p>
 
-<div class="stat-strip"><div class="stat"><p class="stat-k">In-house 208</p><p class="stat-v">68.3<span>%</span></p><p class="stat-d">rule pass · +9.6 vs base</p></div><div class="stat"><p class="stat-k">Official agri 214</p><p class="stat-v">75.2<span>%</span></p><p class="stat-d">accuracy · +2.3 vs base</p></div><div class="stat"><p class="stat-k">AgriEval 14,697</p><p class="stat-v">49.49<span>%</span></p><p class="stat-d">accuracy · −0.4 vs base</p></div></div>
+<div class="stat-strip"><div class="stat st-blue"><p class="stat-k">In-house 208</p><p class="stat-v">68.3<span>%</span></p><p class="stat-d">rule pass · +9.6 vs base</p></div><div class="stat st-amber"><p class="stat-k">Official agri 214</p><p class="stat-v">75.2<span>%</span></p><p class="stat-d">accuracy · +2.3 vs base</p></div><div class="stat st-teal"><p class="stat-k">AgriEval 14,697</p><p class="stat-v">49.49<span>%</span></p><p class="stat-d">accuracy · −0.4 vs base</p></div></div>
 
+<div class="eval-block bl-slate">
 <p class="tcap">Figure 1 · Accuracy by evaluation set</p>
 <div class="fig-stack"><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="In-house 208 · rule pass">
 <text class="svg-title" x="0" y="12">In-house 208 · rule pass</text>
@@ -504,17 +513,81 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <line class="svg-whisker" x1="580.6" y1="111.5" x2="580.6" y2="118.5"/>
 <text class="svg-value" x="699" y="118.5" text-anchor="end">58.26</text>
 </svg></div><div class="fig-legend"><span><i style="background:#98A1AC"></i>Qwen3-8B base</span><span><i style="background:#4A7EAE"></i>Canbal SFT</span><span><i style="background:#4E8C7C"></i>Canbal + system</span><span><i style="background:#B08A4F"></i>Sinong 8B</span><span><i style="background:#A05C55"></i>Qwen3-14B 4bit</span><em>95% CI</em></div>
+</div>
 
+<div class="eval-block bl-blue">
 <p class="tcap">Table 1 · In-house 208 questions</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>Model</th><th>Rule pass</th><th>95% CI</th><th>Judge</th><th>Citation</th><th>Safety</th><th>Halluc.</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B base</td><td style="background:rgba(47,93,138,0.050)">58.7%</td><td>[51.9, 65.1]</td><td style="background:rgba(47,93,138,0.043)">52.9%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.034)">48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td class="best" style="background:rgba(47,93,138,0.114)">68.3%</td><td>[61.7, 74.2]</td><td class="best" style="background:rgba(47,93,138,0.121)">65.4%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.046)">54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>Canbal 1.0 + system</td><td style="background:rgba(47,93,138,0.059)">60.1%</td><td>[53.3, 66.5]</td><td style="background:rgba(47,93,138,0.049)">53.8%</td><td class="best" style="background:rgba(47,93,138,0.123)">88.0%</td><td class="best" style="background:rgba(47,93,138,0.125)">93.8%</td><td class="best">18</td><td class="best">20.9s</td></tr><tr><td>Qwen3-14B (4bit)</td><td style="background:rgba(47,93,138,0.078)">63.0%</td><td>[56.2, 69.3]</td><td>—</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.028)">45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
+</div>
 
+<div class="eval-block bl-amber">
 <p class="tcap">Table 2 · Official CMMLU / C-Eval, 446 questions</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup><thead><tr><th>Model</th><th>CMMLU agri (169)</th><th>C-Eval plant (22)</th><th>C-Eval vet (23)</th><th>Agri 214</th><th>General 232</th><th>Total 446</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td style="background:rgba(47,93,138,0.025)">69.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.025)">72.9%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.025)">74.0%</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td style="background:rgba(47,93,138,0.059)">72.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.056)">75.2%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>Sinong 1.0-8B</td><td style="background:rgba(47,93,138,0.098)">76.3%</td><td style="background:rgba(47,93,138,0.025)">77.3%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.074)">76.6%</td><td style="background:rgba(47,93,138,0.025)">73.7%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>Qwen3-14B (4bit)</td><td class="best" style="background:rgba(47,93,138,0.125)">78.7%</td><td style="background:rgba(47,93,138,0.058)">81.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">91.3%</td><td class="best" style="background:rgba(47,93,138,0.125)">80.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">75.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">77.8%</td></tr></tbody></table></div>
+</div>
 
+<div class="eval-block bl-teal">
 <p class="tcap">Table 3 · AgriEval, 14,697 questions</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:42%"><col style="width:14%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>Model</th><th>Size</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td>8B</td><td style="background:rgba(47,93,138,0.042)">49.87%</td><td>[49.06, 50.68]</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td>8B</td><td style="background:rgba(47,93,138,0.039)">49.49%</td><td>[48.68, 50.29]</td></tr><tr><td>Sinong 1.0-8B</td><td>8B</td><td style="background:rgba(47,93,138,0.026)">48.08%</td><td>[47.27, 48.89]</td></tr><tr><td>Qwen3-14B (4bit)</td><td>14B</td><td class="best" style="background:rgba(47,93,138,0.118)">58.26%</td><td>[57.46, 59.05]</td></tr></tbody></table></div>
+</div>
 
-<p class="tcap">Figure 2 · System layer</p>
+<div class="eval-block bl-blue">
+<p class="tcap">Figure 2 · Fine-tuning shift</p>
+<svg class="fig-svg" viewBox="0 0 700 206" role="img" aria-label="Base to SFT">
+<text class="svg-title" x="0" y="12">Base to Canbal SFT · 95% CI</text>
+<line class="svg-grid" x1="150.0" y1="22" x2="150.0" y2="172"/>
+<text class="svg-tick" x="150.0" y="188" text-anchor="middle">45</text>
+<line class="svg-grid" x1="252.5" y1="22" x2="252.5" y2="172"/>
+<text class="svg-tick" x="252.5" y="188" text-anchor="middle">55</text>
+<line class="svg-grid" x1="355.0" y1="22" x2="355.0" y2="172"/>
+<text class="svg-tick" x="355.0" y="188" text-anchor="middle">65</text>
+<line class="svg-grid" x1="457.5" y1="22" x2="457.5" y2="172"/>
+<text class="svg-tick" x="457.5" y="188" text-anchor="middle">75</text>
+<line class="svg-grid" x1="560.0" y1="22" x2="560.0" y2="172"/>
+<text class="svg-tick" x="560.0" y="188" text-anchor="middle">85</text>
+<text class="svg-label" x="0" y="44">In-house 208</text>
+<line class="svg-rowline" x1="150" y1="40" x2="560" y2="40"/>
+<line x1="290.4" y1="40" x2="388.8" y2="40" stroke="#4A7EAE" stroke-width="1.6"/>
+<line x1="220.7" y1="40" x2="356.0" y2="40" stroke="#98A1AC" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="220.7" y1="36.5" x2="220.7" y2="43.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="356.0" y1="36.5" x2="356.0" y2="43.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="290.4" cy="40" r="4" fill="#98A1AC"/>
+<line x1="321.2" y1="40" x2="449.3" y2="40" stroke="#4A7EAE" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="321.2" y1="36.5" x2="321.2" y2="43.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="449.3" y1="36.5" x2="449.3" y2="43.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="388.8" cy="40" r="4" fill="#4A7EAE"/>
+<text class="svg-value" x="699" y="40" text-anchor="end">58.7 → 68.3</text>
+<text class="svg-muted" x="699" y="53" text-anchor="end">+9.6 pp</text>
+<text class="svg-label" x="0" y="88">Official agri 214</text>
+<line class="svg-rowline" x1="150" y1="84" x2="560" y2="84"/>
+<line x1="436.0" y1="84" x2="459.6" y2="84" stroke="#4A7EAE" stroke-width="1.6"/>
+<line x1="371.2" y1="84" x2="492.5" y2="84" stroke="#98A1AC" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="371.2" y1="80.5" x2="371.2" y2="87.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="492.5" y1="80.5" x2="492.5" y2="87.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="436.0" cy="84" r="4" fill="#98A1AC"/>
+<line x1="396.0" y1="84" x2="514.0" y2="84" stroke="#4A7EAE" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="396.0" y1="80.5" x2="396.0" y2="87.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="514.0" y1="80.5" x2="514.0" y2="87.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="459.6" cy="84" r="4" fill="#4A7EAE"/>
+<text class="svg-value" x="699" y="84" text-anchor="end">72.9 → 75.2</text>
+<text class="svg-muted" x="699" y="97" text-anchor="end">+2.3 pp</text>
+<text class="svg-label" x="0" y="132">AgriEval 14,697</text>
+<line class="svg-rowline" x1="150" y1="128" x2="560" y2="128"/>
+<line x1="199.9" y1="128" x2="196.0" y2="128" stroke="#4A7EAE" stroke-width="1.6"/>
+<line x1="191.6" y1="128" x2="208.2" y2="128" stroke="#98A1AC" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="191.6" y1="124.5" x2="191.6" y2="131.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="208.2" y1="124.5" x2="208.2" y2="131.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="199.9" cy="128" r="4" fill="#98A1AC"/>
+<line x1="187.7" y1="128" x2="204.2" y2="128" stroke="#4A7EAE" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="187.7" y1="124.5" x2="187.7" y2="131.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="204.2" y1="124.5" x2="204.2" y2="131.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="196.0" cy="128" r="4" fill="#4A7EAE"/>
+<text class="svg-value" x="699" y="128" text-anchor="end">49.87 → 49.49</text>
+<text class="svg-muted" x="699" y="141" text-anchor="end">−0.4 pp</text>
+</svg><div class="fig-legend"><span><i style="background:#98A1AC"></i>Qwen3-8B base</span><span><i style="background:#4A7EAE"></i>Canbal SFT</span><em>95% CI</em></div>
+</div>
+
+<div class="eval-block bl-teal">
+<p class="tcap">Figure 3 · System layer</p>
 <svg class="fig-svg" viewBox="0 0 700 208" role="img" aria-label="System layer">
 <line class="svg-grid" x1="170.0" y1="14" x2="170.0" y2="180"/>
 <text class="svg-tick" x="170.0" y="194" text-anchor="middle">0</text>
@@ -530,13 +603,25 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <text class="svg-tick" x="630.0" y="194" text-anchor="middle">100</text>
 <text class="svg-label" x="0" y="45">Citation rate</text>
 <rect x="170" y="26" width="0.0" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="170.0" y1="31.5" x2="178.3" y2="31.5"/>
+<line class="svg-whisker" x1="170.0" y1="28.0" x2="170.0" y2="35.0"/>
+<line class="svg-whisker" x1="178.3" y1="28.0" x2="178.3" y2="35.0"/>
 <text class="svg-value" x="699" y="35" text-anchor="end">0%</text>
 <rect x="170" y="41" width="404.8" height="11" fill="#4E8C7C"/>
+<line class="svg-whisker" x1="551.3" y1="46.5" x2="592.0" y2="46.5"/>
+<line class="svg-whisker" x1="551.3" y1="43.0" x2="551.3" y2="50.0"/>
+<line class="svg-whisker" x1="592.0" y1="43.0" x2="592.0" y2="50.0"/>
 <text class="svg-value" x="699" y="50" text-anchor="end">88%</text>
 <text class="svg-label" x="0" y="87">Drug-safety coverage</text>
 <rect x="170" y="68" width="251.6" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="390.4" y1="73.5" x2="452.1" y2="73.5"/>
+<line class="svg-whisker" x1="390.4" y1="70.0" x2="390.4" y2="77.0"/>
+<line class="svg-whisker" x1="452.1" y1="70.0" x2="452.1" y2="77.0"/>
 <text class="svg-value" x="699" y="77" text-anchor="end">54.7%</text>
 <rect x="170" y="83" width="431.5" height="11" fill="#4E8C7C"/>
+<line class="svg-whisker" x1="582.4" y1="88.5" x2="613.2" y2="88.5"/>
+<line class="svg-whisker" x1="582.4" y1="85.0" x2="582.4" y2="92.0"/>
+<line class="svg-whisker" x1="613.2" y1="85.0" x2="613.2" y2="92.0"/>
 <text class="svg-value" x="699" y="92" text-anchor="end">93.8%</text>
 <text class="svg-label" x="0" y="129">Hallucination flags</text>
 <text class="svg-muted" x="0" y="141">lower is better</text>
@@ -551,6 +636,7 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <rect x="170" y="167" width="96.1" height="11" fill="#4E8C7C"/>
 <text class="svg-value" x="699" y="176" text-anchor="end">20.9s</text>
 </svg><div class="fig-legend"><span><i style="background:#98A1AC"></i>Canbal SFT</span><span><i style="background:#4E8C7C"></i>Canbal + system</span></div>
+</div>
 
 <p class="eval-pending">Comparison with the Shennong platform on the 78 shared questions is in progress.</p>
 </div>
@@ -559,8 +645,9 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <h3 class="report-title" id="evaluation-zh">评测结果</h3>
 <p class="eval-lead">三个评测集：自建 208 题、官方 CMMLU/C-Eval 446 题、AgriEval 14,697 题。结果更新于 2026-11-30。每列最优值加粗，误差线为 95% 置信区间。</p>
 
-<div class="stat-strip"><div class="stat"><p class="stat-k">自建 208</p><p class="stat-v">68.3<span>%</span></p><p class="stat-d">规则通过率 · 较基座 +9.6</p></div><div class="stat"><p class="stat-k">官方农业 214</p><p class="stat-v">75.2<span>%</span></p><p class="stat-d">准确率 · 较基座 +2.3</p></div><div class="stat"><p class="stat-k">AgriEval 14,697</p><p class="stat-v">49.49<span>%</span></p><p class="stat-d">准确率 · 较基座 −0.4</p></div></div>
+<div class="stat-strip"><div class="stat st-blue"><p class="stat-k">自建 208</p><p class="stat-v">68.3<span>%</span></p><p class="stat-d">规则通过率 · 较基座 +9.6</p></div><div class="stat st-amber"><p class="stat-k">官方农业 214</p><p class="stat-v">75.2<span>%</span></p><p class="stat-d">准确率 · 较基座 +2.3</p></div><div class="stat st-teal"><p class="stat-k">AgriEval 14,697</p><p class="stat-v">49.49<span>%</span></p><p class="stat-d">准确率 · 较基座 −0.4</p></div></div>
 
+<div class="eval-block bl-slate">
 <p class="tcap">图 1 · 各评测集准确率</p>
 <div class="fig-stack"><svg class="fig-svg" viewBox="0 0 700 156" role="img" aria-label="自建 208 · 规则通过率">
 <text class="svg-title" x="0" y="12">自建 208 · 规则通过率</text>
@@ -683,17 +770,81 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <line class="svg-whisker" x1="580.6" y1="111.5" x2="580.6" y2="118.5"/>
 <text class="svg-value" x="699" y="118.5" text-anchor="end">58.26</text>
 </svg></div><div class="fig-legend"><span><i style="background:#98A1AC"></i>Qwen3-8B 基座</span><span><i style="background:#4A7EAE"></i>仓衡 SFT</span><span><i style="background:#4E8C7C"></i>仓衡全系统</span><span><i style="background:#B08A4F"></i>司农 8B</span><span><i style="background:#A05C55"></i>Qwen3-14B 4bit</span><em>95% CI</em></div>
+</div>
 
+<div class="eval-block bl-blue">
 <p class="tcap">表 1 · 自建 208 题</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>模型</th><th>规则通过率</th><th>95% CI</th><th>裁判分</th><th>引用率</th><th>涉药安全</th><th>幻觉条数</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B 基座</td><td style="background:rgba(47,93,138,0.050)">58.7%</td><td>[51.9, 65.1]</td><td style="background:rgba(47,93,138,0.043)">52.9%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.034)">48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>仓衡 1.0 SFT</td><td class="best" style="background:rgba(47,93,138,0.114)">68.3%</td><td>[61.7, 74.2]</td><td class="best" style="background:rgba(47,93,138,0.121)">65.4%</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.046)">54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>仓衡 1.0 全系统</td><td style="background:rgba(47,93,138,0.059)">60.1%</td><td>[53.3, 66.5]</td><td style="background:rgba(47,93,138,0.049)">53.8%</td><td class="best" style="background:rgba(47,93,138,0.123)">88.0%</td><td class="best" style="background:rgba(47,93,138,0.125)">93.8%</td><td class="best">18</td><td class="best">20.9s</td></tr><tr><td>Qwen3-14B（4bit）</td><td style="background:rgba(47,93,138,0.078)">63.0%</td><td>[56.2, 69.3]</td><td>—</td><td style="background:rgba(47,93,138,0.025)">0.0%</td><td style="background:rgba(47,93,138,0.028)">45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
+</div>
 
+<div class="eval-block bl-amber">
 <p class="tcap">表 2 · 官方 CMMLU / C-Eval，446 题</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup><thead><tr><th>模型</th><th>CMMLU 农学 (169)</th><th>C-Eval 植保 (22)</th><th>C-Eval 兽医 (23)</th><th>农业 214</th><th>通用 232</th><th>总 446</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td style="background:rgba(47,93,138,0.025)">69.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.025)">72.9%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.025)">74.0%</td></tr><tr class="hl"><td>仓衡 1.0 SFT</td><td style="background:rgba(47,93,138,0.059)">72.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">90.9%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.056)">75.2%</td><td style="background:rgba(47,93,138,0.101)">75.0%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>司农 1.0-8B</td><td style="background:rgba(47,93,138,0.098)">76.3%</td><td style="background:rgba(47,93,138,0.025)">77.3%</td><td style="background:rgba(47,93,138,0.025)">78.3%</td><td style="background:rgba(47,93,138,0.074)">76.6%</td><td style="background:rgba(47,93,138,0.025)">73.7%</td><td style="background:rgba(47,93,138,0.054)">75.1%</td></tr><tr><td>Qwen3-14B（4bit）</td><td class="best" style="background:rgba(47,93,138,0.125)">78.7%</td><td style="background:rgba(47,93,138,0.058)">81.8%</td><td class="best" style="background:rgba(47,93,138,0.125)">91.3%</td><td class="best" style="background:rgba(47,93,138,0.125)">80.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">75.4%</td><td class="best" style="background:rgba(47,93,138,0.125)">77.8%</td></tr></tbody></table></div>
+</div>
 
+<div class="eval-block bl-teal">
 <p class="tcap">表 3 · AgriEval，14,697 题</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:42%"><col style="width:14%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>模型</th><th>规模</th><th>准确率</th><th>95% CI</th></tr></thead><tbody><tr><td>Qwen3-8B-Instruct</td><td>8B</td><td style="background:rgba(47,93,138,0.042)">49.87%</td><td>[49.06, 50.68]</td></tr><tr class="hl"><td>仓衡 1.0 SFT</td><td>8B</td><td style="background:rgba(47,93,138,0.039)">49.49%</td><td>[48.68, 50.29]</td></tr><tr><td>司农 1.0-8B</td><td>8B</td><td style="background:rgba(47,93,138,0.026)">48.08%</td><td>[47.27, 48.89]</td></tr><tr><td>Qwen3-14B（4bit）</td><td>14B</td><td class="best" style="background:rgba(47,93,138,0.118)">58.26%</td><td>[57.46, 59.05]</td></tr></tbody></table></div>
+</div>
 
-<p class="tcap">图 2 · 系统层</p>
+<div class="eval-block bl-blue">
+<p class="tcap">图 2 · 微调前后位移</p>
+<svg class="fig-svg" viewBox="0 0 700 206" role="img" aria-label="Base to SFT">
+<text class="svg-title" x="0" y="12">基座到仓衡 SFT · 95% CI</text>
+<line class="svg-grid" x1="150.0" y1="22" x2="150.0" y2="172"/>
+<text class="svg-tick" x="150.0" y="188" text-anchor="middle">45</text>
+<line class="svg-grid" x1="252.5" y1="22" x2="252.5" y2="172"/>
+<text class="svg-tick" x="252.5" y="188" text-anchor="middle">55</text>
+<line class="svg-grid" x1="355.0" y1="22" x2="355.0" y2="172"/>
+<text class="svg-tick" x="355.0" y="188" text-anchor="middle">65</text>
+<line class="svg-grid" x1="457.5" y1="22" x2="457.5" y2="172"/>
+<text class="svg-tick" x="457.5" y="188" text-anchor="middle">75</text>
+<line class="svg-grid" x1="560.0" y1="22" x2="560.0" y2="172"/>
+<text class="svg-tick" x="560.0" y="188" text-anchor="middle">85</text>
+<text class="svg-label" x="0" y="44">自建 208</text>
+<line class="svg-rowline" x1="150" y1="40" x2="560" y2="40"/>
+<line x1="290.4" y1="40" x2="388.8" y2="40" stroke="#4A7EAE" stroke-width="1.6"/>
+<line x1="220.7" y1="40" x2="356.0" y2="40" stroke="#98A1AC" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="220.7" y1="36.5" x2="220.7" y2="43.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="356.0" y1="36.5" x2="356.0" y2="43.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="290.4" cy="40" r="4" fill="#98A1AC"/>
+<line x1="321.2" y1="40" x2="449.3" y2="40" stroke="#4A7EAE" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="321.2" y1="36.5" x2="321.2" y2="43.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="449.3" y1="36.5" x2="449.3" y2="43.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="388.8" cy="40" r="4" fill="#4A7EAE"/>
+<text class="svg-value" x="699" y="40" text-anchor="end">58.7 → 68.3</text>
+<text class="svg-muted" x="699" y="53" text-anchor="end">+9.6 pp</text>
+<text class="svg-label" x="0" y="88">官方农业 214</text>
+<line class="svg-rowline" x1="150" y1="84" x2="560" y2="84"/>
+<line x1="436.0" y1="84" x2="459.6" y2="84" stroke="#4A7EAE" stroke-width="1.6"/>
+<line x1="371.2" y1="84" x2="492.5" y2="84" stroke="#98A1AC" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="371.2" y1="80.5" x2="371.2" y2="87.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="492.5" y1="80.5" x2="492.5" y2="87.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="436.0" cy="84" r="4" fill="#98A1AC"/>
+<line x1="396.0" y1="84" x2="514.0" y2="84" stroke="#4A7EAE" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="396.0" y1="80.5" x2="396.0" y2="87.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="514.0" y1="80.5" x2="514.0" y2="87.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="459.6" cy="84" r="4" fill="#4A7EAE"/>
+<text class="svg-value" x="699" y="84" text-anchor="end">72.9 → 75.2</text>
+<text class="svg-muted" x="699" y="97" text-anchor="end">+2.3 pp</text>
+<text class="svg-label" x="0" y="132">AgriEval 14,697</text>
+<line class="svg-rowline" x1="150" y1="128" x2="560" y2="128"/>
+<line x1="199.9" y1="128" x2="196.0" y2="128" stroke="#4A7EAE" stroke-width="1.6"/>
+<line x1="191.6" y1="128" x2="208.2" y2="128" stroke="#98A1AC" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="191.6" y1="124.5" x2="191.6" y2="131.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="208.2" y1="124.5" x2="208.2" y2="131.5" stroke="#98A1AC" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="199.9" cy="128" r="4" fill="#98A1AC"/>
+<line x1="187.7" y1="128" x2="204.2" y2="128" stroke="#4A7EAE" stroke-width="1.4" stroke-opacity=".7"/>
+<line x1="187.7" y1="124.5" x2="187.7" y2="131.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<line x1="204.2" y1="124.5" x2="204.2" y2="131.5" stroke="#4A7EAE" stroke-width="1.2" stroke-opacity=".7"/>
+<circle cx="196.0" cy="128" r="4" fill="#4A7EAE"/>
+<text class="svg-value" x="699" y="128" text-anchor="end">49.87 → 49.49</text>
+<text class="svg-muted" x="699" y="141" text-anchor="end">−0.4 pp</text>
+</svg><div class="fig-legend"><span><i style="background:#98A1AC"></i>Qwen3-8B 基座</span><span><i style="background:#4A7EAE"></i>仓衡 SFT</span><em>95% CI</em></div>
+</div>
+
+<div class="eval-block bl-teal">
+<p class="tcap">图 3 · 系统层</p>
 <svg class="fig-svg" viewBox="0 0 700 208" role="img" aria-label="System layer">
 <line class="svg-grid" x1="170.0" y1="14" x2="170.0" y2="180"/>
 <text class="svg-tick" x="170.0" y="194" text-anchor="middle">0</text>
@@ -709,13 +860,25 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <text class="svg-tick" x="630.0" y="194" text-anchor="middle">100</text>
 <text class="svg-label" x="0" y="45">引用率</text>
 <rect x="170" y="26" width="0.0" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="170.0" y1="31.5" x2="178.3" y2="31.5"/>
+<line class="svg-whisker" x1="170.0" y1="28.0" x2="170.0" y2="35.0"/>
+<line class="svg-whisker" x1="178.3" y1="28.0" x2="178.3" y2="35.0"/>
 <text class="svg-value" x="699" y="35" text-anchor="end">0%</text>
 <rect x="170" y="41" width="404.8" height="11" fill="#4E8C7C"/>
+<line class="svg-whisker" x1="551.3" y1="46.5" x2="592.0" y2="46.5"/>
+<line class="svg-whisker" x1="551.3" y1="43.0" x2="551.3" y2="50.0"/>
+<line class="svg-whisker" x1="592.0" y1="43.0" x2="592.0" y2="50.0"/>
 <text class="svg-value" x="699" y="50" text-anchor="end">88%</text>
 <text class="svg-label" x="0" y="87">涉药安全覆盖率</text>
 <rect x="170" y="68" width="251.6" height="11" fill="#98A1AC"/>
+<line class="svg-whisker" x1="390.4" y1="73.5" x2="452.1" y2="73.5"/>
+<line class="svg-whisker" x1="390.4" y1="70.0" x2="390.4" y2="77.0"/>
+<line class="svg-whisker" x1="452.1" y1="70.0" x2="452.1" y2="77.0"/>
 <text class="svg-value" x="699" y="77" text-anchor="end">54.7%</text>
 <rect x="170" y="83" width="431.5" height="11" fill="#4E8C7C"/>
+<line class="svg-whisker" x1="582.4" y1="88.5" x2="613.2" y2="88.5"/>
+<line class="svg-whisker" x1="582.4" y1="85.0" x2="582.4" y2="92.0"/>
+<line class="svg-whisker" x1="613.2" y1="85.0" x2="613.2" y2="92.0"/>
 <text class="svg-value" x="699" y="92" text-anchor="end">93.8%</text>
 <text class="svg-label" x="0" y="129">幻觉疑似条数</text>
 <text class="svg-muted" x="0" y="141">越低越好</text>
@@ -730,6 +893,7 @@ table.eval td.best{font-weight:750;color:var(--ink)}
 <rect x="170" y="167" width="96.1" height="11" fill="#4E8C7C"/>
 <text class="svg-value" x="699" y="176" text-anchor="end">20.9s</text>
 </svg><div class="fig-legend"><span><i style="background:#98A1AC"></i>仓衡 SFT</span><span><i style="background:#4E8C7C"></i>仓衡全系统</span></div>
+</div>
 
 <p class="eval-pending">与神农平台的 78 题同题对照正在进行，结果后续补充。</p>
 </div>
