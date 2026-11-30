@@ -245,6 +245,46 @@ body.lb-open{overflow:hidden}
   .topbar-inner,.layout,.footer{padding-left:18px;padding-right:18px}
   .head .intro{margin-top:14px}
 }
+
+/* ===== Evaluation section ===== */
+.eval-rule{border:0;border-top:1px solid var(--line);margin:28px 0 18px}
+.eval-zh{display:none}
+html.lang-zh .eval-en{display:none}
+html.lang-zh .eval-zh{display:block}
+.eval-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.eval-card{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 14px}
+.eval-kicker{font-size:10.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+.eval-big{font-size:26px;line-height:1.1;font-weight:650;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.eval-sub{font-size:11.5px;line-height:1.5;color:var(--ink-2);margin:5px 0 0}
+.bars{margin-top:10px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;gap:8px;margin:5px 0;font-size:10.5px;color:var(--ink-2)}
+.bar-track{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.bar-base{background:#8C9BAB}.bar-sft{background:#2F6DB3}.bar-full{background:#1F9E89}.bar-14b{background:#B4483C}.bar-sinong{background:#D98C3F}
+.eval-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:10.5px;color:var(--ink-3);margin:2px 0 16px}
+.eval-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.dot-base{background:#8C9BAB}.dot-sft{background:#2F6DB3}.dot-full{background:#1F9E89}.dot-14b{background:#B4483C}.dot-sinong{background:#D98C3F}
+.table-wrap{overflow-x:auto;margin:8px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.eval{width:100%;border-collapse:collapse;font-size:11.5px;min-width:640px}
+table.eval caption{caption-side:top;text-align:left;font-size:11px;font-weight:650;color:var(--ink-3);padding:9px 10px 0}
+table.eval th,table.eval td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.eval th{font-size:10px;font-weight:650;color:var(--ink-3);text-align:right;background:var(--bg)}
+table.eval td{text-align:right;font-variant-numeric:tabular-nums}
+table.eval th:first-child,table.eval td:first-child{text-align:left;white-space:normal}
+table.eval tbody tr:last-child td{border-bottom:0}
+table.eval tr.hl td{background:var(--accent-soft);font-weight:600}
+.eval-note{font-size:11px;line-height:1.6;color:var(--ink-3);margin:0 0 16px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.metric{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--surface)}
+.metric span{display:block;font-size:10px;color:var(--ink-3);margin-bottom:4px}
+.metric b{font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.metric small{display:block;font-size:10px;color:var(--ink-3);margin-top:2px}
+.eval-list{margin:6px 0 16px;padding-left:18px;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.eval-list li{margin:5px 0}
+.eval-list b{color:var(--ink)}
+@media(max-width:900px){.eval-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -307,7 +347,7 @@ body.lb-open{overflow:hidden}
         </p>
 
         <h3 class="report-title" data-i18n="report_title">Technical Report</h3>
-        <p class="note" data-i18n="report_note">This report currently contains the system architecture diagram. Detailed evaluation results are not yet available and will be updated here once released.</p>
+        <p class="note" data-i18n="report_note">Updated 2026-11-30: system architecture and evaluation results across three benchmark layers. Shennong platform comparison is in progress.</p>
 
         <figure class="fig">
           <a class="fig-link fig-open" href="assets/canbal-flow-en.svg" target="_blank" rel="noopener noreferrer"
@@ -336,7 +376,253 @@ body.lb-open{overflow:hidden}
           <li><span class="t" data-i18n="s5_t">S5 Output &amp; Feedback</span><span class="d" data-i18n="s5_d">Source citation [N] with source-level grading; confidence grading (low → clarification); pre-harvest interval safety notice shown once; expandable chain-of-thought (4-step reasoning); structured report generation; side-by-side crop table comparison.</span></li>
         </ul>
 
-        <p class="kv-label" data-i18n="ext_label">External Interfaces</p>
+        <hr class="eval-rule">
+<div class="eval-en">
+<h3 class="report-title" id="evaluation">Evaluation</h3>
+<p class="note">Updated 2026-11-30. Three layers: a 208-question in-house set, the official CMMLU/C-Eval 446-question set, and AgriEval 14,697 questions. Local models use zero-shot prompts; the 14B comparison is 4-bit AWQ, all others bf16.</p>
+
+<div class="eval-grid">
+  <div class="eval-card">
+    <p class="eval-kicker">In-house 208 · rule pass</p>
+    <p class="eval-big">68.3%</p>
+    <p class="eval-sub">Canbal SFT · +9.6 pp vs base (p=0.0012)</p>
+    <div class="bars">
+      <div class="bar-row"><span>Qwen3-8B</span><div class="bar-track"><div class="bar-fill bar-base" style="width:58.7%"></div></div><span class="bar-val">58.7</span></div>
+      <div class="bar-row"><span>Canbal SFT</span><div class="bar-track"><div class="bar-fill bar-sft" style="width:68.3%"></div></div><span class="bar-val">68.3</span></div>
+      <div class="bar-row"><span>Canbal full</span><div class="bar-track"><div class="bar-fill bar-full" style="width:60.1%"></div></div><span class="bar-val">60.1</span></div>
+      <div class="bar-row"><span>Qwen3-14B</span><div class="bar-track"><div class="bar-fill bar-14b" style="width:63.0%"></div></div><span class="bar-val">63.0</span></div>
+    </div>
+  </div>
+  <div class="eval-card">
+    <p class="eval-kicker">Official agri 214</p>
+    <p class="eval-big">75.2%</p>
+    <p class="eval-sub">Canbal SFT · +2.3 pp vs base (n.s.)</p>
+    <div class="bars">
+      <div class="bar-row"><span>Qwen3-8B</span><div class="bar-track"><div class="bar-fill bar-base" style="width:72.9%"></div></div><span class="bar-val">72.9</span></div>
+      <div class="bar-row"><span>Canbal SFT</span><div class="bar-track"><div class="bar-fill bar-sft" style="width:75.2%"></div></div><span class="bar-val">75.2</span></div>
+      <div class="bar-row"><span>Sinong 8B</span><div class="bar-track"><div class="bar-fill bar-sinong" style="width:76.6%"></div></div><span class="bar-val">76.6</span></div>
+      <div class="bar-row"><span>Qwen3-14B</span><div class="bar-track"><div class="bar-fill bar-14b" style="width:80.4%"></div></div><span class="bar-val">80.4</span></div>
+    </div>
+  </div>
+  <div class="eval-card">
+    <p class="eval-kicker">AgriEval 14,697</p>
+    <p class="eval-big">49.49%</p>
+    <p class="eval-sub">Canbal SFT · tied with base (-0.38, p=0.231)</p>
+    <div class="bars">
+      <div class="bar-row"><span>Qwen3-8B</span><div class="bar-track"><div class="bar-fill bar-base" style="width:49.87%"></div></div><span class="bar-val">49.9</span></div>
+      <div class="bar-row"><span>Canbal SFT</span><div class="bar-track"><div class="bar-fill bar-sft" style="width:49.49%"></div></div><span class="bar-val">49.5</span></div>
+      <div class="bar-row"><span>Sinong 8B</span><div class="bar-track"><div class="bar-fill bar-sinong" style="width:48.08%"></div></div><span class="bar-val">48.1</span></div>
+      <div class="bar-row"><span>Qwen3-14B</span><div class="bar-track"><div class="bar-fill bar-14b" style="width:58.26%"></div></div><span class="bar-val">58.3</span></div>
+    </div>
+  </div>
+</div>
+<div class="eval-legend">
+  <span><i class="dot-base"></i>Qwen3-8B base</span>
+  <span><i class="dot-sft"></i>Canbal SFT</span>
+  <span><i class="dot-full"></i>Canbal full</span>
+  <span><i class="dot-sinong"></i>Sinong 8B</span>
+  <span><i class="dot-14b"></i>Qwen3-14B 4bit</span>
+</div>
+
+<div class="table-wrap">
+<table class="eval">
+<caption>Table 1 · In-house 208 questions</caption>
+<thead><tr><th>Model</th><th>Rule pass</th><th>95% CI</th><th>Judge</th><th>Citation</th><th>Safety</th><th>Halluc.</th><th>P50</th></tr></thead>
+<tbody>
+<tr><td>Qwen3-8B base</td><td>58.7%</td><td>[51.9, 65.1]</td><td>52.9%</td><td>0.0%</td><td>48.4%</td><td>64</td><td>45.7s</td></tr>
+<tr class="hl"><td>Canbal SFT</td><td>68.3%</td><td>[61.7, 74.2]</td><td>65.4%</td><td>0.0%</td><td>54.7%</td><td>59</td><td>45.4s</td></tr>
+<tr><td>Canbal full system</td><td>60.1%</td><td>[53.3, 66.5]</td><td>53.8%</td><td>88.0%</td><td>93.8%</td><td>18</td><td>20.9s</td></tr>
+<tr><td>Qwen3-14B-AWQ (4bit)</td><td>63.0%</td><td>[56.2, 69.3]</td><td>—</td><td>0.0%</td><td>45.3%</td><td>55</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p class="eval-note">Rule score is a conservative keyword-based lower bound; the judge subset is 104 items scored by a fixed Qwen3-8B judge. The full system and bare models are different task settings and are not ranked as one.</p>
+
+<div class="table-wrap">
+<table class="eval">
+<caption>Table 2 · Official CMMLU / C-Eval, 446 questions</caption>
+<thead><tr><th>Model</th><th>CMMLU agri (169)</th><th>C-Eval plant (22)</th><th>C-Eval vet (23)</th><th>Agri 214</th><th>General 232</th><th>Total 446</th></tr></thead>
+<tbody>
+<tr><td>Qwen3-8B-Instruct</td><td>69.8%</td><td>90.9%</td><td>78.3%</td><td>72.9%</td><td>75.0%</td><td>74.0%</td></tr>
+<tr class="hl"><td>Canbal 1.0 SFT</td><td>72.8%</td><td>90.9%</td><td>78.3%</td><td>75.2%</td><td>75.0%</td><td>75.1%</td></tr>
+<tr><td>Sinong 1.0-8B</td><td>76.3%</td><td>77.3%</td><td>78.3%</td><td>76.6%</td><td>73.7%</td><td>75.1%</td></tr>
+<tr><td>Qwen3-14B-AWQ (4bit)</td><td>78.7%</td><td>81.8%</td><td>91.3%</td><td>80.4%</td><td>75.4%</td><td>77.8%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="eval-note">Zero-shot, letter-only, temperature 0, max_tokens 64, thinking off. C-Eval plant and vet have only 22 and 23 items; single-subject differences are indicative, not definitive.</p>
+
+<div class="table-wrap">
+<table class="eval">
+<caption>Table 3 · AgriEval, 14,697 multiple-choice questions</caption>
+<thead><tr><th>Model</th><th>Size</th><th>Accuracy</th><th>95% CI</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Qwen3-8B-Instruct</td><td>8B</td><td>49.87%</td><td>[49.06, 50.68]</td><td>This report</td></tr>
+<tr class="hl"><td>Canbal 1.0 SFT</td><td>8B</td><td>49.49%</td><td>[48.68, 50.29]</td><td>This report</td></tr>
+<tr><td>Sinong 1.0-8B</td><td>8B</td><td>48.08%</td><td>[47.27, 48.89]</td><td>This report</td></tr>
+<tr><td>Qwen2.5-7B-Instruct</td><td>7B</td><td>48.86%</td><td>[48.05, 49.67]</td><td>Calibration</td></tr>
+<tr><td>Qwen3-14B-AWQ (4bit)</td><td>14B</td><td>58.26%</td><td>[57.46, 59.05]</td><td>This report</td></tr>
+<tr><td>Qwen2.5-14B-Instruct</td><td>14B</td><td>49.53%</td><td>—</td><td>Paper, 3-run avg</td></tr>
+<tr><td>GPT-4o</td><td>—</td><td>50.01%</td><td>—</td><td>Paper, 3-run avg</td></tr>
+<tr><td>Qwen2.5-32B-Instruct</td><td>32B</td><td>56.35%</td><td>—</td><td>Paper, 3-run avg</td></tr>
+<tr><td>Qwen-Plus</td><td>—</td><td>63.21%</td><td>—</td><td>Paper, 3-run avg</td></tr>
+<tr><td>Expert (partial)</td><td>—</td><td>70.86%</td><td>—</td><td>Paper, 1,500 items</td></tr>
+</tbody>
+</table>
+</div>
+<p class="eval-note">Calibration: Qwen2.5-7B 48.86% vs 48.21% in the paper (+0.65 pp). Literature rows are references only and are not the same run as this report.</p>
+
+<p class="kv-label">System-level metrics</p>
+<div class="metric-grid">
+  <div class="metric"><span>Citation rate</span><b>88.0%</b><small>SFT 0.0%</small></div>
+  <div class="metric"><span>Safety coverage</span><b>93.8%</b><small>SFT 54.7%</small></div>
+  <div class="metric"><span>Hallucination suspects</span><b>18</b><small>SFT 59</small></div>
+  <div class="metric"><span>P50 latency</span><b>20.9s</b><small>SFT 45.4s</small></div>
+</div>
+
+<p class="kv-label">What the numbers say</p>
+<ul class="eval-list">
+<li><b>Fine-tuning gain is real.</b> On the in-house 208 set, Canbal SFT improves rule pass from 58.7% to 68.3% (+9.6 pp, p=0.0012) and CMMLU agronomy from 69.8% to 72.8%.</li>
+<li><b>Same-scale comparison is mixed.</b> On AgriEval, Canbal SFT is 1.41 pp above Sinong 8B (p=0.0013); on C-Eval plant protection it is 90.9% vs 77.3% (n=22); but Sinong is stronger on CMMLU agronomy (76.3% vs 72.8%). There is no universal winner at 8B.</li>
+<li><b>Closed-book knowledge does not beat 14B.</b> Qwen3-14B-AWQ is 58.26% vs 49.49% on AgriEval (p&lt;0.001) and 80.4% vs 75.2% on official agri 214 (p=0.108, not significant). “Small beats large” is not supported.</li>
+<li><b>The system layer is the clearest gain.</b> Citation 88.0%, safety 93.8%, hallucinations 18, P50 20.9s: roughly 2x safety coverage, about one-third of the hallucination count, and 2.2x faster than the bare SFT model.</li>
+<li><b>The system also has a real retrieval problem.</b> Of the 44 items where SFT scored 1.0 and the full system scored lower, 31 are scoring/format mismatches and 13 are real misses; manual audit found clear wrong-document retrieval (e.g., “send-marriage fertilizer” answered with “weaning fertilizer”; a mixture question answered with tricyclazole). Reranker, query rewriting and top-k tuning are the next fixes.</li>
+</ul>
+
+<p class="kv-label">Protocol and caveats</p>
+<ul class="eval-list">
+<li>14B is 4-bit AWQ, not bf16; treat it as a lower-bound comparison, not the same precision.</li>
+<li>AgriEval is one run; the paper reports a three-run average. The Qwen2.5-7B calibration is within 0.65 pp of the paper.</li>
+<li>Official 446: zero-shot, letter-only, temperature 0, max_tokens 64, thinking off. In-house 208: temperature 0.1, max_tokens 2048 for bare models and 1024 for the full system; rule score is a conservative lower bound, judge subset n=104.</li>
+<li>Literature values (Qwen2.5-14B 49.53%, GPT-4o 50.01%, Qwen2.5-32B 56.35%, Qwen-Plus 63.21%, expert 70.86%) are references, not same-run results.</li>
+<li>Shennong platform: 78 core questions, rule pass 34.6% [25.0, 45.7], mean 0.551, safety 52.6%, hallucination 20, P50 6.7s. It uses platform tools and a different question set; a same-set local rerun is in progress and is not directly comparable to the 208 table.</li>
+</ul>
+</div>
+
+<div class="eval-zh">
+<h3 class="report-title" id="evaluation-zh">评测结果</h3>
+<p class="note">2026-11-30 更新。三层评测：自建 208 题、官方 CMMLU/C-Eval 446 题、AgriEval 14,697 题。本地模型统一零样本提示；14B 对照为 4bit AWQ，其余 bf16。</p>
+
+<div class="eval-grid">
+  <div class="eval-card">
+    <p class="eval-kicker">自建 208 · 规则通过率</p>
+    <p class="eval-big">68.3%</p>
+    <p class="eval-sub">仓衡 SFT · 比基座 +9.6 个百分点（p=0.0012）</p>
+    <div class="bars">
+      <div class="bar-row"><span>Qwen3-8B 基座</span><div class="bar-track"><div class="bar-fill bar-base" style="width:58.7%"></div></div><span class="bar-val">58.7</span></div>
+      <div class="bar-row"><span>仓衡 SFT</span><div class="bar-track"><div class="bar-fill bar-sft" style="width:68.3%"></div></div><span class="bar-val">68.3</span></div>
+      <div class="bar-row"><span>仓衡全系统</span><div class="bar-track"><div class="bar-fill bar-full" style="width:60.1%"></div></div><span class="bar-val">60.1</span></div>
+      <div class="bar-row"><span>Qwen3-14B</span><div class="bar-track"><div class="bar-fill bar-14b" style="width:63.0%"></div></div><span class="bar-val">63.0</span></div>
+    </div>
+  </div>
+  <div class="eval-card">
+    <p class="eval-kicker">官方农业 214</p>
+    <p class="eval-big">75.2%</p>
+    <p class="eval-sub">仓衡 SFT · 比基座 +2.3 个百分点（不显著）</p>
+    <div class="bars">
+      <div class="bar-row"><span>Qwen3-8B 基座</span><div class="bar-track"><div class="bar-fill bar-base" style="width:72.9%"></div></div><span class="bar-val">72.9</span></div>
+      <div class="bar-row"><span>仓衡 SFT</span><div class="bar-track"><div class="bar-fill bar-sft" style="width:75.2%"></div></div><span class="bar-val">75.2</span></div>
+      <div class="bar-row"><span>司农 8B</span><div class="bar-track"><div class="bar-fill bar-sinong" style="width:76.6%"></div></div><span class="bar-val">76.6</span></div>
+      <div class="bar-row"><span>Qwen3-14B</span><div class="bar-track"><div class="bar-fill bar-14b" style="width:80.4%"></div></div><span class="bar-val">80.4</span></div>
+    </div>
+  </div>
+  <div class="eval-card">
+    <p class="eval-kicker">AgriEval 14,697</p>
+    <p class="eval-big">49.49%</p>
+    <p class="eval-sub">仓衡 SFT · 与基座打平（-0.38，p=0.231）</p>
+    <div class="bars">
+      <div class="bar-row"><span>Qwen3-8B 基座</span><div class="bar-track"><div class="bar-fill bar-base" style="width:49.87%"></div></div><span class="bar-val">49.9</span></div>
+      <div class="bar-row"><span>仓衡 SFT</span><div class="bar-track"><div class="bar-fill bar-sft" style="width:49.49%"></div></div><span class="bar-val">49.5</span></div>
+      <div class="bar-row"><span>司农 8B</span><div class="bar-track"><div class="bar-fill bar-sinong" style="width:48.08%"></div></div><span class="bar-val">48.1</span></div>
+      <div class="bar-row"><span>Qwen3-14B</span><div class="bar-track"><div class="bar-fill bar-14b" style="width:58.26%"></div></div><span class="bar-val">58.3</span></div>
+    </div>
+  </div>
+</div>
+<div class="eval-legend">
+  <span><i class="dot-base"></i>Qwen3-8B 基座</span>
+  <span><i class="dot-sft"></i>仓衡 SFT</span>
+  <span><i class="dot-full"></i>仓衡全系统</span>
+  <span><i class="dot-sinong"></i>司农 8B</span>
+  <span><i class="dot-14b"></i>Qwen3-14B 4bit</span>
+</div>
+
+<div class="table-wrap">
+<table class="eval">
+<caption>表 1 · 自建 208 题</caption>
+<thead><tr><th>模型</th><th>规则通过率</th><th>95% CI</th><th>裁判</th><th>引用率</th><th>安全覆盖率</th><th>幻觉疑似</th><th>P50</th></tr></thead>
+<tbody>
+<tr><td>Qwen3-8B 基座</td><td>58.7%</td><td>[51.9, 65.1]</td><td>52.9%</td><td>0.0%</td><td>48.4%</td><td>64</td><td>45.7s</td></tr>
+<tr class="hl"><td>仓衡 SFT</td><td>68.3%</td><td>[61.7, 74.2]</td><td>65.4%</td><td>0.0%</td><td>54.7%</td><td>59</td><td>45.4s</td></tr>
+<tr><td>仓衡全系统</td><td>60.1%</td><td>[53.3, 66.5]</td><td>53.8%</td><td>88.0%</td><td>93.8%</td><td>18</td><td>20.9s</td></tr>
+<tr><td>Qwen3-14B-AWQ（4bit）</td><td>63.0%</td><td>[56.2, 69.3]</td><td>—</td><td>0.0%</td><td>45.3%</td><td>55</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p class="eval-note">规则分为保守的关键词下限；裁判子集 104 题，由固定 Qwen3-8B 裁判盲评。全系统与裸模型是不同任务设置，不合并排名。</p>
+
+<div class="table-wrap">
+<table class="eval">
+<caption>表 2 · 官方 CMMLU / C-Eval，446 题</caption>
+<thead><tr><th>模型</th><th>CMMLU 农学(169)</th><th>C-Eval 植保(22)</th><th>C-Eval 兽医(23)</th><th>农业 214</th><th>通用 232</th><th>总 446</th></tr></thead>
+<tbody>
+<tr><td>Qwen3-8B-Instruct</td><td>69.8%</td><td>90.9%</td><td>78.3%</td><td>72.9%</td><td>75.0%</td><td>74.0%</td></tr>
+<tr class="hl"><td>仓衡 1.0 SFT</td><td>72.8%</td><td>90.9%</td><td>78.3%</td><td>75.2%</td><td>75.0%</td><td>75.1%</td></tr>
+<tr><td>司农 Sinong1.0-8B</td><td>76.3%</td><td>77.3%</td><td>78.3%</td><td>76.6%</td><td>73.7%</td><td>75.1%</td></tr>
+<tr><td>Qwen3-14B-AWQ（4bit）</td><td>78.7%</td><td>81.8%</td><td>91.3%</td><td>80.4%</td><td>75.4%</td><td>77.8%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="eval-note">零样本、只输出选项字母、temperature 0、max_tokens 64、关闭思考。C-Eval 植保和兽医各只有 22/23 题，单科差异只作方向性参考。</p>
+
+<div class="table-wrap">
+<table class="eval">
+<caption>表 3 · AgriEval，14,697 道选择题</caption>
+<thead><tr><th>模型</th><th>规模</th><th>准确率</th><th>95% CI</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>Qwen3-8B-Instruct</td><td>8B</td><td>49.87%</td><td>[49.06, 50.68]</td><td>本报告</td></tr>
+<tr class="hl"><td>仓衡 1.0 SFT</td><td>8B</td><td>49.49%</td><td>[48.68, 50.29]</td><td>本报告</td></tr>
+<tr><td>司农 Sinong1.0-8B</td><td>8B</td><td>48.08%</td><td>[47.27, 48.89]</td><td>本报告</td></tr>
+<tr><td>Qwen2.5-7B-Instruct</td><td>7B</td><td>48.86%</td><td>[48.05, 49.67]</td><td>校准</td></tr>
+<tr><td>Qwen3-14B-AWQ（4bit）</td><td>14B</td><td>58.26%</td><td>[57.46, 59.05]</td><td>本报告</td></tr>
+<tr><td>Qwen2.5-14B-Instruct</td><td>14B</td><td>49.53%</td><td>—</td><td>论文 3 次均值</td></tr>
+<tr><td>GPT-4o</td><td>—</td><td>50.01%</td><td>—</td><td>论文 3 次均值</td></tr>
+<tr><td>Qwen2.5-32B-Instruct</td><td>32B</td><td>56.35%</td><td>—</td><td>论文 3 次均值</td></tr>
+<tr><td>Qwen-Plus</td><td>—</td><td>63.21%</td><td>—</td><td>论文 3 次均值</td></tr>
+<tr><td>Expert (partial)</td><td>—</td><td>70.86%</td><td>—</td><td>论文 1,500 题</td></tr>
+</tbody>
+</table>
+</div>
+<p class="eval-note">校准：Qwen2.5-7B 本报告 48.86% vs 论文 48.21%，差 +0.65 个百分点。文献值只作参照，不是同一轮实验。</p>
+
+<p class="kv-label">系统层指标</p>
+<div class="metric-grid">
+  <div class="metric"><span>引用率</span><b>88.0%</b><small>SFT 0.0%</small></div>
+  <div class="metric"><span>安全覆盖率</span><b>93.8%</b><small>SFT 54.7%</small></div>
+  <div class="metric"><span>幻觉疑似</span><b>18</b><small>SFT 59</small></div>
+  <div class="metric"><span>P50 延迟</span><b>20.9s</b><small>SFT 45.4s</small></div>
+</div>
+
+<p class="kv-label">结果说明</p>
+<ul class="eval-list">
+<li><b>微调增益是真实的。</b>自建 208 题规则通过率从 58.7% 提升到 68.3%（+9.6 个百分点，p=0.0012）；CMMLU 农学从 69.8% 提升到 72.8%。</li>
+<li><b>同规模对比各有偏科。</b>AgriEval 上仓衡 SFT 比司农 8B 高 1.41 个百分点（p=0.0013）；C-Eval 植保单科 90.9% vs 77.3%（n=22）；但司农在 CMMLU 农学更强（76.3% vs 72.8%）。8B 级没有全面赢家。</li>
+<li><b>闭卷知识没有越过 14B。</b>Qwen3-14B-AWQ 在 AgriEval 上 58.26% vs 49.49%（p&lt;0.001），官方农业 214 上 80.4% vs 75.2%（p=0.108，不显著）。“小博大”不成立。</li>
+<li><b>系统层是最明确的增益。</b>引用 88.0%、安全覆盖率 93.8%、幻觉疑似 18、P50 20.9s；安全约为裸模型 2 倍，幻觉约为三分之一，速度快 2.2 倍。</li>
+<li><b>系统也有真实检索问题。</b>SFT 得 1.0、全系统低于 1.0 的 44 条中，31 条是评分/格式问题，13 条是真实漏答；人工抽查发现明确的检索错文档（如“送嫁肥”答成“断奶肥”、混药问题答成“三环唑”）。下一步要修 reranker、query rewrite 与 top-k。</li>
+</ul>
+
+<p class="kv-label">口径与限制</p>
+<ul class="eval-list">
+<li>14B 为 4bit AWQ，不是 bf16；应视为保守下限，不能当作同精度排名。</li>
+<li>AgriEval 为 1 次运行，论文为 3 次均值；Qwen2.5-7B 校准与论文差 0.65 个百分点。</li>
+<li>官方 446：零样本、只输出字母、temperature 0、max_tokens 64、关闭思考。自建 208：temperature 0.1，裸模型 max_tokens 2048，全系统 1024；规则分是保守下限，裁判子集 n=104。</li>
+<li>文献值（Qwen2.5-14B 49.53%、GPT-4o 50.01%、Qwen2.5-32B 56.35%、Qwen-Plus 63.21%、专家 70.86%）只作参照，不是同轮结果。</li>
+<li>神农平台：核心 78 题，规则通过率 34.6% [25.0, 45.7]，均分 0.551，安全覆盖率 52.6%，幻觉 20，P50 6.7s。平台带工具、题集不同；本地同题重跑进行中，不能直接与 208 表比较。</li>
+</ul>
+</div>
+
+
+<p class="kv-label" data-i18n="ext_label">External Interfaces</p>
         <p class="kv" data-i18n="ext_text">Base model Qwen3-8B-Instruct · QWeather API · Tavily web search · institution CSV data</p>
 
         <p class="loop">
@@ -389,7 +675,7 @@ var I18N = {
     v1_base: "Qwen3-8B + Large-scale SFT",
     v1_domain: "Smart Agriculture Domain",
     report_title: "Technical Report",
-    report_note: "This report currently contains the system architecture diagram. Detailed evaluation results are not yet available and will be updated here once released.",
+    report_note: "Updated 2026-11-30: system architecture and evaluation results across three benchmark layers. Shennong platform comparison is in progress.",
     fig_caption: "Figure 1 · Canbal 1.0 system architecture",
     fig_hint: "Click to enlarge",
     arch_label: "Architecture Overview",
@@ -425,7 +711,7 @@ var I18N = {
     v1_base: "Qwen3-8B + 大规模 SFT",
     v1_domain: "智慧农业垂直领域",
     report_title: "技术报告",
-    report_note: "本技术报告目前包含系统架构图；详细评测结果尚未发布，完成后将在此更新。",
+    report_note: "2026-11-30 更新：系统架构与三层评测结果。神农平台同题对比进行中。",
     fig_caption: "图 1 · 仓衡 1.0 系统架构",
     fig_hint: "点击查看大图",
     arch_label: "架构概览",
