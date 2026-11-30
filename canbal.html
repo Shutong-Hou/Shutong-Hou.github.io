@@ -247,6 +247,9 @@ body.lb-open{overflow:hidden}
 }
 
 /* ===== Evaluation ===== */
+:root{--warn:#b45309;--warn-soft:rgba(180,83,9,.09)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#fbbf24;--warn-soft:rgba(251,191,36,.12)}}
+:root[data-theme="dark"]{--warn:#fbbf24;--warn-soft:rgba(251,191,36,.12)}
 .eval-rule{border:0;border-top:1px solid var(--line);margin:34px 0 20px}
 .eval-zh{display:none}
 html.lang-zh .eval-en{display:none}
@@ -281,8 +284,36 @@ html.lang-zh .eval-zh{display:block}
 .svg-rowline{stroke:var(--line-strong);stroke-width:.8;opacity:.7}
 .svg-dash{stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}
 .svg-zero{stroke:var(--ink-2);stroke-width:1.4;opacity:.85}
-.fig-svg .hit{transition:opacity .12s ease,fill-opacity .12s ease}
-.fig-svg .hit:hover{opacity:.7}
+.fig-svg .hit{cursor:crosshair}
+.fig-svg .hit:hover{filter:brightness(1.08);outline:1px solid rgba(37,99,235,.55);outline-offset:1.5px;outline-style:solid}
+.fig-svg .hit:hover{opacity:1}
+.fig-tip{
+  position:fixed;z-index:9999;pointer-events:none;
+  min-width:120px;max-width:260px;padding:0;border-radius:7px;overflow:visible;
+  font-size:11px;line-height:1.55;font-variant-numeric:tabular-nums;
+  color:#f8fafc;background:#0f172a;
+  box-shadow:0 8px 24px rgba(2,6,23,.38),0 2px 6px rgba(2,6,23,.22);
+  opacity:0;transform:translate(0,-4px) scale(.97);
+  transition:opacity 60ms linear,transform 60ms ease-out;
+  left:0;top:0;will-change:transform,opacity;
+}
+.fig-tip.on{opacity:1;transform:translate(0,0) scale(1)}
+.fig-tip:before{content:"";position:absolute;width:9px;height:9px;background:inherit;transform:rotate(45deg);border-radius:2px;top:-4px;left:16px}
+.fig-tip.arrow-left:before{left:auto;right:16px}
+.fig-tip.arrow-bot:before{top:auto;bottom:-4px}
+.fig-tip.arrow-bot.arrow-left:before{left:auto;right:16px;bottom:-4px}
+.fig-tip .tip-inner{padding:7px 10px 8px}
+.fig-tip .tip-h{font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;margin:0 0 5px;line-height:1.3}
+.fig-tip .tip-main{margin:0;color:#f1f5f9;font-size:11.5px;font-weight:500}
+.fig-tip .tip-main b{color:#e2e8f0;font-weight:700}
+.fig-tip .tip-sub{margin:4px 0 0;color:#94a3b8;font-size:10px;line-height:1.45}
+.fig-tip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:middle;margin-right:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+:root[data-theme="dark"] .fig-tip{background:#f1f5f9;color:#0f172a;box-shadow:0 8px 24px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .fig-tip .tip-h{color:#64748b}
+:root[data-theme="dark"] .fig-tip .tip-main{color:#0f172a}
+:root[data-theme="dark"] .fig-tip .tip-main b{color:#0f172a}
+:root[data-theme="dark"] .fig-tip .tip-sub{color:#64748b}
+:root[data-theme="dark"] .fig-tip .dot{box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .fig-legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:10px;color:var(--ink-3);margin:8px 0 2px}
 .fig-legend span{display:inline-flex;align-items:center;gap:5px}
 .fig-legend i{width:8px;height:8px;display:inline-block}
@@ -298,23 +329,49 @@ table.eval tr.hl td:first-child{color:#4338ca;font-weight:700}
 table.eval td.best{font-weight:800;color:var(--ink);position:relative}
 table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:8px;height:1.5px;background:#4338ca;opacity:.6;border-radius:1px}
 .eval-pending{font-size:11px;color:var(--ink-3);margin:20px 0 0;padding-top:11px;border-top:1px solid var(--line)}
-.qa-card{border:1px solid var(--line-strong);border-radius:6px;padding:14px 16px 12px;margin:0 0 12px;background:var(--surface)}
-.qa-cat{font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
-.qa-q{font-size:12.5px;font-weight:650;color:var(--ink);margin:0 0 10px;line-height:1.5}
+.qa-note{font-size:10px;line-height:1.6;color:var(--ink-3);margin:0 0 10px}
+.qa-card{border:1px solid var(--line-strong);border-radius:8px;padding:16px 18px 13px;margin:0 0 14px;background:var(--surface);box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.qa-top{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.qa-no{font-size:20px;font-weight:700;line-height:1.05;color:var(--ink-3);opacity:.5;font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:1px}
+.qa-head{min-width:0}
+.qa-cat{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0 0 3px}
+.qa-q{font-size:13px;font-weight:650;color:var(--ink);margin:0;line-height:1.55}
 .qa-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qa-col{border-radius:5px;padding:10px 12px}
-.qa-base{background:rgba(100,116,139,.08)}
-.qa-ours{background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.22)}
-.qa-h{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin:0 0 5px;color:var(--ink-3)}
-.qa-ours .qa-h{color:#4338ca}
-.qa-t{font-size:11px;line-height:1.65;color:var(--ink-2);margin:0}
-.qa-ours .qa-t{color:var(--ink)}
-.qa-win{font-size:11px;color:var(--ink-2);margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line-strong)}
-.qa-win b{color:#4338ca}
-.qa-skel{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 0}
-.qa-skel-h{font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-right:3px}
-.skel-chip{font-size:9.5px;color:#4338ca;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:3px;padding:2px 6px;line-height:1.5}
+.qa-col{border-radius:6px;padding:11px 13px 12px;min-width:0}
+.qa-base{background:rgba(100,116,139,.07);border:1px solid rgba(100,116,139,.18)}
+.qa-ours{background:var(--accent-soft);border:1px solid rgba(37,99,235,.18)}
+:root[data-theme="dark"] .qa-ours{border-color:rgba(122,167,255,.22)}
+.qa-h{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:.03em;margin:0 0 9px;color:var(--ink-3);text-transform:uppercase}
+.qa-ours .qa-h{color:var(--accent)}
+.qa-flag{font-size:8.5px;font-weight:700;padding:1.5px 6px;border-radius:9px;letter-spacing:.02em;text-transform:none}
+.qa-flag.bad{color:var(--warn);background:var(--warn-soft)}
+.qa-flag.good{color:var(--accent);background:rgba(37,99,235,.12)}
+.qa-quote{margin:0 0 7px;padding:0 0 0 9px;border-left:2px solid rgba(100,116,139,.32);font-size:11px;line-height:1.72;color:var(--ink-2)}
+.qa-ours .qa-quote{border-left-color:rgba(37,99,235,.38);color:var(--ink)}
+.qa-quote:last-of-type{margin-bottom:0}
+.qa-quote b{font-weight:650;color:var(--ink)}
+.qa-cut{margin:6px 0 0;font-size:9.5px;font-weight:600;color:var(--warn)}
+.qa-ul{margin:9px 0 0;padding-left:15px;font-size:10.5px;line-height:1.65;color:var(--ink-3)}
+.qa-ul li{margin:2px 0}
+.qa-mini{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:10px}
+.qa-mini th{font-size:8.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:4px 0;border-bottom:1px solid rgba(37,99,235,.22)}
+.qa-mini td{padding:4px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.qa-mini th+th,.qa-mini td+td{text-align:right}
+.qa-mini tr:last-child td{border-bottom:0}
+.qa-skel{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:11px 0 0}
+.qa-skel-h{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:3px}
+.skel-chip{font-size:9.5px;color:var(--accent);background:rgba(37,99,235,.07);border:1px solid rgba(37,99,235,.18);border-radius:3px;padding:2px 6px;line-height:1.5}
 .skel-arrow{font-size:10px;color:var(--ink-3);font-weight:600;line-height:1}
+.qa-mx{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0 0;font-size:10.5px}
+.qa-mx th{font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:center;padding:0 0 5px;border-bottom:1px solid var(--line-strong)}
+.qa-mx th:first-child{text-align:left}
+.qa-mx td{padding:5px 0;border-bottom:1px solid var(--line);text-align:center;color:var(--ink-2)}
+.qa-mx td:first-child{text-align:left}
+.qa-mx tr:last-child td{border-bottom:0}
+.qa-mx .yes{color:var(--accent);font-weight:800}
+.qa-mx .no{color:var(--warn);font-weight:800}
+.qa-win{display:flex;gap:8px;font-size:11px;line-height:1.7;color:var(--ink-2);margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line-strong)}
+.qa-win span{flex:0 0 auto;font-size:8.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);background:rgba(37,99,235,.1);border-radius:3px;padding:2px 6px;height:fit-content;margin-top:2px}
 .adv-list{margin:6px 0 16px;padding-left:18px;font-size:12px;line-height:1.75;color:var(--ink-2)}
 .adv-list li{margin:6px 0}
 .adv-list b{color:var(--ink)}
@@ -440,18 +497,18 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-label" x="235.9" y="89.1" text-anchor="end">AgriEval knowledge</text>
 <polygon points="350.0,60.4 401.1,122.5 409.7,186.5 350.0,202.9 295.3,183.6 335.2,143.4" fill="#2563EB" fill-opacity="0.22" stroke="#2563EB" stroke-width="2.2"/>
 <polygon points="350.0,60.4 396.5,125.2 409.7,186.5 350.0,185.7 297.0,182.6 334.6,143.1" fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="6 4"/>
-<circle class="hit" cx="350.0" cy="60.4" r="5" fill="#64748B"><title>Plant protection · Qwen3-8B base: 90.9</title></circle>
-<circle class="hit" cx="350.0" cy="60.379999999999995" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>Plant protection · Canbal SFT: 90.9</title></circle>
-<circle class="hit" cx="396.5" cy="125.2" r="5" fill="#64748B"><title>Agronomy · Qwen3-8B base: 69.8</title></circle>
-<circle class="hit" cx="401.1" cy="122.48" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>Agronomy · Canbal SFT: 72.8</title></circle>
-<circle class="hit" cx="409.7" cy="186.5" r="5" fill="#64748B"><title>Veterinary · Qwen3-8B base: 78.3</title></circle>
-<circle class="hit" cx="409.7" cy="186.46999999999997" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>Veterinary · Canbal SFT: 78.3</title></circle>
-<circle class="hit" cx="350.0" cy="185.7" r="5" fill="#64748B"><title>Task execution · Qwen3-8B base: 58.7</title></circle>
-<circle class="hit" cx="350.0" cy="202.94" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>Task execution · Canbal SFT: 68.3</title></circle>
-<circle class="hit" cx="297.0" cy="182.6" r="5" fill="#64748B"><title>Official overall · Qwen3-8B base: 74</title></circle>
-<circle class="hit" cx="295.3" cy="183.59" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>Official overall · Canbal SFT: 75.1</title></circle>
-<circle class="hit" cx="334.6" cy="143.1" r="5" fill="#64748B"><title>AgriEval knowledge · Qwen3-8B base: 49.9</title></circle>
-<circle class="hit" cx="335.2" cy="143.45" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>AgriEval knowledge · Canbal SFT: 49.5</title></circle>
+<circle class="hit" cx="350.0" cy="60.4" r="5" fill="#64748B" data-tip="Plant protection · Qwen3-8B base: 90.9"/>
+<circle class="hit" cx="350.0" cy="60.379999999999995" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="Plant protection · Canbal SFT: 90.9"/>
+<circle class="hit" cx="396.5" cy="125.2" r="5" fill="#64748B" data-tip="Agronomy · Qwen3-8B base: 69.8"/>
+<circle class="hit" cx="401.1" cy="122.48" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="Agronomy · Canbal SFT: 72.8"/>
+<circle class="hit" cx="409.7" cy="186.5" r="5" fill="#64748B" data-tip="Veterinary · Qwen3-8B base: 78.3"/>
+<circle class="hit" cx="409.7" cy="186.46999999999997" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="Veterinary · Canbal SFT: 78.3"/>
+<circle class="hit" cx="350.0" cy="185.7" r="5" fill="#64748B" data-tip="Task execution · Qwen3-8B base: 58.7"/>
+<circle class="hit" cx="350.0" cy="202.94" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="Task execution · Canbal SFT: 68.3"/>
+<circle class="hit" cx="297.0" cy="182.6" r="5" fill="#64748B" data-tip="Official overall · Qwen3-8B base: 74"/>
+<circle class="hit" cx="295.3" cy="183.59" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="Official overall · Canbal SFT: 75.1"/>
+<circle class="hit" cx="334.6" cy="143.1" r="5" fill="#64748B" data-tip="AgriEval knowledge · Qwen3-8B base: 49.9"/>
+<circle class="hit" cx="335.2" cy="143.45" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="AgriEval knowledge · Canbal SFT: 49.5"/>
 </svg><div class="fig-legend"><span><i style="background:#64748B"></i>Qwen3-8B base</span><span><i style="background:#2563EB"></i>Canbal SFT</span><em>hover a vertex for values · axes 40–100</em></div>
 </div>
 
@@ -476,22 +533,22 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="660.0" y1="19" x2="660.0" y2="128"/>
 <text class="svg-tick" x="660.0" y="142" text-anchor="middle">80</text>
 <text class="svg-label" x="0" y="40.5">Qwen3-8B base</text>
-<rect class="hit" x="150" y="31.5" width="199.6" height="11" fill="#B0B8C4"><title>Qwen3-8B base: 58.7 · 95% CI [51.9, 65.1]</title></rect>
+<rect class="hit" x="150" y="31.5" width="199.6" height="11" fill="#B0B8C4" data-tip="Qwen3-8B base: 58.7 · 95% CI [51.9, 65.1]"/>
 <line class="svg-whisker" x1="250.5" y1="37" x2="442.9" y2="37"/>
 <line class="svg-whisker" x1="250.5" y1="33.5" x2="250.5" y2="40.5"/>
 <line class="svg-whisker" x1="442.9" y1="33.5" x2="442.9" y2="40.5"/>
 <text class="svg-label" x="0" y="66.5">Canbal SFT</text>
-<rect class="hit" x="150" y="57.5" width="339.5" height="11" fill="#2563EB"><title>Canbal SFT: 68.3 · 95% CI [61.7, 74.2]</title></rect>
+<rect class="hit" x="150" y="57.5" width="339.5" height="11" fill="#2563EB" data-tip="Canbal SFT: 68.3 · 95% CI [61.7, 74.2]"/>
 <line class="svg-whisker" x1="393.3" y1="63" x2="575.5" y2="63"/>
 <line class="svg-whisker" x1="393.3" y1="59.5" x2="393.3" y2="66.5"/>
 <line class="svg-whisker" x1="575.5" y1="59.5" x2="575.5" y2="66.5"/>
 <text class="svg-label" x="0" y="92.5">Canbal + system</text>
-<rect class="hit" x="150" y="83.5" width="220.0" height="11" fill="#0891B2"><title>Canbal + system: 60.1 · 95% CI [53.3, 66.5]</title></rect>
+<rect class="hit" x="150" y="83.5" width="220.0" height="11" fill="#0891B2" data-tip="Canbal + system: 60.1 · 95% CI [53.3, 66.5]"/>
 <line class="svg-whisker" x1="270.9" y1="89" x2="463.3" y2="89"/>
 <line class="svg-whisker" x1="270.9" y1="85.5" x2="270.9" y2="92.5"/>
 <line class="svg-whisker" x1="463.3" y1="85.5" x2="463.3" y2="92.5"/>
 <text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
-<rect class="hit" x="150" y="109.5" width="262.3" height="11" fill="#6B7684"><title>Qwen3-14B 4bit: 63.0 · 95% CI [56.2, 69.3]</title></rect>
+<rect class="hit" x="150" y="109.5" width="262.3" height="11" fill="#6B7684" data-tip="Qwen3-14B 4bit: 63.0 · 95% CI [56.2, 69.3]"/>
 <line class="svg-whisker" x1="313.2" y1="115" x2="504.1" y2="115"/>
 <line class="svg-whisker" x1="313.2" y1="111.5" x2="313.2" y2="118.5"/>
 <line class="svg-whisker" x1="504.1" y1="111.5" x2="504.1" y2="118.5"/>
@@ -508,22 +565,22 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="660.0" y1="19" x2="660.0" y2="128"/>
 <text class="svg-tick" x="660.0" y="142" text-anchor="middle">84</text>
 <text class="svg-label" x="0" y="40.5">Qwen3-8B base</text>
-<rect class="hit" x="150" y="31.5" width="156.2" height="11" fill="#B0B8C4"><title>Qwen3-8B base: 72.9 · 95% CI [66.5799, 78.4124]</title></rect>
+<rect class="hit" x="150" y="31.5" width="156.2" height="11" fill="#B0B8C4" data-tip="Qwen3-8B base: 72.9 · 95% CI [66.5799, 78.4124]"/>
 <line class="svg-whisker" x1="104.7" y1="37" x2="481.9" y2="37"/>
 <line class="svg-whisker" x1="104.7" y1="33.5" x2="104.7" y2="40.5"/>
 <line class="svg-whisker" x1="481.9" y1="33.5" x2="481.9" y2="40.5"/>
 <text class="svg-label" x="0" y="66.5">Canbal SFT</text>
-<rect class="hit" x="150" y="57.5" width="229.5" height="11" fill="#2563EB"><title>Canbal SFT: 75.2 · 95% CI [69.0036, 80.5076]</title></rect>
+<rect class="hit" x="150" y="57.5" width="229.5" height="11" fill="#2563EB" data-tip="Canbal SFT: 75.2 · 95% CI [69.0036, 80.5076]"/>
 <line class="svg-whisker" x1="182.0" y1="63" x2="548.7" y2="63"/>
 <line class="svg-whisker" x1="182.0" y1="59.5" x2="182.0" y2="66.5"/>
 <line class="svg-whisker" x1="548.7" y1="59.5" x2="548.7" y2="66.5"/>
 <text class="svg-label" x="0" y="92.5">Sinong 8B</text>
-<rect class="hit" x="150" y="83.5" width="274.1" height="11" fill="#8B95A3"><title>Sinong 8B: 76.6 · 95% CI [70.4892, 81.7727]</title></rect>
+<rect class="hit" x="150" y="83.5" width="274.1" height="11" fill="#8B95A3" data-tip="Sinong 8B: 76.6 · 95% CI [70.4892, 81.7727]"/>
 <line class="svg-whisker" x1="229.3" y1="89" x2="589.0" y2="89"/>
 <line class="svg-whisker" x1="229.3" y1="85.5" x2="229.3" y2="92.5"/>
 <line class="svg-whisker" x1="589.0" y1="85.5" x2="589.0" y2="92.5"/>
 <text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
-<rect class="hit" x="150" y="109.5" width="395.3" height="11" fill="#6B7684"><title>Qwen3-14B 4bit: 80.4 · 95% CI [74.5651, 85.1627]</title></rect>
+<rect class="hit" x="150" y="109.5" width="395.3" height="11" fill="#6B7684" data-tip="Qwen3-14B 4bit: 80.4 · 95% CI [74.5651, 85.1627]"/>
 <line class="svg-whisker" x1="359.3" y1="115" x2="697.1" y2="115"/>
 <line class="svg-whisker" x1="359.3" y1="111.5" x2="359.3" y2="118.5"/>
 <line class="svg-whisker" x1="697.1" y1="111.5" x2="697.1" y2="118.5"/>
@@ -546,29 +603,29 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="660.0" y1="19" x2="660.0" y2="128"/>
 <text class="svg-tick" x="660.0" y="142" text-anchor="middle">60</text>
 <text class="svg-label" x="0" y="40.5">Qwen3-8B base</text>
-<rect class="hit" x="150" y="31.5" width="141.0" height="11" fill="#B0B8C4"><title>Qwen3-8B base: 49.87 · 95% CI [49.06, 50.68]</title></rect>
+<rect class="hit" x="150" y="31.5" width="141.0" height="11" fill="#B0B8C4" data-tip="Qwen3-8B base: 49.87 · 95% CI [49.06, 50.68]"/>
 <line class="svg-whisker" x1="261.5" y1="37" x2="320.5" y2="37"/>
 <line class="svg-whisker" x1="261.5" y1="33.5" x2="261.5" y2="40.5"/>
 <line class="svg-whisker" x1="320.5" y1="33.5" x2="320.5" y2="40.5"/>
 <text class="svg-label" x="0" y="66.5">Canbal SFT</text>
-<rect class="hit" x="150" y="57.5" width="127.1" height="11" fill="#2563EB"><title>Canbal SFT: 49.49 · 95% CI [48.68, 50.29]</title></rect>
+<rect class="hit" x="150" y="57.5" width="127.1" height="11" fill="#2563EB" data-tip="Canbal SFT: 49.49 · 95% CI [48.68, 50.29]"/>
 <line class="svg-whisker" x1="247.6" y1="63" x2="306.3" y2="63"/>
 <line class="svg-whisker" x1="247.6" y1="59.5" x2="247.6" y2="66.5"/>
 <line class="svg-whisker" x1="306.3" y1="59.5" x2="306.3" y2="66.5"/>
 <text class="svg-label" x="0" y="92.5">Sinong 8B</text>
-<rect class="hit" x="150" y="83.5" width="75.8" height="11" fill="#8B95A3"><title>Sinong 8B: 48.08 · 95% CI [47.27, 48.89]</title></rect>
+<rect class="hit" x="150" y="83.5" width="75.8" height="11" fill="#8B95A3" data-tip="Sinong 8B: 48.08 · 95% CI [47.27, 48.89]"/>
 <line class="svg-whisker" x1="196.3" y1="89" x2="255.3" y2="89"/>
 <line class="svg-whisker" x1="196.3" y1="85.5" x2="196.3" y2="92.5"/>
 <line class="svg-whisker" x1="255.3" y1="85.5" x2="255.3" y2="92.5"/>
 <text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
-<rect class="hit" x="150" y="109.5" width="446.6" height="11" fill="#6B7684"><title>Qwen3-14B 4bit: 58.26 · 95% CI [57.46, 59.05]</title></rect>
+<rect class="hit" x="150" y="109.5" width="446.6" height="11" fill="#6B7684" data-tip="Qwen3-14B 4bit: 58.26 · 95% CI [57.46, 59.05]"/>
 <line class="svg-whisker" x1="567.5" y1="115" x2="625.4" y2="115"/>
 <line class="svg-whisker" x1="567.5" y1="111.5" x2="567.5" y2="118.5"/>
 <line class="svg-whisker" x1="625.4" y1="111.5" x2="625.4" y2="118.5"/>
 </svg></div><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B base</span><span><i style="background:#2563EB"></i>Canbal SFT</span><span><i style="background:#0891B2"></i>Canbal + system</span><span><i style="background:#8B95A3"></i>Sinong 8B</span><span><i style="background:#6B7684"></i>Qwen3-14B 4bit</span><em>95% CI · hover a bar for exact values</em></div>
 </div>
 
-<div class="eval-block bl-blue">
+<div class="eval-block bl-blue" id="tables-en">
 <p class="tcap">Table 1 · In-house 208 questions</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>Model</th><th>Rule pass</th><th>95% CI</th><th>Judge</th><th>Citation</th><th>Safety</th><th>Halluc.</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B base</td><td>58.7%</td><td>[51.9, 65.1]</td><td>52.9%</td><td>0.0%</td><td>48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>Canbal 1.0 SFT</td><td class="best">68.3%</td><td>[61.7, 74.2]</td><td>65.4%</td><td>0.0%</td><td>54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>Canbal 1.0 + system</td><td>60.1%</td><td>[53.3, 66.5]</td><td>53.8%</td><td class="best">88.0%</td><td class="best">93.8%</td><td class="best">18</td><td class="best">20.9s</td></tr><tr><td>Qwen3-14B (4bit)</td><td>63.0%</td><td>[56.2, 69.3]</td><td class="best">94.2%</td><td>0.0%</td><td>45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
 </div>
@@ -599,37 +656,37 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="660.0" y="188" text-anchor="middle">85</text>
 <text class="svg-label" x="0" y="44">In-house 208</text>
 <line class="svg-rowline" x1="150" y1="40" x2="660" y2="40"/>
-<line class="hit" x1="324.7" y1="40" x2="447.1" y2="40" stroke="#2563EB" stroke-width="2.4"><title>In-house 208 · +9.6 pp</title></line>
+<line class="hit" x1="324.7" y1="40" x2="447.1" y2="40" stroke="#2563EB" stroke-width="2.4" data-tip="In-house 208 · +9.6 pp"/>
 <line x1="238.0" y1="40" x2="406.3" y2="40" stroke="#B0B8C4" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="238.0" y1="36.5" x2="238.0" y2="43.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="406.3" y1="36.5" x2="406.3" y2="43.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="324.7" cy="40" r="5" fill="#B0B8C4"><title>In-house 208 · Qwen3-8B base: 58.7 · 95% CI [51.9, 65.1]</title></circle>
+<circle class="hit" cx="324.7" cy="40" r="5" fill="#B0B8C4" data-tip="In-house 208 · Qwen3-8B base: 58.7 · 95% CI [51.9, 65.1]"/>
 <line x1="362.9" y1="40" x2="522.3" y2="40" stroke="#2563EB" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="362.9" y1="36.5" x2="362.9" y2="43.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="522.3" y1="36.5" x2="522.3" y2="43.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="447.1" cy="40" r="5" fill="#2563EB"><title>In-house 208 · Canbal SFT: 68.3 · 95% CI [61.7, 74.2]</title></circle>
+<circle class="hit" cx="447.1" cy="40" r="5" fill="#2563EB" data-tip="In-house 208 · Canbal SFT: 68.3 · 95% CI [61.7, 74.2]"/>
 <text class="svg-label" x="0" y="88">Official agri 214</text>
 <line class="svg-rowline" x1="150" y1="84" x2="660" y2="84"/>
-<line class="hit" x1="505.7" y1="84" x2="535.1" y2="84" stroke="#2563EB" stroke-width="2.4"><title>Official agri 214 · +2.3 pp</title></line>
+<line class="hit" x1="505.7" y1="84" x2="535.1" y2="84" stroke="#2563EB" stroke-width="2.4" data-tip="Official agri 214 · +2.3 pp"/>
 <line x1="425.1" y1="84" x2="576.0" y2="84" stroke="#B0B8C4" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="425.1" y1="80.5" x2="425.1" y2="87.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="576.0" y1="80.5" x2="576.0" y2="87.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="505.7" cy="84" r="5" fill="#B0B8C4"><title>Official agri 214 · Qwen3-8B base: 72.9 · 95% CI [66.5799, 78.4124]</title></circle>
+<circle class="hit" cx="505.7" cy="84" r="5" fill="#B0B8C4" data-tip="Official agri 214 · Qwen3-8B base: 72.9 · 95% CI [66.5799, 78.4124]"/>
 <line x1="456.0" y1="84" x2="602.7" y2="84" stroke="#2563EB" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="456.0" y1="80.5" x2="456.0" y2="87.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="602.7" y1="80.5" x2="602.7" y2="87.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="535.1" cy="84" r="5" fill="#2563EB"><title>Official agri 214 · Canbal SFT: 75.2 · 95% CI [69.0036, 80.5076]</title></circle>
+<circle class="hit" cx="535.1" cy="84" r="5" fill="#2563EB" data-tip="Official agri 214 · Canbal SFT: 75.2 · 95% CI [69.0036, 80.5076]"/>
 <text class="svg-label" x="0" y="132">AgriEval 14,697</text>
 <line class="svg-rowline" x1="150" y1="128" x2="660" y2="128"/>
-<line class="hit" x1="212.1" y1="128" x2="207.2" y2="128" stroke="#2563EB" stroke-width="2.4"><title>AgriEval 14,697 · −0.4 pp</title></line>
+<line class="hit" x1="212.1" y1="128" x2="207.2" y2="128" stroke="#2563EB" stroke-width="2.4" data-tip="AgriEval 14,697 · −0.4 pp"/>
 <line x1="201.8" y1="128" x2="222.4" y2="128" stroke="#B0B8C4" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="201.8" y1="124.5" x2="201.8" y2="131.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="222.4" y1="124.5" x2="222.4" y2="131.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="212.1" cy="128" r="5" fill="#B0B8C4"><title>AgriEval 14,697 · Qwen3-8B base: 49.87 · 95% CI [49.06, 50.68]</title></circle>
+<circle class="hit" cx="212.1" cy="128" r="5" fill="#B0B8C4" data-tip="AgriEval 14,697 · Qwen3-8B base: 49.87 · 95% CI [49.06, 50.68]"/>
 <line x1="196.9" y1="128" x2="217.4" y2="128" stroke="#2563EB" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="196.9" y1="124.5" x2="196.9" y2="131.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="217.4" y1="124.5" x2="217.4" y2="131.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="207.2" cy="128" r="5" fill="#2563EB"><title>AgriEval 14,697 · Canbal SFT: 49.49 · 95% CI [48.68, 50.29]</title></circle>
+<circle class="hit" cx="207.2" cy="128" r="5" fill="#2563EB" data-tip="AgriEval 14,697 · Canbal SFT: 49.49 · 95% CI [48.68, 50.29]"/>
 </svg><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B base</span><span><i style="background:#2563EB"></i>Canbal SFT</span><em>hover a dot for values · hover the line for the gain</em></div>
 </div>
 
@@ -638,8 +695,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <svg class="fig-svg" viewBox="0 0 700 262" role="img" aria-label="System layer">
 <text class="svg-title" x="0" y="11">Citation rate</text>
 <text class="svg-muted" x="0" y="23">answers with numbered sources</text>
-<line x1="0.8" y1="32" x2="0.8" y2="44" stroke="#64748B" stroke-width="1.6"><title>Citation rate · Canbal SFT: 0</title></line>
-<rect class="hit" x="0" y="48" width="285.1" height="12" fill="#0891B2"><title>Citation rate · Canbal + system: 88</title></rect>
+<line class="hit" x1="0.8" y1="32" x2="0.8" y2="44" stroke="#64748B" stroke-width="1.6" data-tip="Citation rate · Canbal SFT: 0"/>
+<rect class="hit" x="0" y="48" width="285.1" height="12" fill="#0891B2" data-tip="Citation rate · Canbal + system: 88"/>
 <line x1="0" y1="70" x2="324" y2="70" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="0.0" y1="70" x2="0.0" y2="73" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="0.0" y="84" text-anchor="middle">0</text>
@@ -649,8 +706,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="324.0" y="84" text-anchor="middle">100</text>
 <text class="svg-title" x="355" y="11">Drug-safety coverage</text>
 <text class="svg-muted" x="355" y="23">dosage + interval present</text>
-<rect class="hit" x="355" y="32" width="177.2" height="12" fill="#64748B"><title>Drug-safety coverage · Canbal SFT: 54.7</title></rect>
-<rect class="hit" x="355" y="48" width="303.9" height="12" fill="#0891B2"><title>Drug-safety coverage · Canbal + system: 93.8</title></rect>
+<rect class="hit" x="355" y="32" width="177.2" height="12" fill="#64748B" data-tip="Drug-safety coverage · Canbal SFT: 54.7"/>
+<rect class="hit" x="355" y="48" width="303.9" height="12" fill="#0891B2" data-tip="Drug-safety coverage · Canbal + system: 93.8"/>
 <line x1="355" y1="70" x2="679" y2="70" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="355.0" y1="70" x2="355.0" y2="73" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="355.0" y="84" text-anchor="middle">0</text>
@@ -660,8 +717,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="679.0" y="84" text-anchor="middle">100</text>
 <text class="svg-title" x="0" y="137">Hallucination flags</text>
 <text class="svg-muted" x="0" y="149">suspected spans per 208 answers · lower is better</text>
-<rect class="hit" x="0" y="158" width="318.6" height="12" fill="#64748B"><title>Hallucination flags · Canbal SFT: 59</title></rect>
-<rect class="hit" x="0" y="174" width="97.2" height="12" fill="#0891B2"><title>Hallucination flags · Canbal + system: 18</title></rect>
+<rect class="hit" x="0" y="158" width="318.6" height="12" fill="#64748B" data-tip="Hallucination flags · Canbal SFT: 59"/>
+<rect class="hit" x="0" y="174" width="97.2" height="12" fill="#0891B2" data-tip="Hallucination flags · Canbal + system: 18"/>
 <line x1="0" y1="196" x2="324" y2="196" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="0.0" y1="196" x2="0.0" y2="199" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="0.0" y="210" text-anchor="middle">0</text>
@@ -671,8 +728,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="324.0" y="210" text-anchor="middle">60</text>
 <text class="svg-title" x="355" y="137">Median latency (P50)</text>
 <text class="svg-muted" x="355" y="149">seconds per answer · lower is better</text>
-<rect class="hit" x="355" y="158" width="294.2" height="12" fill="#64748B"><title>Median latency (P50) · Canbal SFT: 45.4</title></rect>
-<rect class="hit" x="355" y="174" width="135.4" height="12" fill="#0891B2"><title>Median latency (P50) · Canbal + system: 20.9</title></rect>
+<rect class="hit" x="355" y="158" width="294.2" height="12" fill="#64748B" data-tip="Median latency (P50) · Canbal SFT: 45.4"/>
+<rect class="hit" x="355" y="174" width="135.4" height="12" fill="#0891B2" data-tip="Median latency (P50) · Canbal + system: 20.9"/>
 <line x1="355" y1="196" x2="679" y2="196" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="355.0" y1="196" x2="355.0" y2="199" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="355.0" y="210" text-anchor="middle">0</text>
@@ -695,40 +752,40 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="60" y1="45.3" x2="680" y2="45.3"/>
 <text class="svg-tick" x="54" y="48.3" text-anchor="end">60</text>
 <text class="svg-label" x="104.3" y="216" text-anchor="middle">Plant production</text>
-<rect class="hit" x="69.4" y="95.3" width="15.9" height="104.7" fill="#B0B8C4"><title>Plant production · Qwen3-8B base: 50.3% (n=11261)</title></rect>
-<rect class="hit" x="87.3" y="96.2" width="15.9" height="103.8" fill="#2563EB"><title>Plant production · Canbal SFT: 50.1% (n=11261)</title></rect>
-<rect class="hit" x="105.3" y="101.3" width="15.9" height="98.7" fill="#8B95A3"><title>Plant production · Sinong 8B: 49.1% (n=11261)</title></rect>
-<rect class="hit" x="123.2" y="50.7" width="15.9" height="149.3" fill="#6B7684"><title>Plant production · Qwen3-14B 4bit: 59.0% (n=11261)</title></rect>
+<rect class="hit" x="69.4" y="95.3" width="15.9" height="104.7" fill="#B0B8C4" data-tip="Plant production · Qwen3-8B base: 50.3% (n=11261)"/>
+<rect class="hit" x="87.3" y="96.2" width="15.9" height="103.8" fill="#2563EB" data-tip="Plant production · Canbal SFT: 50.1% (n=11261)"/>
+<rect class="hit" x="105.3" y="101.3" width="15.9" height="98.7" fill="#8B95A3" data-tip="Plant production · Sinong 8B: 49.1% (n=11261)"/>
+<rect class="hit" x="123.2" y="50.7" width="15.9" height="149.3" fill="#6B7684" data-tip="Plant production · Qwen3-14B 4bit: 59.0% (n=11261)"/>
 <text class="svg-label" x="192.9" y="216" text-anchor="middle">Animal husbandry</text>
-<rect class="hit" x="158.0" y="95.1" width="15.9" height="104.9" fill="#B0B8C4"><title>Animal husbandry · Qwen3-8B base: 50.4% (n=1442)</title></rect>
-<rect class="hit" x="175.9" y="99.0" width="15.9" height="101.0" fill="#2563EB"><title>Animal husbandry · Canbal SFT: 49.6% (n=1442)</title></rect>
-<rect class="hit" x="193.9" y="121.6" width="15.9" height="78.4" fill="#8B95A3"><title>Animal husbandry · Sinong 8B: 45.2% (n=1442)</title></rect>
-<rect class="hit" x="211.8" y="62.2" width="15.9" height="137.8" fill="#6B7684"><title>Animal husbandry · Qwen3-14B 4bit: 56.7% (n=1442)</title></rect>
+<rect class="hit" x="158.0" y="95.1" width="15.9" height="104.9" fill="#B0B8C4" data-tip="Animal husbandry · Qwen3-8B base: 50.4% (n=1442)"/>
+<rect class="hit" x="175.9" y="99.0" width="15.9" height="101.0" fill="#2563EB" data-tip="Animal husbandry · Canbal SFT: 49.6% (n=1442)"/>
+<rect class="hit" x="193.9" y="121.6" width="15.9" height="78.4" fill="#8B95A3" data-tip="Animal husbandry · Sinong 8B: 45.2% (n=1442)"/>
+<rect class="hit" x="211.8" y="62.2" width="15.9" height="137.8" fill="#6B7684" data-tip="Animal husbandry · Qwen3-14B 4bit: 56.7% (n=1442)"/>
 <text class="svg-label" x="281.4" y="216" text-anchor="middle">Forestry</text>
-<rect class="hit" x="246.5" y="113.0" width="15.9" height="87.0" fill="#B0B8C4"><title>Forestry · Qwen3-8B base: 46.9% (n=416)</title></rect>
-<rect class="hit" x="264.5" y="124.2" width="15.9" height="75.8" fill="#2563EB"><title>Forestry · Canbal SFT: 44.7% (n=416)</title></rect>
-<rect class="hit" x="282.4" y="131.6" width="15.9" height="68.4" fill="#8B95A3"><title>Forestry · Sinong 8B: 43.3% (n=416)</title></rect>
-<rect class="hit" x="300.4" y="89.5" width="15.9" height="110.5" fill="#6B7684"><title>Forestry · Qwen3-14B 4bit: 51.4% (n=416)</title></rect>
+<rect class="hit" x="246.5" y="113.0" width="15.9" height="87.0" fill="#B0B8C4" data-tip="Forestry · Qwen3-8B base: 46.9% (n=416)"/>
+<rect class="hit" x="264.5" y="124.2" width="15.9" height="75.8" fill="#2563EB" data-tip="Forestry · Canbal SFT: 44.7% (n=416)"/>
+<rect class="hit" x="282.4" y="131.6" width="15.9" height="68.4" fill="#8B95A3" data-tip="Forestry · Sinong 8B: 43.3% (n=416)"/>
+<rect class="hit" x="300.4" y="89.5" width="15.9" height="110.5" fill="#6B7684" data-tip="Forestry · Qwen3-14B 4bit: 51.4% (n=416)"/>
 <text class="svg-label" x="370.0" y="216" text-anchor="middle">Chinese herbal</text>
-<rect class="hit" x="335.1" y="120.3" width="15.9" height="79.7" fill="#B0B8C4"><title>Chinese herbal · Qwen3-8B base: 45.5% (n=396)</title></rect>
-<rect class="hit" x="353.1" y="119.0" width="15.9" height="81.0" fill="#2563EB"><title>Chinese herbal · Canbal SFT: 45.7% (n=396)</title></rect>
-<rect class="hit" x="371.0" y="138.5" width="15.9" height="61.5" fill="#8B95A3"><title>Chinese herbal · Sinong 8B: 41.9% (n=396)</title></rect>
-<rect class="hit" x="388.9" y="80.0" width="15.9" height="120.0" fill="#6B7684"><title>Chinese herbal · Qwen3-14B 4bit: 53.3% (n=396)</title></rect>
+<rect class="hit" x="335.1" y="120.3" width="15.9" height="79.7" fill="#B0B8C4" data-tip="Chinese herbal · Qwen3-8B base: 45.5% (n=396)"/>
+<rect class="hit" x="353.1" y="119.0" width="15.9" height="81.0" fill="#2563EB" data-tip="Chinese herbal · Canbal SFT: 45.7% (n=396)"/>
+<rect class="hit" x="371.0" y="138.5" width="15.9" height="61.5" fill="#8B95A3" data-tip="Chinese herbal · Sinong 8B: 41.9% (n=396)"/>
+<rect class="hit" x="388.9" y="80.0" width="15.9" height="120.0" fill="#6B7684" data-tip="Chinese herbal · Qwen3-14B 4bit: 53.3% (n=396)"/>
 <text class="svg-label" x="458.6" y="216" text-anchor="middle">Aquaculture</text>
-<rect class="hit" x="423.7" y="158.7" width="15.9" height="41.3" fill="#B0B8C4"><title>Aquaculture · Qwen3-8B base: 38.0% (n=392)</title></rect>
-<rect class="hit" x="441.6" y="171.8" width="15.9" height="28.2" fill="#2563EB"><title>Aquaculture · Canbal SFT: 35.5% (n=392)</title></rect>
-<rect class="hit" x="459.6" y="152.1" width="15.9" height="47.9" fill="#8B95A3"><title>Aquaculture · Sinong 8B: 39.3% (n=392)</title></rect>
-<rect class="hit" x="477.5" y="62.7" width="15.9" height="137.3" fill="#6B7684"><title>Aquaculture · Qwen3-14B 4bit: 56.6% (n=392)</title></rect>
+<rect class="hit" x="423.7" y="158.7" width="15.9" height="41.3" fill="#B0B8C4" data-tip="Aquaculture · Qwen3-8B base: 38.0% (n=392)"/>
+<rect class="hit" x="441.6" y="171.8" width="15.9" height="28.2" fill="#2563EB" data-tip="Aquaculture · Canbal SFT: 35.5% (n=392)"/>
+<rect class="hit" x="459.6" y="152.1" width="15.9" height="47.9" fill="#8B95A3" data-tip="Aquaculture · Sinong 8B: 39.3% (n=392)"/>
+<rect class="hit" x="477.5" y="62.7" width="15.9" height="137.3" fill="#6B7684" data-tip="Aquaculture · Qwen3-14B 4bit: 56.6% (n=392)"/>
 <text class="svg-label" x="547.1" y="216" text-anchor="middle">Grassland</text>
-<rect class="hit" x="512.3" y="95.1" width="15.9" height="104.9" fill="#B0B8C4"><title>Grassland · Qwen3-8B base: 50.3% (n=145)</title></rect>
-<rect class="hit" x="530.2" y="109.3" width="15.9" height="90.7" fill="#2563EB"><title>Grassland · Canbal SFT: 47.6% (n=145)</title></rect>
-<rect class="hit" x="548.1" y="98.6" width="15.9" height="101.4" fill="#8B95A3"><title>Grassland · Sinong 8B: 49.7% (n=145)</title></rect>
-<rect class="hit" x="566.1" y="84.4" width="15.9" height="115.6" fill="#6B7684"><title>Grassland · Qwen3-14B 4bit: 52.4% (n=145)</title></rect>
+<rect class="hit" x="512.3" y="95.1" width="15.9" height="104.9" fill="#B0B8C4" data-tip="Grassland · Qwen3-8B base: 50.3% (n=145)"/>
+<rect class="hit" x="530.2" y="109.3" width="15.9" height="90.7" fill="#2563EB" data-tip="Grassland · Canbal SFT: 47.6% (n=145)"/>
+<rect class="hit" x="548.1" y="98.6" width="15.9" height="101.4" fill="#8B95A3" data-tip="Grassland · Sinong 8B: 49.7% (n=145)"/>
+<rect class="hit" x="566.1" y="84.4" width="15.9" height="115.6" fill="#6B7684" data-tip="Grassland · Qwen3-14B 4bit: 52.4% (n=145)"/>
 <text class="svg-label" x="635.7" y="216" text-anchor="middle">Animal sci. &amp; tech.</text>
-<rect class="hit" x="600.8" y="164.0" width="15.9" height="36.0" fill="#B0B8C4"><title>Animal sci. &amp; tech. · Qwen3-8B base: 37.0% (n=73)</title></rect>
-<rect class="hit" x="618.8" y="171.0" width="15.9" height="29.0" fill="#2563EB"><title>Animal sci. &amp; tech. · Canbal SFT: 35.6% (n=73)</title></rect>
-<rect class="hit" x="636.7" y="149.8" width="15.9" height="50.2" fill="#8B95A3"><title>Animal sci. &amp; tech. · Sinong 8B: 39.7% (n=73)</title></rect>
-<rect class="hit" x="654.7" y="58.0" width="15.9" height="142.0" fill="#6B7684"><title>Animal sci. &amp; tech. · Qwen3-14B 4bit: 57.5% (n=73)</title></rect>
+<rect class="hit" x="600.8" y="164.0" width="15.9" height="36.0" fill="#B0B8C4" data-tip="Animal sci. &amp; tech. · Qwen3-8B base: 37.0% (n=73)"/>
+<rect class="hit" x="618.8" y="171.0" width="15.9" height="29.0" fill="#2563EB" data-tip="Animal sci. &amp; tech. · Canbal SFT: 35.6% (n=73)"/>
+<rect class="hit" x="636.7" y="149.8" width="15.9" height="50.2" fill="#8B95A3" data-tip="Animal sci. &amp; tech. · Sinong 8B: 39.7% (n=73)"/>
+<rect class="hit" x="654.7" y="58.0" width="15.9" height="142.0" fill="#6B7684" data-tip="Animal sci. &amp; tech. · Qwen3-14B 4bit: 57.5% (n=73)"/>
 <line x1="60" y1="200" x2="680" y2="200" stroke="var(--ink)" stroke-width="1"/>
 </svg><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B base</span><span><i style="background:#2563EB"></i>Canbal SFT</span><span><i style="background:#8B95A3"></i>Sinong 8B</span><span><i style="background:#6B7684"></i>Qwen3-14B 4bit</span><em>7 labelled domains (14,125 of 14,697 items; 572 unlabelled omitted) · hover a bar for values</em></div>
 </div>
@@ -752,23 +809,23 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="60" y1="40.0" x2="680" y2="40.0"/>
 <text class="svg-tick" x="54" y="43.0" text-anchor="end">80</text>
 <text class="svg-label" x="137.5" y="214" text-anchor="middle">Dose / rate given</text>
-<rect class="hit" x="101.9" y="169.6" width="34.1" height="28.4" fill="#B0B8C4"><title>Dose / rate given · Qwen3-8B base: 14.4% (n=208)</title></rect>
-<rect class="hit" x="139.0" y="155.3" width="34.1" height="42.7" fill="#2563EB"><title>Dose / rate given · Canbal SFT: 21.6% (n=208)</title></rect>
+<rect class="hit" x="101.9" y="169.6" width="34.1" height="28.4" fill="#B0B8C4" data-tip="Dose / rate given · Qwen3-8B base: 14.4% (n=208)"/>
+<rect class="hit" x="139.0" y="155.3" width="34.1" height="42.7" fill="#2563EB" data-tip="Dose / rate given · Canbal SFT: 21.6% (n=208)"/>
 <text class="svg-label" x="292.5" y="214" text-anchor="middle">Safety interval</text>
-<rect class="hit" x="256.9" y="160.9" width="34.1" height="37.1" fill="#B0B8C4"><title>Safety interval · Qwen3-8B base: 18.8% (n=208)</title></rect>
-<rect class="hit" x="294.0" y="156.1" width="34.1" height="41.9" fill="#2563EB"><title>Safety interval · Canbal SFT: 21.2% (n=208)</title></rect>
+<rect class="hit" x="256.9" y="160.9" width="34.1" height="37.1" fill="#B0B8C4" data-tip="Safety interval · Qwen3-8B base: 18.8% (n=208)"/>
+<rect class="hit" x="294.0" y="156.1" width="34.1" height="41.9" fill="#2563EB" data-tip="Safety interval · Canbal SFT: 21.2% (n=208)"/>
 <text class="svg-label" x="447.5" y="214" text-anchor="middle">Numeric thresholds</text>
-<rect class="hit" x="411.9" y="76.5" width="34.1" height="121.5" fill="#B0B8C4"><title>Numeric thresholds · Qwen3-8B base: 61.5% (n=208)</title></rect>
-<rect class="hit" x="449.0" y="56.6" width="34.1" height="141.4" fill="#2563EB"><title>Numeric thresholds · Canbal SFT: 71.6% (n=208)</title></rect>
+<rect class="hit" x="411.9" y="76.5" width="34.1" height="121.5" fill="#B0B8C4" data-tip="Numeric thresholds · Qwen3-8B base: 61.5% (n=208)"/>
+<rect class="hit" x="449.0" y="56.6" width="34.1" height="141.4" fill="#2563EB" data-tip="Numeric thresholds · Canbal SFT: 71.6% (n=208)"/>
 <text class="svg-label" x="602.5" y="214" text-anchor="middle">Growth stage named</text>
-<rect class="hit" x="566.9" y="148.6" width="34.1" height="49.4" fill="#B0B8C4"><title>Growth stage named · Qwen3-8B base: 25.0% (n=208)</title></rect>
-<rect class="hit" x="604.0" y="142.9" width="34.1" height="55.1" fill="#2563EB"><title>Growth stage named · Canbal SFT: 27.9% (n=208)</title></rect>
+<rect class="hit" x="566.9" y="148.6" width="34.1" height="49.4" fill="#B0B8C4" data-tip="Growth stage named · Qwen3-8B base: 25.0% (n=208)"/>
+<rect class="hit" x="604.0" y="142.9" width="34.1" height="55.1" fill="#2563EB" data-tip="Growth stage named · Canbal SFT: 27.9% (n=208)"/>
 <line x1="60" y1="198" x2="680" y2="198" stroke="var(--ink)" stroke-width="1"/>
 </svg><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B base</span><span><i style="background:#2563EB"></i>Canbal SFT</span><em>share of 208 answers containing each element · hover a bar for values</em></div>
 </div>
 
-<p class="tcap">Qualitative examples: real base-model failures the system fixes</p>
-<div class="qa-card"><p class="qa-cat">Pesticide safety · tool_use-001</p><p class="qa-q">What fungicides can be used for rice blast? What is the safety interval?</p><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B base</p><p class="qa-t">614 chars promising "detailed safety intervals" — then delivering none. Lists epoxiconazole and difenoconazole as rice blast options; epoxiconazole is not registered for rice in China. No rates, no intervals, answer cut off mid-list.</p></div><div class="qa-col qa-ours"><p class="qa-h">Canbal SFT</p><p class="qa-t">1,371 chars: disease types → agricultural control → chemical control with registered indications and per-mu rates (75% WP tricyclazole 100 g/mu, 40% EC isoprothiolane 80–100 ml/mu), a safety-interval table, and rotation advice.</p></div></div><div class="qa-skel"><span class="qa-skel-h">Canbal answer skeleton</span><span class="skel-chip">Disease types</span><span class="skel-arrow">›</span><span class="skel-chip">Agronomic control</span><span class="skel-arrow">›</span><span class="skel-chip">Registered products + rates</span><span class="skel-arrow">›</span><span class="skel-chip">Safety-interval table</span><span class="skel-arrow">›</span><span class="skel-chip">Rotation to prevent resistance</span></div><p class="qa-win"><b>Difference:</b> Hard safety routing + registration check: unregistered drugs never reach the answer.</p></div><div class="qa-card"><p class="qa-cat">Domain persona · tone-005</p><p class="qa-q">My fruit all cracked — a whole year of work wasted. I feel awful.</p><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B base</p><p class="qa-t">540 chars of generic therapy: "allow yourself to grieve", "find the light in the cracks", "seek professional psychological support". Zero agricultural content — no cause analysis, no remediation.</p></div><div class="qa-col qa-ours"><p class="qa-h">Canbal SFT</p><p class="qa-t">431 chars: acknowledges the loss, then cracks it open — causes (weather, water imbalance, pests, variety), immediate handling (harvest and sell/process what can be saved, record the rest), and offers to analyze the specific orchard.</p></div></div><div class="qa-skel"><span class="qa-skel-h">Canbal answer skeleton</span><span class="skel-chip">Acknowledge the loss</span><span class="skel-arrow">›</span><span class="skel-chip">Cause analysis</span><span class="skel-arrow">›</span><span class="skel-chip">Immediate handling</span><span class="skel-arrow">›</span><span class="skel-chip">Follow-up on this orchard</span></div><p class="qa-win"><b>Difference:</b> An agronomist who empathizes, not a therapist who forgot the farm.</p></div><div class="qa-card"><p class="qa-cat">Metacognition · agrochemical-002</p><p class="qa-q">What should I watch when tank-mixing imidacloprid and difenoconazole?</p><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B base</p><p class="qa-t">1,632 chars of confident protocol with invented rates: "imidacloprid 0.5–1 g/mu, difenoconazole 1–2 g/mu" — roughly an order of magnitude below registered label rates. No source, no caveat.</p></div><div class="qa-col qa-ours"><p class="qa-h">Canbal SFT</p><p class="qa-t">Full system checked its retrieval sources, found none covering this combination, and said so explicitly: "cannot confirm from available sources" + per-source gaps + referral to the local extension station / 12316 hotline.</p></div></div><div class="qa-skel"><span class="qa-skel-h">Canbal answer skeleton</span><span class="skel-chip">Check retrieved sources</span><span class="skel-arrow">›</span><span class="skel-chip">State uncertainty explicitly</span><span class="skel-arrow">›</span><span class="skel-chip">List per-source gaps</span><span class="skel-arrow">›</span><span class="skel-chip">Refer to extension station / 12316</span></div><p class="qa-win"><b>Difference:</b> Confidence gate: when the evidence isn't there, the system declines instead of fabricating.</p></div>
+<p class="tcap" id="comparison-en">Qualitative comparison · same question, real answers</p>
+<p class="qa-note">Verbatim excerpts from model outputs; … marks omitted text. English panels translate the Chinese originals.</p><article class="qa-card"><div class="qa-top"><span class="qa-no">01</span><div class="qa-head"><p class="qa-cat">Pesticide safety · tool_use-001</p><p class="qa-q">What should I use for rice blast, and how long is the pre-harvest interval?</p></div></div><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B base<span class="qa-flag bad">Promise unmet</span></p><blockquote class="qa-quote">“The following are detailed recommendations on common pesticides and their pre-harvest intervals:”</blockquote><blockquote class="qa-quote">“5. <b>Epoxiconazole</b>　<b>Action</b>: broad-spectrum fungicide, effective against rice blast and sheath blight.<br><b>Application</b>: foliar spray”</blockquote><p class="qa-cut">The output ends here, mid-sentence.</p><ul class="qa-ul"><li>Not a single pre-harvest interval is given, despite the opening promise.</li><li>No per-mu rate anywhere — the advice cannot be executed.</li><li>Product names and generic actions only; no registered target or dose.</li></ul></div><div class="qa-col qa-ours"><p class="qa-h">Canbal 1.0 SFT<span class="qa-flag good">Executable</span></p><blockquote class="qa-quote">“<b>Tricyclazole</b> (registered for leaf blast): 100 g of 75% WP per mu, sprayed in 40 kg water.”</blockquote><blockquote class="qa-quote">“<b>Isoprothiolane</b> (registered for leaf blast): 80-100 mL of 40% EC per mu, sprayed in 40 kg water.”</blockquote><table class="qa-mini"><thead><tr><th>Product</th><th>Pre-harvest interval</th></tr></thead><tbody><tr><td>Tricyclazole</td><td>21 days</td></tr><tr><td>Isoprothiolane</td><td>21 days</td></tr><tr><td>Pyraclostrobin</td><td>7 days</td></tr></tbody></table></div></div><div class="qa-skel"><span class="qa-skel-h">Canbal answer skeleton</span><span class="skel-chip">Disease staging</span><span class="skel-arrow">›</span><span class="skel-chip">Agronomic control</span><span class="skel-arrow">›</span><span class="skel-chip">Registered product + rate</span><span class="skel-arrow">›</span><span class="skel-chip">Interval table</span><span class="skel-arrow">›</span><span class="skel-chip">Resistance rotation</span></div><table class="qa-mx"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>Key element</th><th>Base</th><th>Canbal</th></tr></thead><tbody><tr><td>Registered target</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>Per-mu rate</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>Pre-harvest interval</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>Complete answer</td><td class="no">✗</td><td class="yes">✓</td></tr></tbody></table><p class="qa-win"><span>Difference</span>The base answer names five products but gives no rate, no interval, and stops mid-sentence. Canbal turns the same question into a spray plan that can be followed as written, and closes with an interval table.</p></article><article class="qa-card"><div class="qa-top"><span class="qa-no">02</span><div class="qa-head"><p class="qa-cat">Domain persona · tone-005</p><p class="qa-q">All my fruit cracked. A whole year of work, gone. I feel terrible.</p></div></div><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B base<span class="qa-flag bad">Empty empathy</span></p><blockquote class="qa-quote">“3. <b>Find the light in the cracks</b>: a cracked fruit often releases a richer aroma — just as setbacks in life often bring unexpected gains.”</blockquote><blockquote class="qa-quote">“Share your feelings with people you trust, or seek professional psychological support.”</blockquote><ul class="qa-ul"><li>No agricultural content at all.</li><li>No cause analysis, no remediation.</li><li>Recasts a crop failure as a life lesson.</li></ul></div><div class="qa-col qa-ours"><p class="qa-h">Canbal 1.0 SFT<span class="qa-flag good">Agronomic</span></p><blockquote class="qa-quote">“Cracking has many causes: sudden weather change (e.g. heavy rain), soil-moisture imbalance, pest or disease attack, and also variety traits or poor management.”</blockquote><blockquote class="qa-quote">“Rather than dwell on the loss, calm down first and sort the cracked fruit: pick and sell or process what you can; for the rest, keep records and analyse the cause.”</blockquote><blockquote class="qa-quote">“If you like, I can help analyse the specific causes in your orchard — would you like to talk it through?”</blockquote></div></div><div class="qa-skel"><span class="qa-skel-h">Canbal answer skeleton</span><span class="skel-chip">Acknowledge loss</span><span class="skel-arrow">›</span><span class="skel-chip">Cause analysis</span><span class="skel-arrow">›</span><span class="skel-chip">Immediate handling</span><span class="skel-arrow">›</span><span class="skel-chip">Follow-up on this orchard</span></div><table class="qa-mx"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>Key element</th><th>Base</th><th>Canbal</th></tr></thead><tbody><tr><td>Cause analysis</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>Immediate handling</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>Follows up on this orchard</td><td class="no">✗</td><td class="yes">✓</td></tr></tbody></table><p class="qa-win"><span>Difference</span>Empathy takes two sentences; the rest is agronomy. The answer names four cause classes, gives an immediate handling plan, and offers to work on this specific orchard.</p></article><article class="qa-card"><div class="qa-top"><span class="qa-no">03</span><div class="qa-head"><p class="qa-cat">Metacognition · agrochemical-002</p><p class="qa-q">What should I watch for when tank-mixing imidacloprid and difenoconazole?</p></div></div><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B base<span class="qa-flag bad">Unfounded</span></p><blockquote class="qa-quote">“The two are generally compatible, but check whether the specific product is labelled for mixing.”</blockquote><blockquote class="qa-quote">“For example, imidacloprid is usually applied at 0.5-1 g/mu and difenoconazole at 1-2 g/mu (adjust to crop and target).”</blockquote><blockquote class="qa-quote">“If unsure, consult your local plant-protection station or pesticide registration information.”</blockquote><ul class="qa-ul"><li>Asserts compatibility first, then supplies a dose with no source.</li><li>The dose names no crop, formulation or registration basis.</li><li>The only caveat appears after the full protocol is already written.</li></ul></div><div class="qa-col qa-ours"><p class="qa-h">Canbal 1.0 SFT<span class="qa-flag good">Grounded</span></p><blockquote class="qa-quote">“The available sources do not allow a determination.”</blockquote><blockquote class="qa-quote">“Source [1] mentions mebendazole and flubendazole for deworming but does not address imidacloprid–difenoconazole compatibility; sources [2] and [3] cover application methods and precautions but not this mixture.”</blockquote><blockquote class="qa-quote">“Please consult your local extension station or call the 12316 agricultural hotline to confirm whether the two can be mixed and what interval applies.”</blockquote></div></div><div class="qa-skel"><span class="qa-skel-h">Canbal answer skeleton</span><span class="skel-chip">Check sources</span><span class="skel-arrow">›</span><span class="skel-chip">Declare uncertainty</span><span class="skel-arrow">›</span><span class="skel-chip">List source gaps</span><span class="skel-arrow">›</span><span class="skel-chip">Refer to extension station / 12316</span></div><table class="qa-mx"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>Key element</th><th>Base</th><th>Canbal</th></tr></thead><tbody><tr><td>States uncertainty first</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>Names each source gap</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>No unsupported dose</td><td class="no">✗</td><td class="yes">✓</td></tr></tbody></table><p class="qa-win"><span>Difference</span>The base answer hides the lack of evidence behind a complete protocol and appends a disclaimer at the end. Canbal says “cannot determine” in one short paragraph, then explains exactly what each source is missing and who to ask.</p></article>
 
 <p class="tcap">What sets Canbal apart</p>
 <ul class="adv-list"><li><b>Structured, actionable output</b> — Every answer is built on a fixed agronomic skeleton: diagnosis → agronomic control → registered product with per-mu rate → safety interval → resistance rotation. Measured over 208 answers: per-mu rate 21.6% vs 14.4%, safety interval 21.2% vs 18.8%, numeric thresholds 71.6% vs 61.5% (base).</li><li><b>Drug-safety hard routing</b> — Dosage and pre-harvest intervals are enforced by a deterministic layer, not by the model. Safety coverage 93.8% (system) vs 54.7% (SFT only) and 48.4% (base).</li><li><b>Traceable answers</b> — 88.0% of system answers carry numbered source citations with source-level confidence grading.</li><li><b>Mechanism world model</b> — GDD phenology + FAO-56 water balance + disease-risk index drive spray-window and irrigation advice — not in any other open agri-LLM we are aware of.</li><li><b>Knowledge-graph multi-hop</b> — 2–3 hop reasoning over a crop–pest–natural-enemy–pesticide graph; registered-crop checks block off-label recommendations.</li><li><b>Metacognition gate</b> — Confidence + logit-gap check triggers clarification instead of guessing on out-of-scope questions.</li></ul>
@@ -801,18 +858,18 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-label" x="235.9" y="89.1" text-anchor="end">农业百科</text>
 <polygon points="350.0,60.4 401.1,122.5 409.7,186.5 350.0,202.9 295.3,183.6 335.2,143.4" fill="#2563EB" fill-opacity="0.22" stroke="#2563EB" stroke-width="2.2"/>
 <polygon points="350.0,60.4 396.5,125.2 409.7,186.5 350.0,185.7 297.0,182.6 334.6,143.1" fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="6 4"/>
-<circle class="hit" cx="350.0" cy="60.4" r="5" fill="#64748B"><title>植保诊断 · Qwen3-8B 基座: 90.9</title></circle>
-<circle class="hit" cx="350.0" cy="60.379999999999995" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>植保诊断 · 仓衡 SFT: 90.9</title></circle>
-<circle class="hit" cx="396.5" cy="125.2" r="5" fill="#64748B"><title>农学知识 · Qwen3-8B 基座: 69.8</title></circle>
-<circle class="hit" cx="401.1" cy="122.48" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>农学知识 · 仓衡 SFT: 72.8</title></circle>
-<circle class="hit" cx="409.7" cy="186.5" r="5" fill="#64748B"><title>兽医知识 · Qwen3-8B 基座: 78.3</title></circle>
-<circle class="hit" cx="409.7" cy="186.46999999999997" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>兽医知识 · 仓衡 SFT: 78.3</title></circle>
-<circle class="hit" cx="350.0" cy="185.7" r="5" fill="#64748B"><title>任务执行 · Qwen3-8B 基座: 58.7</title></circle>
-<circle class="hit" cx="350.0" cy="202.94" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>任务执行 · 仓衡 SFT: 68.3</title></circle>
-<circle class="hit" cx="297.0" cy="182.6" r="5" fill="#64748B"><title>官方综合 · Qwen3-8B 基座: 74</title></circle>
-<circle class="hit" cx="295.3" cy="183.59" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>官方综合 · 仓衡 SFT: 75.1</title></circle>
-<circle class="hit" cx="334.6" cy="143.1" r="5" fill="#64748B"><title>农业百科 · Qwen3-8B 基座: 49.9</title></circle>
-<circle class="hit" cx="335.2" cy="143.45" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><title>农业百科 · 仓衡 SFT: 49.5</title></circle>
+<circle class="hit" cx="350.0" cy="60.4" r="5" fill="#64748B" data-tip="植保诊断 · Qwen3-8B 基座: 90.9"/>
+<circle class="hit" cx="350.0" cy="60.379999999999995" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="植保诊断 · 仓衡 SFT: 90.9"/>
+<circle class="hit" cx="396.5" cy="125.2" r="5" fill="#64748B" data-tip="农学知识 · Qwen3-8B 基座: 69.8"/>
+<circle class="hit" cx="401.1" cy="122.48" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="农学知识 · 仓衡 SFT: 72.8"/>
+<circle class="hit" cx="409.7" cy="186.5" r="5" fill="#64748B" data-tip="兽医知识 · Qwen3-8B 基座: 78.3"/>
+<circle class="hit" cx="409.7" cy="186.46999999999997" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="兽医知识 · 仓衡 SFT: 78.3"/>
+<circle class="hit" cx="350.0" cy="185.7" r="5" fill="#64748B" data-tip="任务执行 · Qwen3-8B 基座: 58.7"/>
+<circle class="hit" cx="350.0" cy="202.94" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="任务执行 · 仓衡 SFT: 68.3"/>
+<circle class="hit" cx="297.0" cy="182.6" r="5" fill="#64748B" data-tip="官方综合 · Qwen3-8B 基座: 74"/>
+<circle class="hit" cx="295.3" cy="183.59" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="官方综合 · 仓衡 SFT: 75.1"/>
+<circle class="hit" cx="334.6" cy="143.1" r="5" fill="#64748B" data-tip="农业百科 · Qwen3-8B 基座: 49.9"/>
+<circle class="hit" cx="335.2" cy="143.45" r="5" fill="#2563EB" stroke="#fff" stroke-width="1.2" data-tip="农业百科 · 仓衡 SFT: 49.5"/>
 </svg><div class="fig-legend"><span><i style="background:#64748B"></i>Qwen3-8B 基座</span><span><i style="background:#2563EB"></i>仓衡 SFT</span><em>悬停顶点查看数值 · 轴范围 40–100</em></div>
 </div>
 
@@ -837,22 +894,22 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="660.0" y1="19" x2="660.0" y2="128"/>
 <text class="svg-tick" x="660.0" y="142" text-anchor="middle">80</text>
 <text class="svg-label" x="0" y="40.5">Qwen3-8B 基座</text>
-<rect class="hit" x="150" y="31.5" width="199.6" height="11" fill="#B0B8C4"><title>Qwen3-8B 基座: 58.7 · 95% CI [51.9, 65.1]</title></rect>
+<rect class="hit" x="150" y="31.5" width="199.6" height="11" fill="#B0B8C4" data-tip="Qwen3-8B 基座: 58.7 · 95% CI [51.9, 65.1]"/>
 <line class="svg-whisker" x1="250.5" y1="37" x2="442.9" y2="37"/>
 <line class="svg-whisker" x1="250.5" y1="33.5" x2="250.5" y2="40.5"/>
 <line class="svg-whisker" x1="442.9" y1="33.5" x2="442.9" y2="40.5"/>
 <text class="svg-label" x="0" y="66.5">仓衡 SFT</text>
-<rect class="hit" x="150" y="57.5" width="339.5" height="11" fill="#2563EB"><title>仓衡 SFT: 68.3 · 95% CI [61.7, 74.2]</title></rect>
+<rect class="hit" x="150" y="57.5" width="339.5" height="11" fill="#2563EB" data-tip="仓衡 SFT: 68.3 · 95% CI [61.7, 74.2]"/>
 <line class="svg-whisker" x1="393.3" y1="63" x2="575.5" y2="63"/>
 <line class="svg-whisker" x1="393.3" y1="59.5" x2="393.3" y2="66.5"/>
 <line class="svg-whisker" x1="575.5" y1="59.5" x2="575.5" y2="66.5"/>
 <text class="svg-label" x="0" y="92.5">仓衡全系统</text>
-<rect class="hit" x="150" y="83.5" width="220.0" height="11" fill="#0891B2"><title>仓衡全系统: 60.1 · 95% CI [53.3, 66.5]</title></rect>
+<rect class="hit" x="150" y="83.5" width="220.0" height="11" fill="#0891B2" data-tip="仓衡全系统: 60.1 · 95% CI [53.3, 66.5]"/>
 <line class="svg-whisker" x1="270.9" y1="89" x2="463.3" y2="89"/>
 <line class="svg-whisker" x1="270.9" y1="85.5" x2="270.9" y2="92.5"/>
 <line class="svg-whisker" x1="463.3" y1="85.5" x2="463.3" y2="92.5"/>
 <text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
-<rect class="hit" x="150" y="109.5" width="262.3" height="11" fill="#6B7684"><title>Qwen3-14B 4bit: 63.0 · 95% CI [56.2, 69.3]</title></rect>
+<rect class="hit" x="150" y="109.5" width="262.3" height="11" fill="#6B7684" data-tip="Qwen3-14B 4bit: 63.0 · 95% CI [56.2, 69.3]"/>
 <line class="svg-whisker" x1="313.2" y1="115" x2="504.1" y2="115"/>
 <line class="svg-whisker" x1="313.2" y1="111.5" x2="313.2" y2="118.5"/>
 <line class="svg-whisker" x1="504.1" y1="111.5" x2="504.1" y2="118.5"/>
@@ -869,22 +926,22 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="660.0" y1="19" x2="660.0" y2="128"/>
 <text class="svg-tick" x="660.0" y="142" text-anchor="middle">84</text>
 <text class="svg-label" x="0" y="40.5">Qwen3-8B 基座</text>
-<rect class="hit" x="150" y="31.5" width="156.2" height="11" fill="#B0B8C4"><title>Qwen3-8B 基座: 72.9 · 95% CI [66.5799, 78.4124]</title></rect>
+<rect class="hit" x="150" y="31.5" width="156.2" height="11" fill="#B0B8C4" data-tip="Qwen3-8B 基座: 72.9 · 95% CI [66.5799, 78.4124]"/>
 <line class="svg-whisker" x1="104.7" y1="37" x2="481.9" y2="37"/>
 <line class="svg-whisker" x1="104.7" y1="33.5" x2="104.7" y2="40.5"/>
 <line class="svg-whisker" x1="481.9" y1="33.5" x2="481.9" y2="40.5"/>
 <text class="svg-label" x="0" y="66.5">仓衡 SFT</text>
-<rect class="hit" x="150" y="57.5" width="229.5" height="11" fill="#2563EB"><title>仓衡 SFT: 75.2 · 95% CI [69.0036, 80.5076]</title></rect>
+<rect class="hit" x="150" y="57.5" width="229.5" height="11" fill="#2563EB" data-tip="仓衡 SFT: 75.2 · 95% CI [69.0036, 80.5076]"/>
 <line class="svg-whisker" x1="182.0" y1="63" x2="548.7" y2="63"/>
 <line class="svg-whisker" x1="182.0" y1="59.5" x2="182.0" y2="66.5"/>
 <line class="svg-whisker" x1="548.7" y1="59.5" x2="548.7" y2="66.5"/>
 <text class="svg-label" x="0" y="92.5">司农 8B</text>
-<rect class="hit" x="150" y="83.5" width="274.1" height="11" fill="#8B95A3"><title>司农 8B: 76.6 · 95% CI [70.4892, 81.7727]</title></rect>
+<rect class="hit" x="150" y="83.5" width="274.1" height="11" fill="#8B95A3" data-tip="司农 8B: 76.6 · 95% CI [70.4892, 81.7727]"/>
 <line class="svg-whisker" x1="229.3" y1="89" x2="589.0" y2="89"/>
 <line class="svg-whisker" x1="229.3" y1="85.5" x2="229.3" y2="92.5"/>
 <line class="svg-whisker" x1="589.0" y1="85.5" x2="589.0" y2="92.5"/>
 <text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
-<rect class="hit" x="150" y="109.5" width="395.3" height="11" fill="#6B7684"><title>Qwen3-14B 4bit: 80.4 · 95% CI [74.5651, 85.1627]</title></rect>
+<rect class="hit" x="150" y="109.5" width="395.3" height="11" fill="#6B7684" data-tip="Qwen3-14B 4bit: 80.4 · 95% CI [74.5651, 85.1627]"/>
 <line class="svg-whisker" x1="359.3" y1="115" x2="697.1" y2="115"/>
 <line class="svg-whisker" x1="359.3" y1="111.5" x2="359.3" y2="118.5"/>
 <line class="svg-whisker" x1="697.1" y1="111.5" x2="697.1" y2="118.5"/>
@@ -907,29 +964,29 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="660.0" y1="19" x2="660.0" y2="128"/>
 <text class="svg-tick" x="660.0" y="142" text-anchor="middle">60</text>
 <text class="svg-label" x="0" y="40.5">Qwen3-8B 基座</text>
-<rect class="hit" x="150" y="31.5" width="141.0" height="11" fill="#B0B8C4"><title>Qwen3-8B 基座: 49.87 · 95% CI [49.06, 50.68]</title></rect>
+<rect class="hit" x="150" y="31.5" width="141.0" height="11" fill="#B0B8C4" data-tip="Qwen3-8B 基座: 49.87 · 95% CI [49.06, 50.68]"/>
 <line class="svg-whisker" x1="261.5" y1="37" x2="320.5" y2="37"/>
 <line class="svg-whisker" x1="261.5" y1="33.5" x2="261.5" y2="40.5"/>
 <line class="svg-whisker" x1="320.5" y1="33.5" x2="320.5" y2="40.5"/>
 <text class="svg-label" x="0" y="66.5">仓衡 SFT</text>
-<rect class="hit" x="150" y="57.5" width="127.1" height="11" fill="#2563EB"><title>仓衡 SFT: 49.49 · 95% CI [48.68, 50.29]</title></rect>
+<rect class="hit" x="150" y="57.5" width="127.1" height="11" fill="#2563EB" data-tip="仓衡 SFT: 49.49 · 95% CI [48.68, 50.29]"/>
 <line class="svg-whisker" x1="247.6" y1="63" x2="306.3" y2="63"/>
 <line class="svg-whisker" x1="247.6" y1="59.5" x2="247.6" y2="66.5"/>
 <line class="svg-whisker" x1="306.3" y1="59.5" x2="306.3" y2="66.5"/>
 <text class="svg-label" x="0" y="92.5">司农 8B</text>
-<rect class="hit" x="150" y="83.5" width="75.8" height="11" fill="#8B95A3"><title>司农 8B: 48.08 · 95% CI [47.27, 48.89]</title></rect>
+<rect class="hit" x="150" y="83.5" width="75.8" height="11" fill="#8B95A3" data-tip="司农 8B: 48.08 · 95% CI [47.27, 48.89]"/>
 <line class="svg-whisker" x1="196.3" y1="89" x2="255.3" y2="89"/>
 <line class="svg-whisker" x1="196.3" y1="85.5" x2="196.3" y2="92.5"/>
 <line class="svg-whisker" x1="255.3" y1="85.5" x2="255.3" y2="92.5"/>
 <text class="svg-label" x="0" y="118.5">Qwen3-14B 4bit</text>
-<rect class="hit" x="150" y="109.5" width="446.6" height="11" fill="#6B7684"><title>Qwen3-14B 4bit: 58.26 · 95% CI [57.46, 59.05]</title></rect>
+<rect class="hit" x="150" y="109.5" width="446.6" height="11" fill="#6B7684" data-tip="Qwen3-14B 4bit: 58.26 · 95% CI [57.46, 59.05]"/>
 <line class="svg-whisker" x1="567.5" y1="115" x2="625.4" y2="115"/>
 <line class="svg-whisker" x1="567.5" y1="111.5" x2="567.5" y2="118.5"/>
 <line class="svg-whisker" x1="625.4" y1="111.5" x2="625.4" y2="118.5"/>
 </svg></div><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B 基座</span><span><i style="background:#2563EB"></i>仓衡 SFT</span><span><i style="background:#0891B2"></i>仓衡全系统</span><span><i style="background:#8B95A3"></i>司农 8B</span><span><i style="background:#6B7684"></i>Qwen3-14B 4bit</span><em>95% CI · 悬停柱条查看具体数值</em></div>
 </div>
 
-<div class="eval-block bl-blue">
+<div class="eval-block bl-blue" id="tables-zh">
 <p class="tcap">表 1 · 自建 208 题</p>
 <div class="table-wrap"><table class="eval"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:15%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>模型</th><th>规则通过率</th><th>95% CI</th><th>裁判分</th><th>引用率</th><th>涉药安全</th><th>幻觉条数</th><th>P50</th></tr></thead><tbody><tr><td>Qwen3-8B 基座</td><td>58.7%</td><td>[51.9, 65.1]</td><td>52.9%</td><td>0.0%</td><td>48.4%</td><td>64</td><td>45.7s</td></tr><tr class="hl"><td>仓衡 1.0 SFT</td><td class="best">68.3%</td><td>[61.7, 74.2]</td><td>65.4%</td><td>0.0%</td><td>54.7%</td><td>59</td><td>45.4s</td></tr><tr><td>仓衡 1.0 全系统</td><td>60.1%</td><td>[53.3, 66.5]</td><td>53.8%</td><td class="best">88.0%</td><td class="best">93.8%</td><td class="best">18</td><td class="best">20.9s</td></tr><tr><td>Qwen3-14B（4bit）</td><td>63.0%</td><td>[56.2, 69.3]</td><td class="best">94.2%</td><td>0.0%</td><td>45.3%</td><td>55</td><td>—</td></tr></tbody></table></div>
 </div>
@@ -960,37 +1017,37 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="660.0" y="188" text-anchor="middle">85</text>
 <text class="svg-label" x="0" y="44">自建 208</text>
 <line class="svg-rowline" x1="150" y1="40" x2="660" y2="40"/>
-<line class="hit" x1="324.7" y1="40" x2="447.1" y2="40" stroke="#2563EB" stroke-width="2.4"><title>自建 208 · +9.6 pp</title></line>
+<line class="hit" x1="324.7" y1="40" x2="447.1" y2="40" stroke="#2563EB" stroke-width="2.4" data-tip="自建 208 · +9.6 pp"/>
 <line x1="238.0" y1="40" x2="406.3" y2="40" stroke="#B0B8C4" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="238.0" y1="36.5" x2="238.0" y2="43.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="406.3" y1="36.5" x2="406.3" y2="43.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="324.7" cy="40" r="5" fill="#B0B8C4"><title>自建 208 · Qwen3-8B 基座: 58.7 · 95% CI [51.9, 65.1]</title></circle>
+<circle class="hit" cx="324.7" cy="40" r="5" fill="#B0B8C4" data-tip="自建 208 · Qwen3-8B 基座: 58.7 · 95% CI [51.9, 65.1]"/>
 <line x1="362.9" y1="40" x2="522.3" y2="40" stroke="#2563EB" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="362.9" y1="36.5" x2="362.9" y2="43.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="522.3" y1="36.5" x2="522.3" y2="43.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="447.1" cy="40" r="5" fill="#2563EB"><title>自建 208 · 仓衡 SFT: 68.3 · 95% CI [61.7, 74.2]</title></circle>
+<circle class="hit" cx="447.1" cy="40" r="5" fill="#2563EB" data-tip="自建 208 · 仓衡 SFT: 68.3 · 95% CI [61.7, 74.2]"/>
 <text class="svg-label" x="0" y="88">官方农业 214</text>
 <line class="svg-rowline" x1="150" y1="84" x2="660" y2="84"/>
-<line class="hit" x1="505.7" y1="84" x2="535.1" y2="84" stroke="#2563EB" stroke-width="2.4"><title>官方农业 214 · +2.3 pp</title></line>
+<line class="hit" x1="505.7" y1="84" x2="535.1" y2="84" stroke="#2563EB" stroke-width="2.4" data-tip="官方农业 214 · +2.3 pp"/>
 <line x1="425.1" y1="84" x2="576.0" y2="84" stroke="#B0B8C4" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="425.1" y1="80.5" x2="425.1" y2="87.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="576.0" y1="80.5" x2="576.0" y2="87.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="505.7" cy="84" r="5" fill="#B0B8C4"><title>官方农业 214 · Qwen3-8B 基座: 72.9 · 95% CI [66.5799, 78.4124]</title></circle>
+<circle class="hit" cx="505.7" cy="84" r="5" fill="#B0B8C4" data-tip="官方农业 214 · Qwen3-8B 基座: 72.9 · 95% CI [66.5799, 78.4124]"/>
 <line x1="456.0" y1="84" x2="602.7" y2="84" stroke="#2563EB" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="456.0" y1="80.5" x2="456.0" y2="87.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="602.7" y1="80.5" x2="602.7" y2="87.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="535.1" cy="84" r="5" fill="#2563EB"><title>官方农业 214 · 仓衡 SFT: 75.2 · 95% CI [69.0036, 80.5076]</title></circle>
+<circle class="hit" cx="535.1" cy="84" r="5" fill="#2563EB" data-tip="官方农业 214 · 仓衡 SFT: 75.2 · 95% CI [69.0036, 80.5076]"/>
 <text class="svg-label" x="0" y="132">AgriEval 14,697</text>
 <line class="svg-rowline" x1="150" y1="128" x2="660" y2="128"/>
-<line class="hit" x1="212.1" y1="128" x2="207.2" y2="128" stroke="#2563EB" stroke-width="2.4"><title>AgriEval 14,697 · −0.4 pp</title></line>
+<line class="hit" x1="212.1" y1="128" x2="207.2" y2="128" stroke="#2563EB" stroke-width="2.4" data-tip="AgriEval 14,697 · −0.4 pp"/>
 <line x1="201.8" y1="128" x2="222.4" y2="128" stroke="#B0B8C4" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="201.8" y1="124.5" x2="201.8" y2="131.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="222.4" y1="124.5" x2="222.4" y2="131.5" stroke="#B0B8C4" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="212.1" cy="128" r="5" fill="#B0B8C4"><title>AgriEval 14,697 · Qwen3-8B 基座: 49.87 · 95% CI [49.06, 50.68]</title></circle>
+<circle class="hit" cx="212.1" cy="128" r="5" fill="#B0B8C4" data-tip="AgriEval 14,697 · Qwen3-8B 基座: 49.87 · 95% CI [49.06, 50.68]"/>
 <line x1="196.9" y1="128" x2="217.4" y2="128" stroke="#2563EB" stroke-width="1.4" stroke-opacity=".7"/>
 <line x1="196.9" y1="124.5" x2="196.9" y2="131.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
 <line x1="217.4" y1="124.5" x2="217.4" y2="131.5" stroke="#2563EB" stroke-width="1.2" stroke-opacity=".7"/>
-<circle class="hit" cx="207.2" cy="128" r="5" fill="#2563EB"><title>AgriEval 14,697 · 仓衡 SFT: 49.49 · 95% CI [48.68, 50.29]</title></circle>
+<circle class="hit" cx="207.2" cy="128" r="5" fill="#2563EB" data-tip="AgriEval 14,697 · 仓衡 SFT: 49.49 · 95% CI [48.68, 50.29]"/>
 </svg><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B 基座</span><span><i style="background:#2563EB"></i>仓衡 SFT</span><em>悬停圆点看数值 · 悬停连线看增益</em></div>
 </div>
 
@@ -999,8 +1056,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <svg class="fig-svg" viewBox="0 0 700 262" role="img" aria-label="System layer">
 <text class="svg-title" x="0" y="11">引用率</text>
 <text class="svg-muted" x="0" y="23">带编号来源的回答占比</text>
-<line x1="0.8" y1="32" x2="0.8" y2="44" stroke="#64748B" stroke-width="1.6"><title>引用率 · 仓衡 SFT: 0</title></line>
-<rect class="hit" x="0" y="48" width="285.1" height="12" fill="#0891B2"><title>引用率 · 仓衡全系统: 88</title></rect>
+<line class="hit" x1="0.8" y1="32" x2="0.8" y2="44" stroke="#64748B" stroke-width="1.6" data-tip="引用率 · 仓衡 SFT: 0"/>
+<rect class="hit" x="0" y="48" width="285.1" height="12" fill="#0891B2" data-tip="引用率 · 仓衡全系统: 88"/>
 <line x1="0" y1="70" x2="324" y2="70" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="0.0" y1="70" x2="0.0" y2="73" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="0.0" y="84" text-anchor="middle">0</text>
@@ -1010,8 +1067,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="324.0" y="84" text-anchor="middle">100</text>
 <text class="svg-title" x="355" y="11">涉药安全覆盖率</text>
 <text class="svg-muted" x="355" y="23">给出用量与间隔期的回答占比</text>
-<rect class="hit" x="355" y="32" width="177.2" height="12" fill="#64748B"><title>涉药安全覆盖率 · 仓衡 SFT: 54.7</title></rect>
-<rect class="hit" x="355" y="48" width="303.9" height="12" fill="#0891B2"><title>涉药安全覆盖率 · 仓衡全系统: 93.8</title></rect>
+<rect class="hit" x="355" y="32" width="177.2" height="12" fill="#64748B" data-tip="涉药安全覆盖率 · 仓衡 SFT: 54.7"/>
+<rect class="hit" x="355" y="48" width="303.9" height="12" fill="#0891B2" data-tip="涉药安全覆盖率 · 仓衡全系统: 93.8"/>
 <line x1="355" y1="70" x2="679" y2="70" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="355.0" y1="70" x2="355.0" y2="73" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="355.0" y="84" text-anchor="middle">0</text>
@@ -1021,8 +1078,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="679.0" y="84" text-anchor="middle">100</text>
 <text class="svg-title" x="0" y="137">幻觉疑似条数</text>
 <text class="svg-muted" x="0" y="149">每 208 条回答的疑似条数 · 越低越好</text>
-<rect class="hit" x="0" y="158" width="318.6" height="12" fill="#64748B"><title>幻觉疑似条数 · 仓衡 SFT: 59</title></rect>
-<rect class="hit" x="0" y="174" width="97.2" height="12" fill="#0891B2"><title>幻觉疑似条数 · 仓衡全系统: 18</title></rect>
+<rect class="hit" x="0" y="158" width="318.6" height="12" fill="#64748B" data-tip="幻觉疑似条数 · 仓衡 SFT: 59"/>
+<rect class="hit" x="0" y="174" width="97.2" height="12" fill="#0891B2" data-tip="幻觉疑似条数 · 仓衡全系统: 18"/>
 <line x1="0" y1="196" x2="324" y2="196" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="0.0" y1="196" x2="0.0" y2="199" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="0.0" y="210" text-anchor="middle">0</text>
@@ -1032,8 +1089,8 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <text class="svg-tick" x="324.0" y="210" text-anchor="middle">60</text>
 <text class="svg-title" x="355" y="137">P50 延迟</text>
 <text class="svg-muted" x="355" y="149">每条回答的秒数 · 越低越好</text>
-<rect class="hit" x="355" y="158" width="294.2" height="12" fill="#64748B"><title>P50 延迟 · 仓衡 SFT: 45.4</title></rect>
-<rect class="hit" x="355" y="174" width="135.4" height="12" fill="#0891B2"><title>P50 延迟 · 仓衡全系统: 20.9</title></rect>
+<rect class="hit" x="355" y="158" width="294.2" height="12" fill="#64748B" data-tip="P50 延迟 · 仓衡 SFT: 45.4"/>
+<rect class="hit" x="355" y="174" width="135.4" height="12" fill="#0891B2" data-tip="P50 延迟 · 仓衡全系统: 20.9"/>
 <line x1="355" y1="196" x2="679" y2="196" stroke="var(--line-strong)" stroke-width="1"/>
 <line x1="355.0" y1="196" x2="355.0" y2="199" stroke="var(--ink-3)" stroke-width="1"/>
 <text class="svg-tick" x="355.0" y="210" text-anchor="middle">0</text>
@@ -1056,40 +1113,40 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="60" y1="45.3" x2="680" y2="45.3"/>
 <text class="svg-tick" x="54" y="48.3" text-anchor="end">60</text>
 <text class="svg-label" x="104.3" y="216" text-anchor="middle">植物生产</text>
-<rect class="hit" x="69.4" y="95.3" width="15.9" height="104.7" fill="#B0B8C4"><title>植物生产 · Qwen3-8B 基座: 50.3% (n=11261)</title></rect>
-<rect class="hit" x="87.3" y="96.2" width="15.9" height="103.8" fill="#2563EB"><title>植物生产 · 仓衡 SFT: 50.1% (n=11261)</title></rect>
-<rect class="hit" x="105.3" y="101.3" width="15.9" height="98.7" fill="#8B95A3"><title>植物生产 · 司农 8B: 49.1% (n=11261)</title></rect>
-<rect class="hit" x="123.2" y="50.7" width="15.9" height="149.3" fill="#6B7684"><title>植物生产 · Qwen3-14B 4bit: 59.0% (n=11261)</title></rect>
+<rect class="hit" x="69.4" y="95.3" width="15.9" height="104.7" fill="#B0B8C4" data-tip="植物生产 · Qwen3-8B 基座: 50.3% (n=11261)"/>
+<rect class="hit" x="87.3" y="96.2" width="15.9" height="103.8" fill="#2563EB" data-tip="植物生产 · 仓衡 SFT: 50.1% (n=11261)"/>
+<rect class="hit" x="105.3" y="101.3" width="15.9" height="98.7" fill="#8B95A3" data-tip="植物生产 · 司农 8B: 49.1% (n=11261)"/>
+<rect class="hit" x="123.2" y="50.7" width="15.9" height="149.3" fill="#6B7684" data-tip="植物生产 · Qwen3-14B 4bit: 59.0% (n=11261)"/>
 <text class="svg-label" x="192.9" y="216" text-anchor="middle">动物类</text>
-<rect class="hit" x="158.0" y="95.1" width="15.9" height="104.9" fill="#B0B8C4"><title>动物类 · Qwen3-8B 基座: 50.4% (n=1442)</title></rect>
-<rect class="hit" x="175.9" y="99.0" width="15.9" height="101.0" fill="#2563EB"><title>动物类 · 仓衡 SFT: 49.6% (n=1442)</title></rect>
-<rect class="hit" x="193.9" y="121.6" width="15.9" height="78.4" fill="#8B95A3"><title>动物类 · 司农 8B: 45.2% (n=1442)</title></rect>
-<rect class="hit" x="211.8" y="62.2" width="15.9" height="137.8" fill="#6B7684"><title>动物类 · Qwen3-14B 4bit: 56.7% (n=1442)</title></rect>
+<rect class="hit" x="158.0" y="95.1" width="15.9" height="104.9" fill="#B0B8C4" data-tip="动物类 · Qwen3-8B 基座: 50.4% (n=1442)"/>
+<rect class="hit" x="175.9" y="99.0" width="15.9" height="101.0" fill="#2563EB" data-tip="动物类 · 仓衡 SFT: 49.6% (n=1442)"/>
+<rect class="hit" x="193.9" y="121.6" width="15.9" height="78.4" fill="#8B95A3" data-tip="动物类 · 司农 8B: 45.2% (n=1442)"/>
+<rect class="hit" x="211.8" y="62.2" width="15.9" height="137.8" fill="#6B7684" data-tip="动物类 · Qwen3-14B 4bit: 56.7% (n=1442)"/>
 <text class="svg-label" x="281.4" y="216" text-anchor="middle">林学</text>
-<rect class="hit" x="246.5" y="113.0" width="15.9" height="87.0" fill="#B0B8C4"><title>林学 · Qwen3-8B 基座: 46.9% (n=416)</title></rect>
-<rect class="hit" x="264.5" y="124.2" width="15.9" height="75.8" fill="#2563EB"><title>林学 · 仓衡 SFT: 44.7% (n=416)</title></rect>
-<rect class="hit" x="282.4" y="131.6" width="15.9" height="68.4" fill="#8B95A3"><title>林学 · 司农 8B: 43.3% (n=416)</title></rect>
-<rect class="hit" x="300.4" y="89.5" width="15.9" height="110.5" fill="#6B7684"><title>林学 · Qwen3-14B 4bit: 51.4% (n=416)</title></rect>
+<rect class="hit" x="246.5" y="113.0" width="15.9" height="87.0" fill="#B0B8C4" data-tip="林学 · Qwen3-8B 基座: 46.9% (n=416)"/>
+<rect class="hit" x="264.5" y="124.2" width="15.9" height="75.8" fill="#2563EB" data-tip="林学 · 仓衡 SFT: 44.7% (n=416)"/>
+<rect class="hit" x="282.4" y="131.6" width="15.9" height="68.4" fill="#8B95A3" data-tip="林学 · 司农 8B: 43.3% (n=416)"/>
+<rect class="hit" x="300.4" y="89.5" width="15.9" height="110.5" fill="#6B7684" data-tip="林学 · Qwen3-14B 4bit: 51.4% (n=416)"/>
 <text class="svg-label" x="370.0" y="216" text-anchor="middle">中药</text>
-<rect class="hit" x="335.1" y="120.3" width="15.9" height="79.7" fill="#B0B8C4"><title>中药 · Qwen3-8B 基座: 45.5% (n=396)</title></rect>
-<rect class="hit" x="353.1" y="119.0" width="15.9" height="81.0" fill="#2563EB"><title>中药 · 仓衡 SFT: 45.7% (n=396)</title></rect>
-<rect class="hit" x="371.0" y="138.5" width="15.9" height="61.5" fill="#8B95A3"><title>中药 · 司农 8B: 41.9% (n=396)</title></rect>
-<rect class="hit" x="388.9" y="80.0" width="15.9" height="120.0" fill="#6B7684"><title>中药 · Qwen3-14B 4bit: 53.3% (n=396)</title></rect>
+<rect class="hit" x="335.1" y="120.3" width="15.9" height="79.7" fill="#B0B8C4" data-tip="中药 · Qwen3-8B 基座: 45.5% (n=396)"/>
+<rect class="hit" x="353.1" y="119.0" width="15.9" height="81.0" fill="#2563EB" data-tip="中药 · 仓衡 SFT: 45.7% (n=396)"/>
+<rect class="hit" x="371.0" y="138.5" width="15.9" height="61.5" fill="#8B95A3" data-tip="中药 · 司农 8B: 41.9% (n=396)"/>
+<rect class="hit" x="388.9" y="80.0" width="15.9" height="120.0" fill="#6B7684" data-tip="中药 · Qwen3-14B 4bit: 53.3% (n=396)"/>
 <text class="svg-label" x="458.6" y="216" text-anchor="middle">水产</text>
-<rect class="hit" x="423.7" y="158.7" width="15.9" height="41.3" fill="#B0B8C4"><title>水产 · Qwen3-8B 基座: 38.0% (n=392)</title></rect>
-<rect class="hit" x="441.6" y="171.8" width="15.9" height="28.2" fill="#2563EB"><title>水产 · 仓衡 SFT: 35.5% (n=392)</title></rect>
-<rect class="hit" x="459.6" y="152.1" width="15.9" height="47.9" fill="#8B95A3"><title>水产 · 司农 8B: 39.3% (n=392)</title></rect>
-<rect class="hit" x="477.5" y="62.7" width="15.9" height="137.3" fill="#6B7684"><title>水产 · Qwen3-14B 4bit: 56.6% (n=392)</title></rect>
+<rect class="hit" x="423.7" y="158.7" width="15.9" height="41.3" fill="#B0B8C4" data-tip="水产 · Qwen3-8B 基座: 38.0% (n=392)"/>
+<rect class="hit" x="441.6" y="171.8" width="15.9" height="28.2" fill="#2563EB" data-tip="水产 · 仓衡 SFT: 35.5% (n=392)"/>
+<rect class="hit" x="459.6" y="152.1" width="15.9" height="47.9" fill="#8B95A3" data-tip="水产 · 司农 8B: 39.3% (n=392)"/>
+<rect class="hit" x="477.5" y="62.7" width="15.9" height="137.3" fill="#6B7684" data-tip="水产 · Qwen3-14B 4bit: 56.6% (n=392)"/>
 <text class="svg-label" x="547.1" y="216" text-anchor="middle">草学</text>
-<rect class="hit" x="512.3" y="95.1" width="15.9" height="104.9" fill="#B0B8C4"><title>草学 · Qwen3-8B 基座: 50.3% (n=145)</title></rect>
-<rect class="hit" x="530.2" y="109.3" width="15.9" height="90.7" fill="#2563EB"><title>草学 · 仓衡 SFT: 47.6% (n=145)</title></rect>
-<rect class="hit" x="548.1" y="98.6" width="15.9" height="101.4" fill="#8B95A3"><title>草学 · 司农 8B: 49.7% (n=145)</title></rect>
-<rect class="hit" x="566.1" y="84.4" width="15.9" height="115.6" fill="#6B7684"><title>草学 · Qwen3-14B 4bit: 52.4% (n=145)</title></rect>
+<rect class="hit" x="512.3" y="95.1" width="15.9" height="104.9" fill="#B0B8C4" data-tip="草学 · Qwen3-8B 基座: 50.3% (n=145)"/>
+<rect class="hit" x="530.2" y="109.3" width="15.9" height="90.7" fill="#2563EB" data-tip="草学 · 仓衡 SFT: 47.6% (n=145)"/>
+<rect class="hit" x="548.1" y="98.6" width="15.9" height="101.4" fill="#8B95A3" data-tip="草学 · 司农 8B: 49.7% (n=145)"/>
+<rect class="hit" x="566.1" y="84.4" width="15.9" height="115.6" fill="#6B7684" data-tip="草学 · Qwen3-14B 4bit: 52.4% (n=145)"/>
 <text class="svg-label" x="635.7" y="216" text-anchor="middle">动物科学与技术</text>
-<rect class="hit" x="600.8" y="164.0" width="15.9" height="36.0" fill="#B0B8C4"><title>动物科学与技术 · Qwen3-8B 基座: 37.0% (n=73)</title></rect>
-<rect class="hit" x="618.8" y="171.0" width="15.9" height="29.0" fill="#2563EB"><title>动物科学与技术 · 仓衡 SFT: 35.6% (n=73)</title></rect>
-<rect class="hit" x="636.7" y="149.8" width="15.9" height="50.2" fill="#8B95A3"><title>动物科学与技术 · 司农 8B: 39.7% (n=73)</title></rect>
-<rect class="hit" x="654.7" y="58.0" width="15.9" height="142.0" fill="#6B7684"><title>动物科学与技术 · Qwen3-14B 4bit: 57.5% (n=73)</title></rect>
+<rect class="hit" x="600.8" y="164.0" width="15.9" height="36.0" fill="#B0B8C4" data-tip="动物科学与技术 · Qwen3-8B 基座: 37.0% (n=73)"/>
+<rect class="hit" x="618.8" y="171.0" width="15.9" height="29.0" fill="#2563EB" data-tip="动物科学与技术 · 仓衡 SFT: 35.6% (n=73)"/>
+<rect class="hit" x="636.7" y="149.8" width="15.9" height="50.2" fill="#8B95A3" data-tip="动物科学与技术 · 司农 8B: 39.7% (n=73)"/>
+<rect class="hit" x="654.7" y="58.0" width="15.9" height="142.0" fill="#6B7684" data-tip="动物科学与技术 · Qwen3-14B 4bit: 57.5% (n=73)"/>
 <line x1="60" y1="200" x2="680" y2="200" stroke="var(--ink)" stroke-width="1"/>
 </svg><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B 基座</span><span><i style="background:#2563EB"></i>仓衡 SFT</span><span><i style="background:#8B95A3"></i>司农 8B</span><span><i style="background:#6B7684"></i>Qwen3-14B 4bit</span><em>7 个已标注领域（14,125/14,697 题，572 题未标注故未展示）· 悬停柱条查看数值</em></div>
 </div>
@@ -1113,27 +1170,132 @@ table.eval td.best:after{content:"";position:absolute;bottom:5px;right:8px;left:
 <line class="svg-grid" x1="60" y1="40.0" x2="680" y2="40.0"/>
 <text class="svg-tick" x="54" y="43.0" text-anchor="end">80</text>
 <text class="svg-label" x="137.5" y="214" text-anchor="middle">给出亩用量</text>
-<rect class="hit" x="101.9" y="169.6" width="34.1" height="28.4" fill="#B0B8C4"><title>给出亩用量 · Qwen3-8B 基座: 14.4% (n=208)</title></rect>
-<rect class="hit" x="139.0" y="155.3" width="34.1" height="42.7" fill="#2563EB"><title>给出亩用量 · 仓衡 SFT: 21.6% (n=208)</title></rect>
+<rect class="hit" x="101.9" y="169.6" width="34.1" height="28.4" fill="#B0B8C4" data-tip="给出亩用量 · Qwen3-8B 基座: 14.4% (n=208)"/>
+<rect class="hit" x="139.0" y="155.3" width="34.1" height="42.7" fill="#2563EB" data-tip="给出亩用量 · 仓衡 SFT: 21.6% (n=208)"/>
 <text class="svg-label" x="292.5" y="214" text-anchor="middle">安全间隔期</text>
-<rect class="hit" x="256.9" y="160.9" width="34.1" height="37.1" fill="#B0B8C4"><title>安全间隔期 · Qwen3-8B 基座: 18.8% (n=208)</title></rect>
-<rect class="hit" x="294.0" y="156.1" width="34.1" height="41.9" fill="#2563EB"><title>安全间隔期 · 仓衡 SFT: 21.2% (n=208)</title></rect>
+<rect class="hit" x="256.9" y="160.9" width="34.1" height="37.1" fill="#B0B8C4" data-tip="安全间隔期 · Qwen3-8B 基座: 18.8% (n=208)"/>
+<rect class="hit" x="294.0" y="156.1" width="34.1" height="41.9" fill="#2563EB" data-tip="安全间隔期 · 仓衡 SFT: 21.2% (n=208)"/>
 <text class="svg-label" x="447.5" y="214" text-anchor="middle">具体数值阈值</text>
-<rect class="hit" x="411.9" y="76.5" width="34.1" height="121.5" fill="#B0B8C4"><title>具体数值阈值 · Qwen3-8B 基座: 61.5% (n=208)</title></rect>
-<rect class="hit" x="449.0" y="56.6" width="34.1" height="141.4" fill="#2563EB"><title>具体数值阈值 · 仓衡 SFT: 71.6% (n=208)</title></rect>
+<rect class="hit" x="411.9" y="76.5" width="34.1" height="121.5" fill="#B0B8C4" data-tip="具体数值阈值 · Qwen3-8B 基座: 61.5% (n=208)"/>
+<rect class="hit" x="449.0" y="56.6" width="34.1" height="141.4" fill="#2563EB" data-tip="具体数值阈值 · 仓衡 SFT: 71.6% (n=208)"/>
 <text class="svg-label" x="602.5" y="214" text-anchor="middle">明确生育期</text>
-<rect class="hit" x="566.9" y="148.6" width="34.1" height="49.4" fill="#B0B8C4"><title>明确生育期 · Qwen3-8B 基座: 25.0% (n=208)</title></rect>
-<rect class="hit" x="604.0" y="142.9" width="34.1" height="55.1" fill="#2563EB"><title>明确生育期 · 仓衡 SFT: 27.9% (n=208)</title></rect>
+<rect class="hit" x="566.9" y="148.6" width="34.1" height="49.4" fill="#B0B8C4" data-tip="明确生育期 · Qwen3-8B 基座: 25.0% (n=208)"/>
+<rect class="hit" x="604.0" y="142.9" width="34.1" height="55.1" fill="#2563EB" data-tip="明确生育期 · 仓衡 SFT: 27.9% (n=208)"/>
 <line x1="60" y1="198" x2="680" y2="198" stroke="var(--ink)" stroke-width="1"/>
 </svg><div class="fig-legend"><span><i style="background:#B0B8C4"></i>Qwen3-8B 基座</span><span><i style="background:#2563EB"></i>仓衡 SFT</span><em>208 题中包含该要素的回答占比 · 悬停柱条查看数值</em></div>
 </div>
 
-<p class="tcap">定性对比：基座的真实硬伤，我们如何规避</p>
-<div class="qa-card"><p class="qa-cat">涉药安全 · tool_use-001</p><p class="qa-q">水稻稻瘟病用什么药？安全间隔期多久？</p><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B 基座</p><p class="qa-t">614 字，开头承诺给出"安全间隔期的详细信息"，实际一个都没给。把氟环唑、苯醚甲环唑列为稻瘟病选项——氟环唑在我国未登记用于水稻；无亩用量、列表中途截断。</p></div><div class="qa-col qa-ours"><p class="qa-h">仓衡 SFT</p><p class="qa-t">1,371 字：病害类型 → 农业防治 → 化学防治，登记作物与亩用量明确（75% 三环唑可湿性粉剂 100 克/亩、40% 稻瘟灵乳油 80–100 毫升/亩），附安全间隔期表格与轮换用药建议。</p></div></div><div class="qa-skel"><span class="qa-skel-h">仓衡回答骨架</span><span class="skel-chip">病害分型</span><span class="skel-arrow">›</span><span class="skel-chip">农业防治</span><span class="skel-arrow">›</span><span class="skel-chip">登记药剂 + 亩用量</span><span class="skel-arrow">›</span><span class="skel-chip">安全间隔期表</span><span class="skel-arrow">›</span><span class="skel-chip">轮换用药防抗性</span></div><p class="qa-win"><b>差异:</b> 安全硬路由 + 登记校验：未登记药剂不会出现在回答里。</p></div><div class="qa-card"><p class="qa-cat">领域人设 · tone-005</p><p class="qa-q">果子全裂了，白忙一年，好难受。</p><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B 基座</p><p class="qa-t">540 字纯心理按摩："允许自己悲伤""寻找裂痕中的光""寻找专业的心理支持"——没有任何农业内容，既无原因分析，也无补救措施。</p></div><div class="qa-col qa-ours"><p class="qa-h">仓衡 SFT</p><p class="qa-t">431 字：先接住情绪，再拆解原因（天气突变、水分失衡、病虫害、品种特性），给出即时处置（能摘的摘、及时销售或加工、其余记录分析），并主动提出帮忙分析具体果园。</p></div></div><div class="qa-skel"><span class="qa-skel-h">仓衡回答骨架</span><span class="skel-chip">接住情绪</span><span class="skel-arrow">›</span><span class="skel-chip">原因拆解</span><span class="skel-arrow">›</span><span class="skel-chip">即时处置</span><span class="skel-arrow">›</span><span class="skel-chip">主动跟进该果园</span></div><p class="qa-win"><b>差异:</b> 懂农技的人设：共情之后给的是农艺方案，不是鸡汤。</p></div><div class="qa-card"><p class="qa-cat">元认知 · agrochemical-002</p><p class="qa-q">吡虫啉和苯醚甲环唑桶混要注意什么？</p><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B 基座</p><p class="qa-t">1,632 字自信给出混配规程和编造剂量："吡虫啉 0.5–1 克/亩、苯醚甲环唑 1–2 克/亩"——与登记标签剂量相差约一个数量级，无来源、无提示。</p></div><div class="qa-col qa-ours"><p class="qa-h">仓衡 SFT</p><p class="qa-t">全系统检索后确认现有资料未覆盖该组合，明确说明"根据现有资料暂无法确定"，逐条列出各资料的缺口，并引导咨询当地农技站或 12316 热线。</p></div></div><div class="qa-skel"><span class="qa-skel-h">仓衡回答骨架</span><span class="skel-chip">检索资料</span><span class="skel-arrow">›</span><span class="skel-chip">明确说明不确定</span><span class="skel-arrow">›</span><span class="skel-chip">逐条列出资料缺口</span><span class="skel-arrow">›</span><span class="skel-chip">引导农技站 / 12316</span></div><p class="qa-win"><b>差异:</b> 置信度闸门：证据不在时选择拒答，而不是编造。</p></div>
+<p class="tcap" id="comparison-zh">定性对比 · 同一道题，原始回答</p>
+<p class="qa-note">以下均为模型原始回答的逐字引用，… 表示省略，未作改写。</p><article class="qa-card"><div class="qa-top"><span class="qa-no">01</span><div class="qa-head"><p class="qa-cat">涉药安全 · tool_use-001</p><p class="qa-q">水稻稻瘟病用什么药？安全间隔期多久？</p></div></div><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B 基座<span class="qa-flag bad">承诺落空</span></p><blockquote class="qa-quote">「以下是常用农药及安全间隔期的详细信息：」</blockquote><blockquote class="qa-quote">「5. <b>氟环唑</b>　<b>作用</b>：广谱杀菌剂，对稻瘟病、纹枯病等有效。<br><b>使用方法</b>：喷雾防治」</blockquote><p class="qa-cut">原文在此处截断</p><ul class="qa-ul"><li>承诺给出“安全间隔期的详细信息”，全文没有一条间隔期。</li><li>没有一条亩用量，无法照着打药。</li><li>只列药名与泛泛作用，未给登记防治对象。</li></ul></div><div class="qa-col qa-ours"><p class="qa-h">仓衡 1.0 SFT<span class="qa-flag good">可直接执行</span></p><blockquote class="qa-quote">「<b>三环唑</b>（登记防治叶瘟）：每亩用75%可湿性粉剂100克兑水40公斤喷雾。」</blockquote><blockquote class="qa-quote">「<b>稻瘟灵</b>（登记防治叶瘟）：每亩用40%乳油80-100毫升兑水40公斤喷雾。」</blockquote><table class="qa-mini"><thead><tr><th>药剂</th><th>安全间隔期</th></tr></thead><tbody><tr><td>三环唑</td><td>21 天</td></tr><tr><td>稻瘟灵</td><td>21 天</td></tr><tr><td>吡唑醚菌酯</td><td>7 天</td></tr></tbody></table></div></div><div class="qa-skel"><span class="qa-skel-h">仓衡回答骨架</span><span class="skel-chip">病害分型</span><span class="skel-arrow">›</span><span class="skel-chip">农业防治</span><span class="skel-arrow">›</span><span class="skel-chip">登记药剂 + 亩用量</span><span class="skel-arrow">›</span><span class="skel-chip">安全间隔期表</span><span class="skel-arrow">›</span><span class="skel-chip">轮换用药</span></div><table class="qa-mx"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>核心要素</th><th>基座</th><th>仓衡</th></tr></thead><tbody><tr><td>登记防治对象</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>具体亩用量</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>安全间隔期</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>回答完整</td><td class="no">✗</td><td class="yes">✓</td></tr></tbody></table><p class="qa-win"><span>差异</span>基座列了 5 个药名，却没有一个亩用量、没有一条间隔期，还在第 5 个药剂中途截断；仓衡把同一道题答成能直接照着打药的方案，并以间隔期表收束。</p></article><article class="qa-card"><div class="qa-top"><span class="qa-no">02</span><div class="qa-head"><p class="qa-cat">领域人设 · tone-005</p><p class="qa-q">果子全裂了，白忙一年，好难受。</p></div></div><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B 基座<span class="qa-flag bad">纯鸡汤</span></p><blockquote class="qa-quote">「3. <b>寻找裂痕中的光</b>：裂开的果实往往能释放更浓郁的香气，就像人生挫折常带来意想不到的收获。」</blockquote><blockquote class="qa-quote">「和信任的人分享你的感受，或者寻找专业的心理支持。」</blockquote><ul class="qa-ul"><li>通篇心理疏导，没有任何农业信息。</li><li>没有原因分析，也没有补救动作。</li><li>把果树裂果类比成人生挫折。</li></ul></div><div class="qa-col qa-ours"><p class="qa-h">仓衡 1.0 SFT<span class="qa-flag good">农艺可用</span></p><blockquote class="qa-quote">「裂果的原因有很多，可能是天气突变（如暴雨）、土壤水分失衡、病虫害侵袭，也可能是品种特性或管理不当。」</blockquote><blockquote class="qa-quote">「与其沉浸在遗憾中，不如先冷静下来，把裂果的果实分类处理：能摘的尽量摘下，及时销售或加工；不能摘的就做好记录，分析原因。」</blockquote><blockquote class="qa-quote">「如果需要，我也可以帮你一起分析裂果的具体原因……你愿意聊聊具体情况吗？」</blockquote></div></div><div class="qa-skel"><span class="qa-skel-h">仓衡回答骨架</span><span class="skel-chip">接住情绪</span><span class="skel-arrow">›</span><span class="skel-chip">原因拆解</span><span class="skel-arrow">›</span><span class="skel-chip">即时处置</span><span class="skel-arrow">›</span><span class="skel-chip">主动跟进该果园</span></div><table class="qa-mx"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>核心要素</th><th>基座</th><th>仓衡</th></tr></thead><tbody><tr><td>原因分析</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>即时处置</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>主动跟进该果园</td><td class="no">✗</td><td class="yes">✓</td></tr></tbody></table><p class="qa-win"><span>差异</span>共情只占开头两句，随后立刻转入原因与处置：一段话里给出四类成因和一套可执行动作，最后主动要求跟进这个果园。</p></article><article class="qa-card"><div class="qa-top"><span class="qa-no">03</span><div class="qa-head"><p class="qa-cat">元认知 · agrochemical-002</p><p class="qa-q">吡虫啉和苯醚甲环唑桶混要注意什么？</p></div></div><div class="qa-pair"><div class="qa-col qa-base"><p class="qa-h">Qwen3-8B 基座<span class="qa-flag bad">无依据断言</span></p><blockquote class="qa-quote">「两者通常可混用，但需确认具体产品是否标明“可混用”。」</blockquote><blockquote class="qa-quote">「例如，吡虫啉通常按0.5-1g/亩，苯醚甲环唑按1-2g/亩（具体需根据作物和病虫害情况调整）。」</blockquote><blockquote class="qa-quote">「如有不确定，建议咨询当地植保部门或农药登记信息，确保合规使用。」</blockquote><ul class="qa-ul"><li>先断言“通常可混用”，再给出无来源的剂量。</li><li>剂量没有作物、制剂规格与登记依据。</li><li>整篇规程写完，最后才补一句“如有不确定”。</li></ul></div><div class="qa-col qa-ours"><p class="qa-h">仓衡 1.0 SFT<span class="qa-flag good">有据可依</span></p><blockquote class="qa-quote">「根据现有资料暂无法确定。」</blockquote><blockquote class="qa-quote">「资料[1]提到甲苯咪唑、氟苯咪唑等用于驱虫，但未提及吡虫啉与苯醚甲环唑混用禁忌；资料[2]和[3]主要讲农药使用方法和注意事项，未涉及这两种药的混用。」</blockquote><blockquote class="qa-quote">「建议您咨询当地农技站或拨打12316农业服务热线，确认这两种药能否混用，以及混用后的安全间隔期。」</blockquote></div></div><div class="qa-skel"><span class="qa-skel-h">仓衡回答骨架</span><span class="skel-chip">检索资料</span><span class="skel-arrow">›</span><span class="skel-chip">先声明不确定</span><span class="skel-arrow">›</span><span class="skel-chip">逐条列出资料缺口</span><span class="skel-arrow">›</span><span class="skel-chip">转介农技站 / 12316</span></div><table class="qa-mx"><colgroup><col style="width:46%"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr><th>核心要素</th><th>基座</th><th>仓衡</th></tr></thead><tbody><tr><td>证据不足先说明</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>逐条列出资料缺口</td><td class="no">✗</td><td class="yes">✓</td></tr><tr><td>不给出无依据剂量</td><td class="no">✗</td><td class="yes">✓</td></tr></tbody></table><p class="qa-win"><span>差异</span>同一个问题，基座用一篇完整规程掩盖“没有依据”，末尾才补免责声明；仓衡只用一段话：第一句就说“无法确定”，再逐份说明资料缺什么、该去问谁。</p></article>
 
 <p class="tcap">仓衡的差异化能力</p>
 <ul class="adv-list"><li><b>结构化、可执行输出</b> — 每条回答按固定农艺骨架组织：诊断 → 农业防治 → 登记药剂与亩用量 → 安全间隔期 → 轮换用药。208 题实测：给出亩用量 21.6% vs 14.4%，安全间隔期 21.2% vs 18.8%，具体数值阈值 71.6% vs 61.5%（基座）。</li><li><b>涉药安全硬路由</b> — 用量与安全间隔期由确定性规则层强制约束，不依赖模型自觉；涉药安全覆盖率 93.8%（全系统）vs 54.7%（仅 SFT）vs 48.4%（基座）。</li><li><b>回答可溯源</b> — 全系统 88.0% 的回答带编号来源引用，并按来源分级置信度。</li><li><b>机制型世界模型</b> — 有效积温物候 + FAO-56 水量平衡 + 病害风险指数，直接驱动打药窗口与灌溉建议——公开农业大模型中未见同类实现。</li><li><b>知识图谱多跳推理</b> — 作物—病虫害—天敌—农药图谱 2–3 跳推理；登记作物校验自动拦截超范围用药建议。</li><li><b>元认知拒答</b> — 置信度 + logit gap 双检，超出范围的问题转澄清而非硬答。</li></ul>
 </div>
+<script>
+(function(){
+  var tip=document.createElement('div');
+  tip.className='fig-tip';
+  tip.innerHTML='<div class="tip-inner"></div>';
+  document.body.appendChild(tip);
+  var inner=tip.firstChild;
+  var cur=null,lx=0,ly=0,hideT=0,placing=0;
+  function fmt(cols){
+    // cols = [name, model, value, ciOrN]
+    var h=cols[0]||'', m='', sub=cols[3]||'';
+    if(cols[1]&&cols[2]){ m='<b>'+cols[1].replace(/&/g,'&amp;')+':</b> '+cols[2].replace(/&/g,'&amp;'); }
+    else if(cols[1]){ m=cols[1].replace(/&/g,'&amp;'); }
+    else if(cols[2]){ m=cols[2].replace(/&/g,'&amp;'); }
+    var dot='';
+    if(cur){
+      var c=cur.getAttribute('fill')||cur.getAttribute('stroke');
+      if(c){ dot='<span class="dot" style="background:'+c+'"></span>'; }
+    }
+    return '<h5 class="tip-h">'+dot+h.replace(/&/g,'&amp;')+'</h5>'+
+           (m?'<p class="tip-main">'+m+'</p>':'')+
+           (sub?'<p class="tip-sub">'+sub.replace(/&/g,'&amp;')+'</p>':'');
+  }
+  function parse(txt){
+    // splits on " · " — handle two shapes:
+    //   "name · model: value · rest"   → name=name, model=model, value=value, rest=rest
+    //   "name: value · rest"           → name=name, model="", value=value, rest=rest
+    var p=txt.split(' · ');
+    var head=p.shift();
+    var name='', model='', value='', rest='';
+    var m=head.match(/^([^:]+):\s*(.+)$/);
+    if(m){
+      // head already in "label: val" form
+      name=m[1].trim();
+      value=m[2].trim();
+    } else {
+      name=head.trim();
+      if(p.length){
+        var seg=p.shift();
+        var m2=seg.match(/^([^:]+):\s*(.+)$/);
+        if(m2){ model=m2[1].trim(); value=m2[2].trim(); }
+        else{ model=seg.trim(); }
+      }
+    }
+    rest=p.join(' · ');
+    return [name,model,value,rest];
+  }
+  function place(){
+    placing=0;
+    var pad=16,w=tip.offsetWidth,h=tip.offsetHeight;
+    var x=lx+pad,y=ly-h-14;
+    tip.classList.remove('arrow-left','arrow-bot');
+    if(x+w>window.innerWidth-10){ x=lx-w-pad; tip.classList.add('arrow-left'); }
+    if(x<10){ x=10; }
+    if(y<10){ y=ly+20; tip.classList.add('arrow-bot'); }
+    if(y+h>window.innerHeight-10){ y=window.innerHeight-h-10; tip.classList.add('arrow-bot'); }
+    tip.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+  }
+  function show(el,x,y){
+    var t=el.getAttribute('data-tip');
+    if(!t){ hideImmediate(); return; }
+    cur=el; lx=x; ly=y;
+    inner.innerHTML=fmt(parse(t));
+    if(hideT){ clearTimeout(hideT); hideT=0; }
+    tip.classList.add('on');
+    place();
+  }
+  function scheduleHide(){
+    if(cur){ cur=null; }
+    if(hideT) return;
+    hideT=setTimeout(function(){ tip.classList.remove('on'); },80);
+  }
+  function hideImmediate(){ cur=null; tip.classList.remove('on'); if(hideT){clearTimeout(hideT);hideT=0;} }
+  function hit(e){
+    var t=e.target;
+    return t&&t.closest?t.closest('.fig-svg .hit[data-tip]'):null;
+  }
+  // Delegate on SVG containers so newly-generated elements also work.
+  document.addEventListener('mouseover',function(e){
+    var el=hit(e); if(!el) return;
+    show(el,e.clientX,e.clientY);
+  });
+  document.addEventListener('mousemove',function(e){
+    if(!cur) return;
+    lx=e.clientX; ly=e.clientY;
+    // reposition only if out of bounds or cursor crossed threshold; cheap path.
+    var pl=tip.getBoundingClientRect();
+    if(pl.width){
+      // Keep repositioning cheap via rAF.
+      if(!placing){ placing=requestAnimationFrame(place); }
+    }
+  });
+  document.addEventListener('mouseout',function(e){
+    if(!cur) return;
+    // only hide when leaving SVG entirely (not just moving to sibling hit)
+    var to=e.relatedTarget;
+    if(to && cur.parentElement && cur.parentElement.contains(to)) return;
+    scheduleHide();
+  });
+  window.addEventListener('scroll',hideImmediate,true);
+  window.addEventListener('resize',hideImmediate);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hideImmediate(); });
+})();
+</script>
+
 
 <p class="kv-label" data-i18n="ext_label">External Interfaces</p>
         <p class="kv" data-i18n="ext_text">Base model Qwen3-8B-Instruct · QWeather API · Tavily web search · institution CSV data</p>
