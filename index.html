@@ -194,6 +194,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 /* 软件项目 */
 .soft-sub{font-size:12.5px;color:var(--ink-3);font-family:var(--mono);margin-top:5px}
 .soft-desc{font-size:14px;color:var(--ink-2);line-height:1.85;margin-top:11px}
+.soft-ev{
+  list-style:none;margin:14px 0 0;padding:0 0 0 14px;border-left:2px solid var(--accent-soft);
+  display:grid;gap:7px;font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+}
+.soft-ev li{display:grid;grid-template-columns:152px minmax(0,1fr);gap:10px;align-items:baseline}
+.soft-ev .k{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);line-height:1.9}
+.soft-ev b{font-weight:650;color:var(--ink)}
+.soft-note{font-size:12.5px;line-height:1.7;color:var(--ink-3);margin-top:8px}
 .more{
   display:inline-block;font-size:13.5px;color:var(--accent);margin-top:11px;
   border-bottom:1px solid transparent;transition:border-color .18s ease;
@@ -383,7 +392,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <article class="entry">
           <h3><a href="canbal.html">仓衡大模型</a></h3>
           <p class="soft-sub" data-i18n="soft_sub">Canbal · Agricultural Large Language Model</p>
-          <p class="soft-desc" data-i18n="soft_desc">A vertical-domain large language model for smart agriculture, built on Qwen3-8B with large-scale agricultural instruction tuning and multi-source retrieval.</p>
+          <p class="soft-desc" data-i18n="soft_desc">An agricultural LLM system on Qwen3-8B: 15k instruction samples, a ReAct agent, hybrid retrieval, a crop–pest–pesticide knowledge graph and a deterministic drug-safety router. Every number below is measured against the untuned base model.</p>
+          <ul class="soft-ev">
+            <li><span class="k" data-i18n="soft_ev1">Rule pass · 208 Q</span><span>58.7% [95% CI 51.9–65.1] → <b>68.3% [61.7–74.2]</b></span></li>
+            <li><span class="k" data-i18n="soft_ev2">Drug-safety cover</span><span><b>48.4% → 93.8%</b></span></li>
+            <li><span class="k" data-i18n="soft_ev3">Numbered citations</span><span><b>88.0%</b> of answers</span></li>
+            <li><span class="k" data-i18n="soft_ev4">Boundary · knowledge</span><span>CMMLU/C-Eval (446) 74.0% → 75.1% · AgriEval (14,697) 49.87% → 49.49% (n.s.)</span></li>
+          </ul>
+          <p class="soft-note" data-i18n="soft_note">Gains sit in task execution, not general knowledge.</p>
           <p><a class="more" href="canbal.html" data-i18n="soft_more">Technical report and details</a></p>
         </article>
 
@@ -469,7 +485,12 @@ var I18N = {
     year_1: "2026",
     soft_group: "💻 Software",
     soft_sub: "Canbal · Agricultural Large Language Model",
-    soft_desc: "A vertical-domain large language model for smart agriculture, built on Qwen3-8B with large-scale agricultural instruction tuning and multi-source retrieval.",
+    soft_desc: "An agricultural LLM system on Qwen3-8B: 15k instruction samples, a ReAct agent, hybrid retrieval, a crop–pest–pesticide knowledge graph and a deterministic drug-safety router. Every number below is measured against the untuned base model.",
+    soft_ev1: "Rule pass · 208 Q",
+    soft_ev2: "Drug-safety cover",
+    soft_ev3: "Numbered citations",
+    soft_ev4: "Boundary · knowledge",
+    soft_note: "Gains sit in task execution, not general knowledge.",
     soft_more: "Technical report and details",
     review_group: "🖊️ Academic Appointments",
     review_badge: "Reviewer",
@@ -523,7 +544,12 @@ var I18N = {
     year_1: "2026 年",
     soft_group: "💻 软件项目",
     soft_sub: "Canbal · 农业垂直领域大语言模型",
-    soft_desc: "面向智慧农业的垂直领域大语言模型，以 Qwen3-8B 为基座，经过大规模农业领域指令数据深度优化，支持多源检索与气象数据融合。",
+    soft_desc: "基于 Qwen3-8B 的农业垂直领域大模型系统：15,000 条农业指令微调，叠加 ReAct 智能体、混合检索、作物—病虫害—农药知识图谱与确定性涉药安全路由。以下数据均相对未微调的基座模型测得。",
+    soft_ev1: "规则通过 · 208 题",
+    soft_ev2: "涉药安全覆盖",
+    soft_ev3: "编号引用",
+    soft_ev4: "边界 · 通用知识",
+    soft_note: "增益集中在任务执行，而非通用知识。",
     soft_more: "技术报告与详情",
     review_group: "🖊️ 学术兼职",
     review_badge: "审稿人",
